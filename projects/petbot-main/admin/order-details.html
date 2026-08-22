@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Details — PETBOT Admin</title>
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="(prefers-reduced-motion: no-preference)">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet" media="(prefers-reduced-motion: reduce)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/colors.css">
+<link rel="stylesheet" href="../css/buttons.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="../css/typography.css">
+</head>
+<body data-page="orderdetails">
+
+  <aside class="pb-sidebar" id="pbSidebar"></aside>
+  <div class="pb-sidebar-overlay" id="pbSidebarOverlay"></div>
+  <header class="pb-topbar" id="pbTopbar"></header>
+
+  <main class="pb-content">
+    <div id="orderDetails">
+      <div class="pb-page-head">
+        <div>
+          <div class="pb-crumb"><a href="index.html">Dashboard</a> / <a href="orders.html">Orders</a> / Details</div>
+          <h1 id="odTitle">Order</h1>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap">
+            <span id="odStatus"></span>
+            <small class="pb-muted" id="odDate"></small>
+          </div>
+        </div>
+        <div class="pb-page-actions">
+          <button class="pb-btn pb-btn-light" id="odBack"><i class="bi bi-arrow-left"></i> Back</button>
+        </div>
+      </div>
+
+      <div class="pb-grid-2">
+        <div class="pb-card">
+          <div class="pb-card-head"><h2>Order Items</h2></div>
+          <div class="pb-table-wrap">
+            <table class="pb-table">
+              <thead>
+                <tr><th>Item</th><th class="pb-text-right">Qty</th><th class="pb-text-right">Price</th><th class="pb-text-right">Line total</th></tr>
+              </thead>
+              <tbody id="odItems"></tbody>
+            </table>
+          </div>
+          <div class="pb-card-body" style="padding-top:0">
+            <div class="pb-stat-compact"><span>Subtotal</span><b id="odSubtotal"></b></div>
+            <div class="pb-stat-compact"><span>Shipping</span><b id="odShipping"></b></div>
+            <div class="pb-stat-compact" style="font-weight:800;border-top:2px solid var(--pb-border);padding-top:12px"><span style="font-size:14px">Total</span><b id="odTotal" style="font-size:16px"></b></div>
+            <div class="pb-stat-compact"><span>Payment method</span><b id="odPayment"></b></div>
+            <div class="pb-stat-compact"><span>Notes</span><b id="odNotes" style="font-weight:500"></b></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="pb-card pb-mb">
+            <div class="pb-card-head"><h2>Customer</h2></div>
+            <div class="pb-card-body">
+              <div class="pb-profile-head">
+                <span class="pb-avatar-lg" id="odCustAvatar"></span>
+                <div>
+                  <b id="odCustName"></b>
+                  <small id="odCustEmail"></small>
+                  <div style="margin-top:4px"><small class="pb-muted"><i class="bi bi-telephone"></i> <span id="odCustPhone"></span> · <i class="bi bi-geo-alt"></i> <span id="odCustCity"></span></small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pb-card">
+            <div class="pb-card-head"><h2>Update Status</h2></div>
+            <div class="pb-card-body">
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <select class="pb-select" id="odStatusSelect" style="flex:1;min-width:160px"></select>
+                <button class="pb-btn pb-btn-primary" id="odSaveStatus"><i class="bi bi-check-lg"></i> Save</button>
+              </div>
+              <div class="pb-timeline" id="odTimeline" style="margin-top:20px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="pb-login-gate" id="pbLoginGate"></div>
+  <div class="pb-toasts" id="pbToasts"></div>
+  <div id="pbModals"></div>
+
+  <script src="../config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Ahmed Sheikh Portfolio — deny all web access to contact form logs.
+# Logs can contain visitor names, email addresses and messages.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+# Fallback for older Apache 2.2 (mod_access_compat) — covers more hosts.
+<IfModule mod_access_compat.c>
+    Order deny,allow
+    Deny from all
+</IfModule>

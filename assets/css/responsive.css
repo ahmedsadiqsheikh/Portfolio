@@ -1,0 +1,106 @@
+/* ============================================
+   AHMED SHEIKH PORTFOLIO — responsive.css
+   All responsive @media rules
+============================================ */
+
+
+    @media(max-width:1100px) {
+      .hero-wrap { grid-template-columns: 1fr; padding-top: 100px; }
+      .hero-right { min-height: 400px; margin-top: 20px; }
+      .globe-wrap { width: 300px; height: 300px; }
+      #globeCanvas { width: 300px !important; height: 300px !important; }
+      .gg-outer { width: 350px; height: 350px; }
+      .gg-inner { width: 320px; height: 320px; }
+      .hfc-1 { left: 0; top: 10px; }
+      .hfc-2 { left: 0; bottom: 20px; }
+      .hfc-3 { right: 0; top: 10px; }
+      .hfc-4 { right: 0; bottom: 20px; }
+    }
+    @media(max-width:768px) {
+      .hero-h1 { font-size: 2.5rem; }
+      .hero-right { min-height: 320px; }
+      .globe-wrap { width: 240px; height: 240px; }
+      #globeCanvas { width: 240px !important; height: 240px !important; }
+      .gg-outer { width: 280px; height: 280px; }
+      .gg-inner { width: 255px; height: 255px; }
+      .hfc-1, .hfc-3 { display: none; }
+      .hero-stats { margin-top: 20px; }
+    }
+    @media(max-width:1024px) {
+      .hero-wrap { grid-template-columns: 1fr; }
+      .hero-img-wrap { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-wrap { max-width: 300px; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .gh-grid { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: repeat(2, 1fr); }
+      .blog-featured { grid-column: span 2; }
+      .ach-grid { grid-template-columns: repeat(2, 1fr); }
+      .aj-track { gap: 6px; }
+      .aj-step { padding: 0 4px; }
+      .bc-strip { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: repeat(3, 1fr); }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media(max-width:768px) {
+      .nav-links { display: none; position: fixed; top: 0; left: -100%; width: 280px; height: 100vh; background: var(--bg2); flex-direction: column; padding: 80px 20px 20px; gap: 5px; transition: left 0.3s ease; z-index: 100; border-right: 1px solid var(--border); }
+      .nav-links.open { left: 0; display: flex; }
+      .hamburger { display: flex; z-index: 101; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .blog-featured { grid-column: auto; }
+      .blog-featured .blog-title { font-size: 1.1rem; }
+      .blog-featured { padding: 24px; }
+      .blog-cta { gap: 12px; }
+      .ach-grid { grid-template-columns: 1fr; }
+      .ach-wide { grid-column: auto; }
+      .ach-stats { grid-template-columns: repeat(3, 1fr); }
+      .ai-ideas-grid { grid-template-columns: 1fr; }
+      .about-journey { margin-top: 50px; padding: 24px 20px; }
+      .aj-track { grid-template-columns: 1fr; gap: 0; }
+      .aj-track::before { left: 7px; top: 10px; bottom: 12px; width: 2px; height: auto; right: auto; background: linear-gradient(180deg, var(--blue), var(--cyan)); }
+      .aj-step { text-align: left; padding: 0 0 26px 34px; }
+      .aj-step:last-child { padding-bottom: 0; }
+      .aj-dot { position: absolute; left: 0; top: 5px; margin: 0; }
+      .aj-year { margin-bottom: 3px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { justify-content: center; text-align: center; }
+      .bc-strip { grid-template-columns: 1fr; }
+      .gh-tiles { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .about-info { grid-template-columns: 1fr; }
+      .cf-row { grid-template-columns: 1fr; }
+      .hero-stats { position: static; transform: none; margin-top: 30px; }
+      .section { padding: 65px 0; }
+      .hero-h1 { font-size: 2rem; }
+      .sp-pill { bottom: 92px; right: 20px; }
+      .backtop-wrap { bottom: 22px; right: 16px; width: 54px; height: 54px; }
+      .scroll-kbd { display: none; }
+    }
+    @media(max-width:640px) {
+      .hero-stats { display: grid; grid-template-columns: 1fr 1fr; }
+      .hs-item { border-right: 1px solid var(--border2); border-bottom: 1px solid var(--border2); }
+      .hs-item:nth-child(2n) { border-right: none; }
+      .hs-item:last-child { border-bottom: none; }
+      .hs-num { font-size: 1.2rem; }
+    }
+    @media(max-width:480px) {
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .hero-btns { flex-direction: column; }
+      .btn-prim, .btn-out { justify-content: center; }
+      .container { padding: 0 18px; }
+      .hero-value { padding: 10px 13px; }
+      .hero-value p { font-size: 0.85rem; }
+      .ach-card { padding: 22px 18px; }
+      .ach-stats { grid-template-columns: 1fr; }
+      /* Case study flow on small screens */
+      .cs-flow { padding-left: 4px; }
+      .cs-flow::before { left: 19px; }
+      .cs-node { width: 32px; height: 32px; font-size: 0.8rem; border-radius: 10px; }
+      .cs-step-num { min-width: 14px; height: 14px; font-size: 0.5rem; }
+      .cs-card { margin-left: 44px; padding: 10px 12px; }
+      .cs-flow-arrow { width: 32px; height: 18px; }
+      .cs-stat { min-width: 70px; }
+    }

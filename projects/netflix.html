@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #141414;
+            color: #fff;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: linear-gradient(180deg, rgba(0,0,0,0.7) 10%, transparent);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 50px;
+            transition: background 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: #141414;
+        }
+
+        .navbar-brand {
+            color: #e50914 !important;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 15px;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            color: #b3b3b3 !important;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 3px;
+        }
+
+        .search-box input::placeholder {
+            color: #b3b3b3;
+        }
+
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1600') center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .btn-play {
+            background: #fff;
+            color: #000;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .btn-info {
+            background: rgba(109, 109, 110, 0.7);
+            color: #fff;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-play:hover, .btn-info:hover {
+            opacity: 0.8;
+        }
+
+        .content-section {
+            padding: 40px 50px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .movie-row {
+            display: flex;
+            overflow-x: scroll;
+            gap: 10px;
+            padding: 10px 0;
+            scrollbar-width: none;
+        }
+
+        .movie-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .movie-card {
+            min-width: 250px;
+            height: 140px;
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.1);
+            z-index: 10;
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .movie-title {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: #000;
+            padding: 40px 50px;
+            margin-top: 50px;
+            color: #808080;
+        }
+
+        .modal-content {
+            background: #181818;
+            color: #fff;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid #333;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">NETFLIX</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#" data-category="all">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-category="action">Action</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-category="comedy">Comedy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-category="drama">Drama</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-category="thriller">Thriller</a></li>
+                </ul>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search movies..." class="form-control">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Stranger Things</h1>
+            <p class="hero-description">
+                When a young boy disappears, his mother, a police chief and his friends must confront terrifying supernatural forces in order to get him back.
+            </p>
+            <button class="btn-play"><i class="fas fa-play"></i> Play</button>
+            <button class="btn-info"><i class="fas fa-info-circle"></i> More Info</button>
+        </div>
+    </div>
+
+    <!-- Content Sections -->
+    <div class="content-section">
+        <h2 class="section-title">Trending Now</h2>
+        <div class="movie-row" id="trending"></div>
+    </div>
+
+    <div class="content-section">
+        <h2 class="section-title">Action Movies</h2>
+        <div class="movie-row" id="action"></div>
+    </div>
+
+    <div class="content-section">
+        <h2 class="section-title">Comedy Movies</h2>
+        <div class="movie-row" id="comedy"></div>
+    </div>
+
+    <div class="content-section">
+        <h2 class="section-title">Drama Series</h2>
+        <div class="movie-row" id="drama"></div>
+    </div>
+
+    <div class="content-section">
+        <h2 class="section-title">Thriller Movies</h2>
+        <div class="movie-row" id="thriller"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Questions? Call 000-800-040-1843</p>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <p>FAQ</p>
+                    <p>Investor Relations</p>
+                    <p>Privacy</p>
+                </div>
+                <div class="col-md-3">
+                    <p>Help Centre</p>
+                    <p>Jobs</p>
+                    <p>Cookie Preferences</p>
+                </div>
+                <div class="col-md-3">
+                    <p>Account</p>
+                    <p>Ways to Watch</p>
+                    <p>Corporate Information</p>
+                </div>
+                <div class="col-md-3">
+                    <p>Media Centre</p>
+                    <p>Terms of Use</p>
+                    <p>Contact Us</p>
+                </div>
+            </div>
+            <p class="mt-4">Netflix Clone © 2024</p>
+        </div>
+    </footer>
+
+    <!-- Movie Modal -->
+    <div class="modal fade" id="movieModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle"></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="modalImage" class="w-100 mb-3" style="border-radius: 5px;">
+                    <p id="modalDescription"></p>
+                    <p><strong>Category:</strong> <span id="modalCategory"></span></p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-danger"><i class="fas fa-play"></i> Play Now</button>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Movie database
+            const movies = {
+                trending: [
+                    {title: 'The Dark Knight', img: 'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400', category: 'action', desc: 'Batman fights crime in Gotham City.'},
+                    {title: 'Inception', img: 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400', category: 'thriller', desc: 'A thief who steals secrets through dreams.'},
+                    {title: 'The Hangover', img: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400', category: 'comedy', desc: 'Three friends wake up from a bachelor party.'},
+                    {title: 'Breaking Bad', img: 'https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=400', category: 'drama', desc: 'A chemistry teacher turns to cooking meth.'},
+                    {title: 'Avengers', img: 'https://images.unsplash.com/photo-1635805737707-575885ab0820?w=400', category: 'action', desc: 'Superheroes unite to save the world.'}
+                ],
+                action: [
+                    {title: 'Mad Max', img: 'https://images.unsplash.com/photo-1594908900066-3f47337549d8?w=400', category: 'action', desc: 'A post-apocalyptic action film.'},
+                    {title: 'John Wick', img: 'https://images.unsplash.com/photo-1616530940355-351fabd9524b?w=400', category: 'action', desc: 'An ex-hitman seeks revenge.'},
+                    {title: 'Mission Impossible', img: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=400', category: 'action', desc: 'Ethan Hunt takes on impossible missions.'},
+                    {title: 'Fast & Furious', img: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400', category: 'action', desc: 'High-speed car chases and heists.'}
+                ],
+                comedy: [
+                    {title: 'Superbad', img: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400', category: 'comedy', desc: 'Two friends party before graduation.'},
+                    {title: 'The Office', img: 'https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?w=400', category: 'comedy', desc: 'Mockumentary about office life.'},
+                    {title: 'Friends', img: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400', category: 'comedy', desc: 'Six friends navigate life in NYC.'},
+                    {title: 'Brooklyn Nine-Nine', img: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=400', category: 'comedy', desc: 'Detectives solve crimes with humor.'}
+                ],
+                drama: [
+                    {title: 'The Crown', img: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400', category: 'drama', desc: 'The reign of Queen Elizabeth II.'},
+                    {title: 'Stranger Things', img: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400', category: 'drama', desc: 'Supernatural forces in a small town.'},
+                    {title: 'The Godfather', img: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400', category: 'drama', desc: 'The mafia family saga.'},
+                    {title: 'Shawshank Redemption', img: 'https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400', category: 'drama', desc: 'Hope and friendship in prison.'}
+                ],
+                thriller: [
+                    {title: 'Se7en', img: 'https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=400', category: 'thriller', desc: 'Detective hunts a serial killer.'},
+                    {title: 'Gone Girl', img: 'https://images.unsplash.com/photo-1595769816263-9b910be24d5f?w=400', category: 'thriller', desc: 'A woman disappears mysteriously.'},
+                    {title: 'Shutter Island', img: 'https://images.unsplash.com/photo-1533929736458-ca588d08c8be?w=400', category: 'thriller', desc: 'A marshal investigates a psychiatric facility.'},
+                    {title: 'Prisoners', img: 'https://images.unsplash.com/photo-1512070679279-8988d32161be?w=400', category: 'thriller', desc: 'A father searches for his daughter.'}
+                ]
+            };
+
+            let allMovies = [...movies.trending, ...movies.action, ...movies.comedy, ...movies.drama, ...movies.thriller];
+
+            // Function to create movie cards
+            function createMovieCard(movie) {
+                return `
+                    <div class="movie-card" data-title="${movie.title}" data-img="${movie.img}" data-category="${movie.category}" data-desc="${movie.desc}">
+                        <img src="${movie.img}" alt="${movie.title}">
+                        <div class="movie-title">${movie.title}</div>
+                    </div>
+                `;
+            }
+
+            // Load movies
+            $('#trending').html(movies.trending.map(createMovieCard).join(''));
+            $('#action').html(movies.action.map(createMovieCard).join(''));
+            $('#comedy').html(movies.comedy.map(createMovieCard).join(''));
+            $('#drama').html(movies.drama.map(createMovieCard).join(''));
+            $('#thriller').html(movies.thriller.map(createMovieCard).join(''));
+
+            // Movie card click
+            $(document).on('click', '.movie-card', function() {
+                $('#modalTitle').text($(this).data('title'));
+                $('#modalImage').attr('src', $(this).data('img'));
+                $('#modalDescription').text($(this).data('desc'));
+                $('#modalCategory').text($(this).data('category').toUpperCase());
+                $('#movieModal').modal('show');
+            });
+
+            // Search functionality
+            $('#searchInput').on('keyup', function() {
+                const searchTerm = $(this).val().toLowerCase();
+                $('.movie-card').each(function() {
+                    const title = $(this).data('title').toLowerCase();
+                    if(title.includes(searchTerm)) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
+
+            // Category filter
+            $('.nav-link[data-category]').on('click', function(e) {
+                e.preventDefault();
+                const category = $(this).data('category');
+                
+                if(category === 'all') {
+                    $('.movie-card').show();
+                } else {
+                    $('.movie-card').each(function() {
+                        if($(this).data('category') === category) {
+                            $(this).show();
+                        } else {
+                            $(this).hide();
+                        }
+                    });
+                }
+            });
+
+            // Navbar scroll effect
+            $(window).scroll(function() {
+                if($(this).scrollTop() > 100) {
+                    $('.navbar').addClass('scrolled');
+                } else {
+                    $('.navbar').removeClass('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

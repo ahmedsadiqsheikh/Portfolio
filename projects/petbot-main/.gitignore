@@ -1,0 +1,24 @@
+# Backup / dev artifacts (not for production)
+images_src/_original/
+
+# Private config (admin credentials — never commit)
+config.js
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Logs / temp
+*.log
+*.tmp
+__tmp_*
+
+# Archives
+*.zip
+*.rar
+*.7z

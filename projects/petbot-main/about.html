@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PETBOT | About Us — PET Packaging Experts</title>
+<meta name="description" content="Discover PETBOT’s story, mission and team — advanced, food-grade PET packaging built on modern technology, environmental responsibility and strong quality control.">
+<meta name="keywords" content="about PETBOT, PET packaging company, PET manufacturing, sustainable packaging, food grade packaging, our story, our mission">
+<meta name="robots" content="index, follow">
+<meta name="author" content="PETBOT Industries">
+<link rel="canonical" href="https://petbot.com/about.html">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PETBOT">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="PETBOT | About Us — PET Packaging Experts">
+<meta property="og:description" content="Discover PETBOT’s story, mission and team — advanced, food-grade PET packaging built on modern technology, environmental responsibility and strong quality control.">
+<meta property="og:url" content="https://petbot.com/about.html">
+<meta property="og:image" content="https://petbot.com/og-image.png">
+<meta property="og:image:alt" content="PETBOT logo">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PETBOT | About Us — PET Packaging Experts">
+<meta name="twitter:description" content="Discover PETBOT’s story, mission and team — advanced, food-grade PET packaging built on modern technology, environmental responsibility and strong quality control.">
+<meta name="twitter:image" content="https://petbot.com/og-image.png">
+  <meta name="twitter:image:alt" content="PETBOT logo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="(prefers-reduced-motion: no-preference)">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=optional" rel="stylesheet" media="(prefers-reduced-motion: reduce)">
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/colors.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/footer.css">
+<style>
+/* HEADER — forest-toned (matches the brand; the old cyan tint was off-palette) */
+.about-header{
+  position: relative;
+  text-align:center;
+  padding:130px 20px 140px;
+  height: 500px;
+  width: 100%;
+  background:
+    radial-gradient(800px 420px at 85% -10%, rgba(var(--pb-mint-rgb), 0.14), transparent 62%),
+    linear-gradient(180deg, rgba(13,43,31,0.9) 0%, rgba(18,55,42,0.78) 100%),
+    url(images_src/header3.webp) center / cover no-repeat;
+  color: #fff;
+}
+@media (max-width:500px) {
+  .about-header{
+    height: 420px;
+    padding: 96px 20px 116px;
+  }
+}
+
+.about-header .sec-eyebrow{
+  margin-bottom: 24px;
+}
+
+.about-header h1{
+  font-size:52px;
+  margin-bottom:18px;
+  color:#fff;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.35);
+}
+
+.about-header p{
+  font-size:18px;
+  max-width:680px;
+  margin:auto;
+  color: rgba(255,255,255,0.92);
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/*OUR STORY SECTION*/
+.story-section{
+  max-width:1200px;
+  margin:80px auto;
+  display:flex;
+  flex-wrap:wrap;
+  padding:80px 40px;
+  gap:45px;
+  border-radius:20px;
+  background:var(--pb-off-white);
+  box-shadow:0 2px 10px rgba(0,0,0,0.06);
+  border-left:6px solid var(--pb-deep-forest);
+}
+
+.story-section img{
+  flex:0 0 auto;
+  width:100%;
+  max-width:430px;
+  height:auto; /* preserve natural aspect ratio — same fix as mission image */
+  border-radius:16px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.12);
+  transition:0.3s;
+}
+
+.story-text{
+  flex:1;
+}
+
+.story-text h2{
+  color: var(--pb-deep-forest);
+  font-size: var(--pb-fs-h2);
+  margin-bottom:18px;
+}
+
+.story-text p{
+  font-size:19px;
+  margin-bottom:12px;
+}
+
+/*OUR MISSION SECTION*/
+.mission-section{
+  max-width:1200px;
+  margin:80px auto;
+  display:flex;
+  flex-wrap:wrap;
+  padding:80px 40px;
+  gap:45px;
+  border-radius:20px;
+  background:var(--pb-off-white);
+  box-shadow:0 2px 10px rgba(0,0,0,0.06);
+  border-right:6px solid  var(--pb-deep-forest);
+}
+
+.mission-section img{
+  flex:0 0 auto;
+  width:100%;
+  max-width:430px;
+  height:auto; /* preserve natural aspect ratio — flex:1 stretched the image */
+  border-radius:16px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.12);
+  transition:0.3s;
+}
+
+.mission-text{
+  flex:1;
+}
+
+.mission-text h2{
+  color: var(--pb-deep-forest);
+  font-size: var(--pb-fs-h2);
+  margin-bottom:18px;
+}
+
+.mission-text p{
+  font-size:19px;
+  margin-bottom:12px;
+}
+
+/* CARDS */
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+  padding:70px 20px;
+}
+.card img{
+  width: 100%;
+  height: 150px;
+}
+.card{
+  background: var(--pb-off-white);
+  border:1px solid rgba(0,0,0,0.06);
+  border-radius:16px;
+  padding:30px;
+  max-width:330px;
+  text-align:center;
+  box-shadow:0 1px 3px rgba(0,0,0,0.06);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 6px 16px rgba(0,0,0,0.08);
+}
+
+.card h3{
+  font-size: var(--pb-fs-h3);
+  font-weight: 600;
+  margin-bottom:12px;
+  color:  var(--pb-deep-forest);
+}
+.card p{
+  font-size:17px;
+}
+
+/* meet our team */
+.about-card {
+  background: var(--pb-off-white);
+  border:1px solid rgba(0,0,0,0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.about-card img {
+  height: 240px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.about-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+}
+
+.about-card h5 {
+  margin-top: 15px;
+  font-weight: 600;
+  color: var(--pb-deep-forest);
+}
+
+.about-card p {
+  font-size: 14px;
+  margin-top: 8px;
+  color: black;
+}
+
+/* Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* crousel  */
+.offers-3d-wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 90px auto;
+  perspective: 1400px;
+  position: relative;
+}
+
+/* Title */
+.section-title {
+  text-align: center;
+  font-size: var(--pb-fs-h2);
+  font-weight: 700;
+  margin-bottom: 35px;
+  color: var(--pb-deep-forest);
+}
+
+/* 3D Carousel Area */
+.offers-3d {
+  width: 100%;
+  height: 380px;
+  position: relative;
+  bottom: 50px;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(.17,.67,.32,1);
+}
+
+/* Cards */
+.offer-card {
+  position: absolute;
+  width: 320px;
+  height: 360px;
+  left: 50%;
+  top: 50%;
+  margin-left: -160px;
+  margin-top: -180px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+
+  transform-style: preserve-3d;
+}
+
+.offer-card .img {
+  height: 60%;
+  background-size: cover;
+  background-position: center;
+}
+
+.offer-card .body {
+  padding: 15px;
+}
+
+.offer-card h3 {
+  margin: 0;
+  color: var(--pb-deep-forest);
+  font-size: 24px !important;
+  font-weight: 500;
+}
+
+.offer-card p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.offer-price {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--pb-dark);
+}
+
+/* OFFER BADGE */
+.offer-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #dc2626;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---------------------------- */
+/* LEFT & RIGHT ARROWS ON CARD */
+/* ---------------------------- */
+
+.arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #111;
+  color: #fff;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: 0.25s;
+}
+
+.arrow-btn:hover {
+  background: #333;
+}
+
+/* Left Arrow */
+#prevOffer {
+  left: -60px; /* adjust for position */
+}
+
+/* Right Arrow */
+#nextOffer {
+  right: -60px;
+}
+
+/* Dots */
+.offers-dots {
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-top: 25px;
+}
+
+.offers-dots button {
+  width: 12px;
+  height: 12px;
+  background: #cbd5e1;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+}
+
+.offers-dots button.active {
+  background: #111;
+}
+/* end */
+
+/* narrow screens: the 3D carousel's projected edges can spill past the
+   viewport (and the prev/next arrows sat off-screen at -60px anyway), so
+   clip the scene and pull the arrows into view. Applies up to 1319px —
+   from 1320px up the 1200px wrap gains >=60px side margins, so the
+   -60px arrows fit back outside the wrap without overhanging the viewport. */
+@media (max-width: 1319px) {
+  .offers-3d-wrap {
+    overflow: hidden;
+  }
+  #prevOffer {
+    left: 10px;
+  }
+  #nextOffer {
+    right: 10px;
+  }
+}
+/* why choose us  */
+          .hero-img {
+  width: 100%;
+  height: 350px;
+  position: relative;
+  top: 30px;
+}
+
+.hero-img img {
+  /* width: 100%; */
+  height: 300px;
+  border-radius: 20px;
+  object-fit: cover;
+  position: absolute;
+  cursor: pointer;
+  transition: z-index 0.2s, transform 0.4s ease,box-shadow 0.4s ease;
+  transition: all 0.4s ease;
+}
+
+/* first image */
+.hero-img-1 {
+  width: 80%;
+  /* top: 40px; */
+  left: 0;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1;
+}
+/* second image (slightly upper & right) */
+.hero-img-2 {
+  width: 80%;
+  top: 40px;
+  left: 100px;
+  box-shadow:0 8px 18px rgba(0,0,0,0.18);
+  z-index: 2;
+}
+.hero-img img.active {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+.hero-text{
+  position: relative;
+  top: 30px;
+}
+.hero-text h1,
+.hero-text h3{
+  text-transform: capitalize;
+  font-size: 28px; /* supporting sub-heading */
+  text-align: left;
+  margin-left: 30px;
+  margin-bottom: 15px;
+}
+.hero-text p{
+  word-spacing: 2px;
+  margin-left: 30px;
+  line-height: 2;
+}
+.hero-text .btn{
+  margin: 15px 0 15px 30px;
+}
+/* Tablets */
+@media (max-width: 768px) {
+  .hero-img {
+    max-width: 360px;
+    height: 280px;
+    margin: auto;
+    position: relative;
+    top: 30px;
+  }
+  .hero-text h1,
+  .hero-text h3{
+    margin-left: 30px;
+    }
+  .hero-img img {
+    width: 80%;
+  } 
+
+  .hero-img-2 {
+    top: 30px;
+    left: 50px;
+  }
+}
+/* Mobile */
+@media (max-width: 576px) {
+  .hero-img {
+    max-width: 100%;
+    height: 250px;
+    margin: auto;
+    margin-bottom: 50px;
+  }
+  .hero-text{
+    padding: 0;
+  }
+  .hero-img img {
+    width: 90%;
+  }
+
+  .hero-img-1 {
+    top: 0;
+    left: 0;
+  }
+
+  .hero-img-2 {
+    top: 40px;
+    left: 30px;
+  }
+}
+/* Tablets */
+@media (max-width: 992px) {
+  .story-section img,
+  .mission-section img,
+  .story-text,
+  .mission-text {
+    max-width: 48%;
+  }
+}
+
+/* Small devices / Mobile */
+@media (max-width: 768px) {
+  .story-section,
+  .mission-section {
+    flex-direction: column !important;
+    text-align: center;
+  }
+
+  .story-section img,
+  .mission-section img,
+  .story-text,
+  .mission-text {
+    max-width: 100%;
+    margin: 10px 0;
+  }
+
+  .mission-section {
+    flex-direction: column; /* reverse layout off for mobile */
+  }
+}
+
+/* faqs css  */        /* FAQ section: narrower max-width (don't override Bootstrap .container globally) */
+        .faq-section .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .header h2 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: #fff;
+            border: 2px solid var(--pb-border);
+            color: var(--pb-dark);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: #f0f3f1;
+            transform: translateY(-1px);
+            border-color: #cfd8d2;
+        }
+
+        /* selected tab = attention, so it carries the green */
+        .tab-btn.active {
+            background: var(--pb-green);
+            color: #fff;
+            border-color: var(--pb-green);
+        }
+
+        .faq-container {
+            display: none;
+        }
+
+        .faq-container.active {
+            display: block;
+        }
+
+        .faq-item {
+            background: white;
+            border:1px solid rgba(0,0,0,0.08);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--pb-deep-forest);
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .faq-question:hover {
+            opacity: 0.95;
+        }
+
+        .faq-icon {
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 25px;
+            background: white;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+            padding: 20px 25px;
+        }
+
+        @media (max-width: 768px) {
+            .header h2 {
+                font-size: 2em;
+            }
+            
+            .tab-btn {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+            
+            .faq-question {
+                font-size: 16px;
+                padding: 15px 20px;
+            }
+        }
+        /* end */
+
+/* ============================================================
+   PREMIUM POLISH — matches the homepage post-hero treatment
+   ============================================================ */
+/* refined FAQ header (desktop; the existing mobile media query keeps 2em) */
+.header .sec-eyebrow{
+  margin-bottom: 14px;
+}
+@media (min-width: 769px){
+  .header h2{
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--pb-deep-forest);
+  }
+}
+
+/* values cards — full-width centered header inside the flex row */
+.cards{
+  text-align: center;
+}
+.cards .sec-eyebrow,
+.cards .cards-title{
+  flex: 0 0 100%;
+}
+.cards .cards-title{
+  font-size: var(--pb-fs-h2);
+  font-weight: 700;
+  color: var(--pb-deep-forest);
+  letter-spacing: -0.3px;
+  margin: 0 0 46px;
+}
+
+/* team 3D carousel header */
+.offers-3d-wrap{
+  text-align: center;
+}
+.offers-3d-wrap .sec-eyebrow{
+  margin-bottom: 12px;
+}
+
+/* why choose us (about variant) — eyebrow + editorial column */
+#about-why{
+  padding: 30px 60px;
+  text-align: center;
+}
+#about-why > h2{
+  margin-bottom: 30px;
+}
+#about-why .hero-text{
+  top: 0;
+  text-align: left;
+}
+#about-why .hero-text h3{
+  margin: 0 0 18px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--pb-deep-forest);
+  letter-spacing: -0.4px;
+}
+#about-why .hero-text p{
+  margin: 0;
+  line-height: 1.85;
+}
+#about-why .hero-img{
+  top: 0;
+  height: 400px;
+}
+#about-why .hero-img img{
+  height: 340px;
+  border-radius: 26px;
+  box-shadow: 0 20px 44px rgba(13,43,31,0.16);
+}
+#about-why .hero-img-2{
+  top: 52px;
+  left: 92px;
+}
+@media (max-width: 768px){
+  #about-why{ padding: 30px 20px; }
+  #about-why .hero-img{ height: 280px; }
+  #about-why .hero-img img{ height: 240px; }
+  #about-why .hero-img-2{ top: 30px; left: 50px; }
+}
+</style>
+<link rel="stylesheet" href="css/typography.css">
+<link rel="stylesheet" href="css/aos-custom.css">
+<link rel="stylesheet" href="css/micro-animations.css">
+</head>
+<body>
+
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <span class="preloader-spinner" aria-hidden="true"></span>
+      <span class="preloader-title">PETBOT</span>
+      <span class="preloader-text" role="status">Loading<span class="preloader-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <nav class="navbar navbar-expand-lg  bg-light">
+    <div class="container-fluid">
+      <i class="bi bi-list" id="toggleBtn"></i>
+      <a class="navbar-brand" href="index.html"><img src="images_src/logo/logo1.webp" width="100" height="100" alt=""></a>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav  mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="gallery.html">Gallery</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link" role="button" data-bs-toggle="dropdown" aria-expanded="false" tabindex="0">
+              Products 
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="bottles.html">Bottles</a></li>
+              <li><a class="dropdown-item" href="jar.html">Jars</a></li>
+              <li><a class="dropdown-item" href="glass.html">Cup</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" aria-disabled="true" href="contact.html">Contact</a>
+        <li><a href="signup.html" class="btn text-light reg-btn btn-success fw-bold ms-3 mt-2">Register</a></li>
+          </li>
+        </ul> 
+      </div>
+      <a href="cart.html" class="cart-nav-link" aria-label="Cart"><i class="bi bi-cart3"></i><span class="cart-count">0</span></a>
+      <a href="wishlist.html" class="wishlist-nav-link" aria-label="Wishlist"><i class="bi bi-heart"></i><span class="wishlist-count">0</span></a>
+      <i class="bi bi-search search-glass bi-rotate-90" onclick="openSearch()"></i>
+    </div>
+    
+<!-- Search Slide Panel -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+        <button class="close-search bg-success" onclick="closeSearch()">
+            <i class="bi bi-x-lg text-light"></i>
+        </button>
+        <label class="visually-hidden" for="searchInput">Search</label>
+        <input type="text" id="searchInput" name="search" placeholder="Search here..." />
+        <button class="search-btn bg-success">Search</button>
+    </div>
+</div>
+  </nav>
+  <!-- Sidebar -->
+  <div id="sidebar" class="alert alert-light">
+    <!-- Close button -->
+    <i class="bi bi-x-lg" id="sidebarClose"></i>
+    <a href="index.html" class="d-block" aria-label="PETBOT — Home"><img loading="lazy" src="images_src/logo/logo1.webp" width="150" height="150" class="d-block mx-auto" alt="PETBOT"></a>
+    <ul>
+      <li><a class="side-link" href="index.html">Home</a></li>
+      <hr>
+      <li><a class="side-link" href="about.html">About Us</a></li>
+      <hr>
+      <li><a class="side-link" href="gallery.html">Gallery</a></li>
+      <hr>
+      <li><a class="side-link" href="wishlist.html">Wishlist</a></li>
+      <hr>
+      <li><a class="side-link" href="cart.html">Cart</a></li>
+      <hr>
+      <li class="nav-item dropdown">
+        <a class=" dropdown-toggle side-link" role="button" data-bs-toggle="collapse"
+          data-bs-target="#sidebarProducts" aria-expanded="false" tabindex="0">
+          Products
+        </a>
+        <hr>
+        <ul class="collapse bg-light" id="sidebarProducts">
+          <li><a class="side-link" href="bottles.html">Bottles</a></li>
+          <li><a class="side-link" href="jar.html">Jars</a></li>
+          <li><a class="side-link" href="glass.html">Cup</a></li>
+        </ul>
+      </li>
+      <li><a class="side-link" href="contact.html">Contact</a></li>
+         <li><a href="signup.html" class="btn text-light bg-dark fw-bold mt-2">Register</a></li>
+      <hr>
+    </ul>
+  </div>
+  <!-- overlay -->
+  <div id="overlay"></div>
+<!-- HEADER -->
+<section class="about-header">
+  <span class="sec-eyebrow" data-aos="fade-down">About Us</span>
+  <h1 data-aos="fade-down">About PETBOT</h1>
+  <p data-aos="fade-up" data-aos-delay="150">Delivering high-quality plastic packaging solutions with innovation, safety, and sustainability.</p>
+</section>
+<!-- stats counters -->
+<section class="stats-band">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      <div class="col-6 col-md-3" data-aos="fade-up">
+        <div class="stat-box">
+          <h3><span class="counter" data-target="500">0</span>+</h3>
+          <p>Happy Customers</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="stat-box">
+          <h3><span class="counter" data-target="100">0</span>+</h3>
+          <p>Products</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="stat-box">
+          <h3><span class="counter" data-target="25">0</span>+</h3>
+          <p>Cities</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="stat-box">
+          <h3><span class="counter" data-target="10">0</span>+</h3>
+          <p>Years</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- OUR STORY -->
+<section class="story-section" data-aos="fade-up">
+  <div class="story-text">
+    <span class="sec-eyebrow">Since Day One</span>
+    <h2>Our Story</h2>
+    <p>PETBOT began with a strong vision: creating packaging that is safe, reliable, and environmentally responsible. What started as a small idea quickly grew into a professional manufacturing unit serving multiple industries.</p>
+    <p>Our journey reflects dedication, innovation, and continuous learning — shaping us into a trusted name in PET packaging solutions.</p>
+  </div>
+
+  <img loading="lazy" data-aos="fade-up" src="images_src/petcontainer.webp" alt="PET containers manufactured by PETBOT" width="612" height="408">
+</section>
+<!-- OUR MISSION -->
+<section class="mission-section" data-aos="fade-up">
+  <img loading="lazy" data-aos="fade-up" src="images_src/header4.webp" alt="Recyclable PET jars and cups" width="1199" height="647">
+
+  <div class="mission-text">
+    <span class="sec-eyebrow">What Drives Us</span>
+    <h2>Our Mission</h2>
+    <p>Our mission is to deliver advanced PET packaging that meets global standards through modern technology, environmental responsibility, and strong quality control.</p>
+    <p>We aim to support industries with solutions that improve safety, efficiency, and sustainability — ensuring a better tomorrow.</p>
+  </div>
+</section>
+<!-- CARDS -->
+<section class="cards">
+  <span class="sec-eyebrow" data-aos="fade-up">What We Stand For</span>
+  <h2 class="cards-title" data-aos="fade-up">Our Values</h2>
+  <div class="card" data-aos="fade-up">
+    <img loading="lazy" src="images_src/goal.avif" class="rounded" alt="" width="626" height="391">
+    <h3>Our Goal</h3>
+    <p>Leading the future of plastic packaging with innovation and sustainability.</p>
+  </div>
+
+  <div class="card" data-aos="fade-up" data-aos-delay="100">
+    <img loading="lazy" src="images_src/corevalue.avif" alt="" width="740" height="740">
+    <h3>Core Values</h3>
+    <p>Quality • Innovation • Reliability • Sustainability</p>
+  </div>
+
+  <div class="card" data-aos="fade-up" data-aos-delay="200">
+    <img loading="lazy" src="images_src/commit.webp" alt="" width="612" height="408">
+    <h3>Commitment</h3>
+    <p>We focus on eco-friendly materials and responsible production.</p>
+  </div>
+</section>
+<div class="offers-3d-wrap" data-aos="fade-up">
+
+  <span class="sec-eyebrow">Meet the Team</span>
+  <h2 class="section-title">Our Team</h2>
+
+  <button id="prevOffer" class="arrow-btn">⟨</button>
+  <button id="nextOffer" class="arrow-btn">⟩</button>
+
+  <div id="offersScene" class="offers-3d"></div>
+
+  <div id="offersDots" class="offers-dots"></div>
+</div>
+
+<!-- why choose us  -->
+  <div class="container-fluid mt-5 mb-5" id="about-why">
+    <span class="sec-eyebrow" data-aos="fade-up">Why PETBOT</span>
+    <h2 class="text-center text-capitalize fw-bold" data-aos="fade-up">why choose petbot?</h2>
+    <div class="row">
+    <div class="col-12 col-md-6">
+      <div class="hero-text" data-aos="fade-right">
+      <h3>PETBOT — Leading PET Packaging Solutions</h3>
+      <p class="">PETBOT specializes in premium, eco-friendly, food-grade PET packaging, offering end-to-end solutions from raw
+        material sourcing to high-quality finished bottles, jars and cups. With a strong commitment to sustainability,
+        PETBOT ensures low carbon emissions and high recyclability, making PET a superior alternative to paper, glass,
+        and metal packaging. Equipped with advanced, digitalized production lines, PETBOT manufactures millions of
+        PET bottles, jars and cups.
+      </p>
+      </div>
+    </div>
+ <div class="col-12 col-md-6 mb-5">
+  <div class="hero-img position-relative" data-aos="zoom-in">
+    <img loading="lazy" src="images_src/hero3.webp" class="hero-img-1" alt="" width="1400" height="2100">
+    <img loading="lazy" src="images_src/hero4.webp" class="hero-img-2" alt="" width="1400" height="933">
+  </div>
+</div>
+    </div>
+  </div>
+  <!-- faqs question -->
+       <div class="container mt-5 faq-section">
+        <div class="header">
+            <span class="sec-eyebrow" data-aos="fade-up">Support</span>
+            <h2 data-aos="fade-up">FAQs</h2>
+        </div>
+
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="showCategory('bottles')" data-aos="fade-up">🍶 Bottles</button>
+            <button class="tab-btn" onclick="showCategory('jars')" data-aos="fade-up" data-aos-delay="100">🏺 Jars</button>
+            <button class="tab-btn" onclick="showCategory('cups')" data-aos="fade-up" data-aos-delay="200">🧃 Cups</button>
+            <button class="tab-btn" onclick="showCategory('general')" data-aos="fade-up" data-aos-delay="300">ℹ️ General</button>
+        </div>
+
+        <!-- Bottles FAQs -->
+        <div id="bottles" class="faq-container active">
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What are PETBOT bottles?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    PETBOT bottles are food-grade PET (Polyethylene Terephthalate) bottles used for water, juices, edible oils, carbonated drinks and household products. They are lightweight, shatter-resistant and 100% recyclable.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What material are the bottles made of?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Our bottles are made from virgin, food-grade PET — a BPA-free, odourless and taste-neutral polymer that is strong and crystal-clear. It is one of the most trusted materials for food and beverage packaging worldwide.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What sizes are available for bottles?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    We manufacture bottles from 150ml up to 3000ml. Custom capacity, neck finishes and colours can be developed for bulk and B2B orders.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Are PETBOT bottles safe for food and beverages?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes. Every bottle is produced from food-grade, BPA-free PET that meets international safety standards, so it is safe for water, juices, oils and dairy. A food-grade certificate is available on request.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can I get custom labels and branding on bottles?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Absolutely — custom labelling, private-label branding, coloured preforms and custom caps are all available for bulk orders. Share your design and our team will guide you through production.
+                </div>
+            </div>
+        </div>
+
+        <!-- Jars FAQs -->
+        <div id="jars" class="faq-container">
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What are PETBOT jars best used for?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    PETBOT jars are ideal for dry goods, spices, sweets, pickles, cosmetics, creams and household storage. Their clear, lightweight body shows off your product while protecting it from moisture and dust.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Are the jars airtight?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Our jars pair with secure screw or tamper-evident caps that keep contents fresh and protected during transport and shelf life. Ask us for the right cap and seal for your product.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What sizes are available for jars?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Jars are available in standard sizes from 100ml to 5L, with custom moulds available for larger bulk orders.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Are PET jars safe for food storage?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes — our jars are made from the same food-grade, BPA-free PET as our bottles, making them safe for storing food, beverages and personal-care products.
+                </div>
+            </div>
+        </div>
+
+        <!-- Cups FAQs -->
+        <div id="cups" class="faq-container">
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Are PET cups safe for cold drinks?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes. PET cups are designed for cold and ambient-temperature beverages, smoothies, desserts, parties and food service. They are strong, leak-resistant and food-grade.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What sizes are available for cups?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    We produce cups from 7oz to 16oz (roughly 200ml to 500ml) in stepped, U-shape and straight-wall designs — the same styles used in cafés and quick-service restaurants.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Are PET cups recyclable?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes — PET is one of the most widely recycled plastics. Our cups can be recycled into new containers, sheets and fibres, supporting a circular economy.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can cups be custom printed?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Custom printing, colours and branding are available for bulk cup orders, so your cups can carry your logo and design.
+                </div>
+            </div>
+        </div>
+
+        <!-- General FAQs -->
+        <div id="general" class="faq-container">
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What is the minimum order quantity (MOQ)?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    MOQ depends on the product and the level of customisation. Standard bottles, jars and cups have a low MOQ, while fully custom orders start from a moderate volume — contact us for a precise quote.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Do you provide samples before a bulk order?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes. Samples of all our bottles, jars and cups are available on request. Sample charges are adjusted against your first bulk order.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Is there a discount for bulk orders?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! Bulk and B2B orders get special pricing, and custom manufacturing and private labelling are quoted separately. Reach out for a tailored quotation.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How many days will delivery take?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Standard delivery takes 5–7 working days, with an express option of 2–3 days. Tracking details are shared via SMS or email after dispatch.
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How can I contact customer support?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Our team is available Monday to Saturday, 9 AM to 6 PM. Email petbot@gmail.com or call / WhatsApp 0316 0260319 — we usually reply within one business day.
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- About -->
+      <div class="footer-col footer-about">
+        <a href="index.html" class="d-block" aria-label="PETBOT — Home"><img loading="lazy" src="images_src/logo/logo1.webp" width="110" alt="PETBOT Logo" class="footer-brand-img" height="110"></a>
+        <h2 class="footer-logo">PETBOT</h2>
+        <p class="footer-text">
+          Your trusted partner in premium PET packaging solutions. We craft durable,
+          lightweight and food-grade PET bottles, jars and cups designed to protect
+          your product and elevate your brand.
+        </p>
+        <div class="footer-contact">
+          <p><i class="bi bi-geo-alt-fill"></i> Baldia Town, Karachi, Pakistan</p>
+          <p><i class="bi bi-telephone-fill"></i> 0316 0260319</p>
+          <p><i class="bi bi-envelope-fill"></i> petbot@gmail.com</p>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="admin/index.html">Admin Panel</a></li>
+        </ul>
+      </div>
+
+      <!-- Products -->
+      <div class="footer-col">
+        <h3>Products</h3>
+        <ul class="footer-links">
+          <li><a href="bottles.html">Bottles</a></li>
+          <li><a href="jar.html">Jars</a></li>
+          <li><a href="glass.html">Cups &amp; Glasses</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul class="footer-links">
+          <li><a href="about.html">Custom Manufacturing</a></li>
+          <li><a href="about.html">Private Labeling</a></li>
+          <li><a href="contact.html">Bulk Orders</a></li>
+          <li><a href="contact.html">Design Support</a></li>
+          <li><a href="about.html">Fast Delivery</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter + Social -->
+      <div class="footer-col footer-news">
+        <h3>Newsletter</h3>
+        <p class="footer-text">Subscribe for product updates, offers and industry news.</p>
+        <form class="footer-newsletter js-newsletter" novalidate>
+          <label class="visually-hidden" for="footerEmail">Email address</label>
+          <input type="email" id="footerEmail" name="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Subscribe"><i class="bi bi-send-fill"></i></button>
+        </form>
+        <span class="news-msg" role="status"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>&copy; 2025 PETBOT Industries. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="about.html">Privacy Policy</a>
+        <span>&bull;</span>
+        <a href="contact.html">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- end -->
+  <script>
+
+    const offers = [
+  {
+    img: "images_src/ourteam1.avif",
+    title: "Packaging Specialist",
+    text: "Packaging specialist with a focus on durable and eco-friendly PET bottle solutions.",
+  },
+  {
+    img: "images_src/ourteam2.avif",
+    title: "Quality Control Lead",
+    text: "Oversees quality control to ensure PETBOT products meet international standards.",
+    
+  },
+  { 
+    img: "images_src/ourteam3.webp",
+    title: "Production Engineer",
+    text: "Expert in modern manufacturing processes and production optimization.",
+  },
+  {
+    img: "images_src/ourteam4.webp",
+    title: "Client Success Manager",
+    text: "Handles client coordination and ensures tailored packaging solutions.",
+  }
+];
+
+const scene = document.getElementById("offersScene");
+const dots = document.getElementById("offersDots");
+const prevBtn = document.getElementById("prevOffer");
+const nextBtn = document.getElementById("nextOffer");
+
+let index = 0;
+let radius = 450;
+let autoSlide;
+
+/* BUILD CAROUSEL */
+function buildCarousel() {
+  const total = offers.length;
+  const deg = 360 / total;
+
+  scene.innerHTML = "";
+  dots.innerHTML = "";
+
+  offers.forEach((o, i) => {
+    let card = document.createElement("div");
+    card.className = "offer-card";
+    card.style.transform = `rotateY(${deg * i}deg) translateZ(${radius}px)`;
+
+    card.innerHTML = `
+      <div class="img" style="background-image:url(${o.img})"></div>
+      <div class="body">
+        <h3>${o.title}</h3>
+        <p>${o.text}</p>
+      </div>
+    `;
+
+    scene.appendChild(card);
+
+    let dot = document.createElement("button");
+    if(i === 0) dot.classList.add("active");
+    dot.addEventListener("click", () => goTo(i));
+    dots.appendChild(dot);
+  });
+
+  rotateCarousel();
+}
+
+/* ROTATE */
+function rotateCarousel() {
+  const deg = 360 / offers.length;
+  scene.style.transform = `rotateY(${-index * deg}deg)`;
+
+  [...dots.children].forEach((d, i) => {
+    d.classList.toggle("active", i === index);
+  });
+}
+
+/* NEXT + PREV */
+function next() {
+  index = (index + 1) % offers.length;
+  rotateCarousel();
+}
+
+function prev() {
+  index = (index - 1 + offers.length) % offers.length;
+  rotateCarousel();
+}
+
+function goTo(i) {
+  index = i;
+  rotateCarousel();
+}
+
+/* AUTO SLIDE EVERY 2 SECONDS */
+function startAutoSlide() {
+  clearInterval(autoSlide);
+  autoSlide = setInterval(next, 2000);
+}
+
+prevBtn.onclick = () => { prev(); startAutoSlide(); };
+nextBtn.onclick = () => { next(); startAutoSlide(); };
+
+buildCarousel();
+startAutoSlide();
+        // overlap images
+  const img1 = document.querySelector(".hero-img-1");
+  const img2 = document.querySelector(".hero-img-2");
+
+  img1.addEventListener("click", () => {
+    img1.style.zIndex = 2;
+    img2.style.zIndex = 1;
+
+    img1.classList.add("active");
+    img2.classList.remove("active");
+  });
+
+  img2.addEventListener("click", () => {
+    img2.style.zIndex = 2;
+    img1.style.zIndex = 1;
+
+    img2.classList.add("active");
+    img1.classList.remove("active");
+  });
+  // end
+    // faqs css
+      function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isOpen = faqItem.classList.contains('open');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('open');
+            });
+            
+            // Toggle current FAQ
+            if (!isOpen) {
+                faqItem.classList.add('open');
+            }
+        }
+        function showCategory(category) {
+            // Hide all containers
+            document.querySelectorAll('.faq-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected container
+            document.getElementById(category).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Close all open FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('open');
+            });
+        }
+  </script>
+  <script src="js/script.js"></script>
+  <script src="js/nav.js"></script>
+ <script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/products.js"></script>
+<script src="js/search.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+ <script src="js/aos-init.js"></script>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+</body>
+</html>

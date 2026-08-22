@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="D9YRXNW8zCNwxHyCMC9lk7lIWLMv17l-eLsnYuUcq7g" />
+  <link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/colors.css">
+<link rel="stylesheet" href="css/buttons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="(prefers-reduced-motion: no-preference)">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=optional" rel="stylesheet" media="(prefers-reduced-motion: reduce)">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/aos-custom.css">
+  <link rel="stylesheet" href="css/micro-animations.css">
+  <title>PETBOT | Order Confirmed</title>
+  <meta name="description" content="Your PETBOT order has been placed successfully. Thank you for shopping with PETBOT!">
+  <meta name="keywords" content="order confirmed, order success, PETBOT order">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="PETBOT Industries">
+  <link rel="canonical" href="https://petbot.com/order-success.html">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PETBOT">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="PETBOT | Order Confirmed">
+  <meta property="og:description" content="Your PETBOT order has been placed successfully. Thank you for shopping with PETBOT!">
+  <meta property="og:url" content="https://petbot.com/order-success.html">
+  <meta property="og:image" content="https://petbot.com/og-image.png">
+  <meta property="og:image:alt" content="PETBOT logo">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PETBOT | Order Confirmed">
+  <meta name="twitter:description" content="Your PETBOT order has been placed successfully. Thank you for shopping with PETBOT!">
+  <meta name="twitter:image" content="https://petbot.com/og-image.png">
+  <meta name="twitter:image:alt" content="PETBOT logo">
+  <style>
+    .success-hero {
+      background: linear-gradient(160deg, var(--pb-forest-deep) 0%, var(--pb-deep-forest) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 70px 20px 110px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .check-circle {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      animation: popIn 0.45s ease;
+    }
+
+    .check-circle i {
+      color: var(--pb-green);
+      font-size: 46px;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .success-hero h1 {
+      font-size: 48px; /* H1 scale 48–64 */
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .success-hero p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.88);
+      margin: 0;
+    }
+
+    .success-section {
+      margin-top: -55px;
+      padding-bottom: 60px;
+    }
+
+    .success-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .order-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--pb-border);
+      margin-bottom: 14px;
+    }
+
+    .order-meta .order-id {
+      font-weight: 800;
+      color: var(--pb-dark);
+      font-size: 17px;
+    }
+
+    .order-meta .order-date {
+      color: #888;
+      font-size: 13px;
+    }
+
+    #orderContent h2 {
+      font-weight: 700;
+      font-size: 16px; /* H4-scale look, H2 semantics */
+      margin-bottom: 10px;
+    }
+
+    .checkout-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 15px;
+      color: #444;
+    }
+
+    .checkout-line small {
+      color: #888;
+    }
+
+    .success-total {
+      font-size: 18px;
+      font-weight: 800;
+      color: #222;
+      border-top: 1px dashed #ddd;
+      margin-top: 8px;
+      padding-top: 12px;
+    }
+
+    .success-total span:last-child {
+      color: var(--pb-dark);
+    }
+
+    .success-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .success-actions .btn {
+      flex: 1;
+      border-radius: 12px;
+      font-weight: 700;
+      padding: 12px;
+      min-width: 180px;
+    }
+
+    .success-empty {
+      text-align: center;
+      padding: 40px 10px;
+      color: #666;
+    }
+
+    .success-empty i {
+      font-size: 60px;
+      color: #c9d3cd;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    #orderEmpty h2 {
+      font-size: 26px; /* H3-scale look, H2 semantics */
+      font-weight: 700;
+    }
+
+    @media (max-width: 576px) {
+      .success-hero h1 {
+        font-size: 28px;
+      }
+
+      .success-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <span class="preloader-spinner" aria-hidden="true"></span>
+      <span class="preloader-title">PETBOT</span>
+      <span class="preloader-text" role="status">Loading<span class="preloader-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <nav class="navbar navbar-expand-lg  bg-light">
+    <div class="container-fluid">
+      <i class="bi bi-list" id="toggleBtn"></i>
+      <a class="navbar-brand" href="index.html"><img src="images_src/logo/logo1.webp" width="100" height="100" alt=""></a>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav  mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="gallery.html">Gallery</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link" role="button" data-bs-toggle="dropdown" aria-expanded="false" tabindex="0">
+              Products 
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="bottles.html">Bottles</a></li>
+              <li><a class="dropdown-item" href="jar.html">Jars</a></li>
+              <li><a class="dropdown-item" href="glass.html">Cup</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" aria-disabled="true" href="contact.html">Contact</a>
+        <li><a href="signup.html" class="btn text-light reg-btn btn-success fw-bold ms-3 mt-2">Register</a></li>
+          </li>
+        </ul> 
+      </div>
+      <a href="cart.html" class="cart-nav-link" aria-label="Cart"><i class="bi bi-cart3"></i><span class="cart-count">0</span></a>
+      <a href="wishlist.html" class="wishlist-nav-link" aria-label="Wishlist"><i class="bi bi-heart"></i><span class="wishlist-count">0</span></a>
+      <i class="bi bi-search search-glass bi-rotate-90" onclick="openSearch()"></i>
+    </div>
+    
+<!-- Search Slide Panel -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+        <button class="close-search bg-success" onclick="closeSearch()">
+            <i class="bi bi-x-lg text-light"></i>
+        </button>
+        <label class="visually-hidden" for="searchInput">Search</label>
+        <input type="text" id="searchInput" name="search" placeholder="Search here..." />
+        <button class="search-btn bg-success">Search</button>
+    </div>
+</div>
+  </nav>
+  <!-- Sidebar -->
+  <div id="sidebar" class="alert alert-light">
+    <!-- Close button -->
+    <i class="bi bi-x-lg" id="sidebarClose"></i>
+    <a href="index.html" class="d-block" aria-label="PETBOT — Home"><img loading="lazy" src="images_src/logo/logo1.webp" width="150" height="150" class="d-block mx-auto" alt="PETBOT"></a>
+    <ul>
+      <li><a class="side-link" href="index.html">Home</a></li>
+      <hr>
+      <li><a class="side-link" href="about.html">About Us</a></li>
+      <hr>
+      <li><a class="side-link" href="gallery.html">Gallery</a></li>
+      <hr>
+      <li><a class="side-link" href="wishlist.html">Wishlist</a></li>
+      <hr>
+      <li><a class="side-link" href="cart.html">Cart</a></li>
+      <hr>
+      <li class="nav-item dropdown">
+        <a class=" dropdown-toggle side-link" role="button" data-bs-toggle="collapse"
+          data-bs-target="#sidebarProducts" aria-expanded="false" tabindex="0">
+          Products
+        </a>
+        <hr>
+        <ul class="collapse bg-light" id="sidebarProducts">
+          <li><a class="side-link" href="bottles.html">Bottles</a></li>
+          <li><a class="side-link" href="jar.html">Jars</a></li>
+          <li><a class="side-link" href="glass.html">Cup</a></li>
+        </ul>
+      </li>
+      <li><a class="side-link" href="contact.html">Contact</a></li>
+         <li><a href="signup.html" class="btn text-light bg-dark fw-bold mt-2">Register</a></li>
+      <hr>
+    </ul>
+  </div>
+  <!-- overlay -->
+  <div id="overlay"></div>
+
+  <!-- Success page content -->
+  <div class="success-hero">
+    <div class="check-circle"><i class="bi bi-check-lg"></i></div>
+    <h1 data-aos="fade-down">Order Placed Successfully!</h1>
+    <p data-aos="fade-up" data-aos-delay="100">Thank you for shopping with PETBOT.</p>
+  </div>
+
+  <section class="success-section container">
+    <div class="success-card" id="orderContent" data-aos="zoom-in">
+      <div class="order-meta">
+        <span class="order-id">Order #<span id="orderId"></span></span>
+        <span class="order-date" id="orderDate"></span>
+      </div>
+      <h2>Your Order</h2>
+      <div id="orderItems"></div>
+      <div class="checkout-line success-total"><span>Total</span><span id="orderTotal"></span></div>
+      <div class="success-actions">
+        <a href="index.html" class="btn btn-hero-primary">Continue Shopping</a>
+        <a href="contact.html" class="btn qv-buy-now">Need Help?</a>
+      </div>
+    </div>
+
+    <div class="success-card success-empty" id="orderEmpty" style="display:none;">
+      <i class="bi bi-check-circle"></i>
+      <h2>No recent order found</h2>
+      <p>Looks like you haven't placed an order yet.</p>
+      <a href="index.html#product-cards" class="btn btn-hero-primary">Explore Products</a>
+    </div>
+  </section>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- About -->
+      <div class="footer-col footer-about">
+        <a href="index.html" class="d-block" aria-label="PETBOT — Home"><img loading="lazy" src="images_src/logo/logo1.webp" width="110" alt="PETBOT Logo" class="footer-brand-img" height="110"></a>
+        <h2 class="footer-logo">PETBOT</h2>
+        <p class="footer-text">
+          Your trusted partner in premium PET packaging solutions. We craft durable,
+          lightweight and food-grade PET bottles, jars and cups designed to protect
+          your product and elevate your brand.
+        </p>
+        <div class="footer-contact">
+          <p><i class="bi bi-geo-alt-fill"></i> Baldia Town, Karachi, Pakistan</p>
+          <p><i class="bi bi-telephone-fill"></i> 0316 0260319</p>
+          <p><i class="bi bi-envelope-fill"></i> petbot@gmail.com</p>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="admin/index.html">Admin Panel</a></li>
+        </ul>
+      </div>
+
+      <!-- Products -->
+      <div class="footer-col">
+        <h3>Products</h3>
+        <ul class="footer-links">
+          <li><a href="bottles.html">Bottles</a></li>
+          <li><a href="jar.html">Jars</a></li>
+          <li><a href="glass.html">Cups &amp; Glasses</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul class="footer-links">
+          <li><a href="about.html">Custom Manufacturing</a></li>
+          <li><a href="about.html">Private Labeling</a></li>
+          <li><a href="contact.html">Bulk Orders</a></li>
+          <li><a href="contact.html">Design Support</a></li>
+          <li><a href="about.html">Fast Delivery</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter + Social -->
+      <div class="footer-col footer-news">
+        <h3>Newsletter</h3>
+        <p class="footer-text">Subscribe for product updates, offers and industry news.</p>
+        <form class="footer-newsletter js-newsletter" novalidate>
+          <label class="visually-hidden" for="footerEmail">Email address</label>
+          <input type="email" id="footerEmail" name="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Subscribe"><i class="bi bi-send-fill"></i></button>
+        </form>
+        <span class="news-msg" role="status"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>&copy; 2025 PetBot Industries. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="about.html">Privacy Policy</a>
+        <span>&bull;</span>
+        <a href="contact.html">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+  <script src="js/order-success.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/search.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="js/aos-init.js"></script>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+</body>
+</html>

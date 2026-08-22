@@ -1,0 +1,96 @@
+# ============================================
+#  AHMED SHEIKH PORTFOLIO — Apache Config
+#  Error pages + security basics
+# ============================================
+
+# --- Custom error pages ---
+# Note: absolute paths assume the site runs at the domain root
+# (e.g. https://ahmedsheikhdev.com/). If deployed in a subfolder,
+# prefix each path, e.g. ErrorDocument 404 /subfolder/404.html
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+ErrorDocument 500 /500.html
+ErrorDocument 503 /maintenance.html
+
+# --- Security: no directory listing ---
+Options -Indexes
+
+# --- Maintenance mode (optional) ---
+# To take the site down for maintenance, uncomment the lines below.
+# It redirects every visitor (except your local IP) to maintenance.html
+# with a proper 503 "Service Unavailable" status — good for SEO.
+#
+# RewriteEngine On
+# RewriteCond %{REQUEST_URI} !^/maintenance\.html$
+# RewriteCond %{REMOTE_ADDR} !^127\.0\.0\.1$
+# RewriteCond %{REMOTE_ADDR} !^::1$
+# RewriteRule ^(.*)$ /maintenance.html [R=503,L]
+# ErrorDocument 503 /maintenance.html
+
+# --- Performance: leverage browser caching ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png  "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/css  "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# --- Performance: gzip/deflate compression ---
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# ============================================
+#  SECURITY HEADERS
+#  Sent on every response (incl. error pages).
+#  Requires mod_headers — already enabled in XAMPP.
+#  After deploying, verify at: https://securityheaders.com
+# ============================================
+<IfModule mod_headers.c>
+
+  # --- Clickjacking protection ---
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # --- MIME-sniffing protection ---
+  Header always set X-Content-Type-Options "nosniff"
+
+  # --- XSS ---
+  # NOTE: the old X-XSS-Protection header is DEPRECATED and can itself be
+  # bypassed. OWASP & Mozilla now recommend setting it to 0 and relying on the
+  # Content-Security-Policy below as the real XSS defense.
+  Header always set X-XSS-Protection "0"
+
+  # --- Referrer: never leak full URLs to other origins ---
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # --- Permissions: block camera/mic/geolocation + FLoC tracking ---
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+
+  # --- Content Security Policy ---
+  # Allowlist = exactly what the site actually loads (portfolio + Javeria Store):
+  #   scripts : own files + cdnjs, code.jquery, jsdelivr, unpkg, clarity.ms
+  #   styles  : own files + cdnjs, jsdelivr, unpkg, fonts.googleapis
+  #   fonts   : own files + cdnjs, jsdelivr (devicon icons), fonts.gstatic
+  #   images  : own files + data:/blob: + any https (admin can add image URLs)
+  #   frames  : own files + Google Maps embeds (add YouTube etc. here if needed)
+  # 'unsafe-inline' is required because the site uses inline <script>/<style>.
+  # If you later integrate a real payment gateway, also allow its domain in
+  # connect-src and form-action (e.g. https://js.stripe.com https://www.paypal.com).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://code.jquery.com https://cdn.jsdelivr.net https://unpkg.com https://www.clarity.ms https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://fonts.googleapis.com; font-src 'self' data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https:; frame-src 'self' https://www.google.com; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+
+  # --- HSTS (Strict-Transport-Security) ---
+  # Only sent over HTTPS (browsers ignore it on plain HTTP, so it is safe to
+  # keep before the certificate is live). Remove "includeSubDomains" if you run
+  # subdomains that are NOT on HTTPS.
+  <If "%{HTTPS} == 'on'">
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    # Second CSP header is merged by browsers (both must pass): upgrades any
+    # leftover http:// subresource to https:// (all CDNs support HTTPS).
+    Header always add Content-Security-Policy "upgrade-insecure-requests"
+  </If>
+
+</IfModule>

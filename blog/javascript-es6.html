@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern JavaScript: ES6+ Features That Clean Up Your Code | Ahmed Sheikh</title>
+  <meta name="description" content="Learn ES6+ JavaScript: arrow functions, destructuring, template literals, spread/rest, async/await and optional chaining — with clean real-world examples.">
+  <link rel="canonical" href="https://ahmedsheikhdev.com/blog/javascript-es6.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Modern JavaScript: ES6+ Features That Clean Up Your Code | Ahmed Sheikh">
+  <meta property="og:description" content="Learn ES6+ JavaScript: arrow functions, destructuring, template literals, spread/rest, async/await and optional chaining — with clean real-world examples.">
+  <meta property="og:url" content="https://ahmedsheikhdev.com/blog/javascript-es6.html">
+  <meta property="og:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <meta property="og:site_name" content="Ahmed Sheikh — Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Modern JavaScript: ES6+ Features That Clean Up Your Code | Ahmed Sheikh">
+  <meta name="twitter:description" content="Learn ES6+ JavaScript: arrow functions, destructuring, template literals, spread/rest, async/await and optional chaining — with clean real-world examples.">
+  <meta name="twitter:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Modern JavaScript: ES6+ Features That Clean Up Your Code",
+    "description": "Learn ES6+ JavaScript: arrow functions, destructuring, template literals, spread/rest, async/await and optional chaining.",
+    "author": { "@type": "Person", "name": "Ahmed Sheikh", "url": "https://ahmedsheikhdev.com/" },
+    "datePublished": "2026-08-01",
+    "inLanguage": "en",
+    "mainEntityOfPage": "https://ahmedsheikhdev.com/blog/javascript-es6.html"
+  }
+  </script>
+</head>
+<body>
+
+<nav class="bp-nav">
+  <div class="bp-nav-inner">
+    <a href="../index.html" class="bp-logo">A<span>.</span>S</a>
+    <a href="../index.html#blog" class="bp-back"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+  </div>
+</nav>
+
+<article class="bp-article">
+  <span class="bp-cat">JavaScript</span>
+  <h1>Modern JavaScript: ES6+ Features That Clean Up Your Code</h1>
+  <div class="bp-meta">
+    <span><i class="fas fa-user"></i> Ahmed Sheikh</span>
+    <span><i class="fas fa-calendar"></i> Aug 2026</span>
+    <span><i class="fas fa-clock"></i> 5 min read</span>
+  </div>
+
+  <p>You can write JavaScript like it's 2010 — or you can use the modern features that make code shorter, safer and easier to read. Here are the ones I use constantly.</p>
+
+  <h2>1. Arrow Functions</h2>
+<pre><code>// Old
+const double = function(n) { return n * 2; };
+
+// Modern — and for callbacks, even shorter
+const double = n =&gt; n * 2;
+[1, 2, 3].map(n =&gt; n * 2);   // [2, 4, 6]</code></pre>
+
+  <h2>2. Destructuring</h2>
+<pre><code>// Objects
+const { name, email } = user;
+const { name: fullName } = user;   // rename
+
+// Arrays
+const [first, second] = [10, 20, 30];
+const [, , third] = [10, 20, 30]; // skip</code></pre>
+
+  <h2>3. Template Literals</h2>
+<pre><code>const name = 'Ahmed';
+// Old: 'Hello ' + name + ', you have ' + msgs + ' messages'
+// Modern:
+const msg = `Hello ${name}, you have ${msgs} messages`;
+const html = `
+  &lt;div class="card"&gt;
+    &lt;h3&gt;${title}&lt;/h3&gt;
+  &lt;/div&gt;
+`;</code></pre>
+
+  <h2>4. Spread &amp; Rest</h2>
+<pre><code>// Copy / merge arrays and objects
+const copy = [...items];
+const merged = { ...user, role: 'admin' };
+
+// Rest: collect remaining arguments
+function sum(...nums) {
+  return nums.reduce((a, b) =&gt; a + b, 0);
+}</code></pre>
+
+  <h2>5. Async/Await — No More Callback Hell</h2>
+<pre><code>// Promise chains
+fetch('/api/user')
+  .then(r =&gt; r.json())
+  .then(user =&gt; fetch('/api/user/' + user.id + '/posts'))
+  .then(r =&gt; r.json())
+  .catch(err =&gt; console.error(err));
+
+// Same thing with async/await — reads top to bottom
+async function loadUserPosts() {
+  try {
+    const user = await fetch('/api/user').then(r =&gt; r.json());
+    const posts = await fetch(`/api/user/${user.id}/posts`).then(r =&gt; r.json());
+    return posts;
+  } catch (err) {
+    console.error(err);
+  }
+}</code></pre>
+
+  <h2>6. Optional Chaining &amp; Nullish Coalescing</h2>
+<pre><code>// Old — deep property checks everywhere
+const city = user &amp;&amp; user.address &amp;&amp; user.address.city;
+
+// Modern
+const city = user?.address?.city;
+
+// Defaults that don't override 0 or ''
+const count = data.count ?? 0;
+const name  = data.name ?? 'Guest';</code></pre>
+
+  <h2>7. Array Shortcuts</h2>
+<pre><code>const numbers = [3, 1, 4, 1, 5];
+
+numbers.includes(4);              // true
+numbers.find(n =&gt; n &gt; 3);         // 4
+numbers.filter(n =&gt; n &gt; 2);       // [3, 4, 5]
+numbers.some(n =&gt; n === 1);       // true
+numbers.every(n =&gt; n &gt; 0);        // true
+[...new Set(numbers)];            // unique values</code></pre>
+
+  <div class="bp-tip"><strong>Pro tip:</strong> all of these work in every modern browser and Node.js. You don't need Babel unless you must support ancient browsers — and you usually don't.</div>
+
+  <div class="bp-next">
+    <a href="bootstrap-tricks.html"><i class="fas fa-arrow-left"></i> Prev: Bootstrap Tricks</a>
+    <a href="php-authentication.html">Next: PHP Authentication <i class="fas fa-arrow-right"></i></a>
+  </div>
+</article>
+
+<footer class="bp-footer">
+  <p>© <span id="y"></span> <a href="../index.html">Ahmed Sheikh</a> — Full Stack Laravel Developer</p>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

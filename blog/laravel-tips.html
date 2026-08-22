@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5 Laravel Tips Every Beginner Should Know | Ahmed Sheikh</title>
+  <meta name="description" content="Practical Laravel tips for beginners — Eloquent scopes, route model binding, queueing slow tasks, Form Requests and Tinker. Learn faster with Ahmed Sheikh.">
+  <link rel="canonical" href="https://ahmedsheikhdev.com/blog/laravel-tips.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="5 Laravel Tips Every Beginner Should Know | Ahmed Sheikh">
+  <meta property="og:description" content="Practical Laravel tips for beginners — Eloquent scopes, route model binding, queueing slow tasks, Form Requests and Tinker. Learn faster with Ahmed Sheikh.">
+  <meta property="og:url" content="https://ahmedsheikhdev.com/blog/laravel-tips.html">
+  <meta property="og:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <meta property="og:site_name" content="Ahmed Sheikh — Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="5 Laravel Tips Every Beginner Should Know | Ahmed Sheikh">
+  <meta name="twitter:description" content="Practical Laravel tips for beginners — Eloquent scopes, route model binding, queueing slow tasks, Form Requests and Tinker.">
+  <meta name="twitter:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "5 Laravel Tips Every Beginner Should Know",
+    "description": "Practical Laravel tips for beginners — Eloquent scopes, route model binding, queueing slow tasks, Form Requests and Tinker.",
+    "author": { "@type": "Person", "name": "Ahmed Sheikh", "url": "https://ahmedsheikhdev.com/" },
+    "datePublished": "2026-08-01",
+    "inLanguage": "en",
+    "mainEntityOfPage": "https://ahmedsheikhdev.com/blog/laravel-tips.html"
+  }
+  </script>
+</head>
+<body>
+
+<nav class="bp-nav">
+  <div class="bp-nav-inner">
+    <a href="../index.html" class="bp-logo">A<span>.</span>S</a>
+    <a href="../index.html#blog" class="bp-back"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+  </div>
+</nav>
+
+<article class="bp-article">
+  <span class="bp-cat">Laravel</span>
+  <h1>5 Laravel Tips Every Beginner Should Know</h1>
+  <div class="bp-meta">
+    <span><i class="fas fa-user"></i> Ahmed Sheikh</span>
+    <span><i class="fas fa-calendar"></i> Aug 2026</span>
+    <span><i class="fas fa-clock"></i> 5 min read</span>
+  </div>
+
+  <p>Laravel is one of the most beginner-friendly PHP frameworks — but only if you use it the way it was designed. After building several Laravel projects, these are the 5 tips that saved me the most time and helped me write cleaner code.</p>
+
+  <h2>1. Use Eloquent Scopes for Repeated Queries</h2>
+  <p>If you keep writing the same <code>where()</code> conditions, extract them into query scopes. Your controllers get dramatically cleaner:</p>
+<pre><code>// In your User model
+public function scopeActive($query) {
+    return $query-&gt;where('status', 'active');
+}
+
+public function scopeRecent($query) {
+    return $query-&gt;orderBy('created_at', 'desc');
+}
+
+// In your controller — so much cleaner
+$users = User::active()-&gt;recent()-&gt;get();</code></pre>
+
+  <h2>2. Let Route Model Binding Do the Work</h2>
+  <p>Instead of manually finding a model in every controller method, let Laravel inject it for you:</p>
+<pre><code>// Instead of this:
+public function show($id) {
+    $post = Post::findOrFail($id);
+}
+
+// Do this — Laravel auto-resolves $post from {post}
+public function show(Post $post) {
+    return view('posts.show', compact('post'));
+}</code></pre>
+
+  <h2>3. Queue Slow Tasks — Never Block the Request</h2>
+  <p>Emails, PDF generation and API calls should never run synchronously. Push them to a queue:</p>
+<pre><code>// In your controller
+OrderMail::dispatch($order)-&gt;delay(now()-&gt;addMinutes(5));
+
+// The mail class
+class OrderMail implements ShouldQueue { ... }</code></pre>
+  <p>Your pages respond in milliseconds instead of seconds.</p>
+
+  <h2>4. Validate with Form Requests</h2>
+  <p>Keep validation out of your controllers by creating Form Requests. They also keep authorization (who can do this?) in one place:</p>
+<pre><code>php artisan make:request StorePostRequest</code></pre>
+<pre><code>// StorePostRequest
+public function authorize() { return true; }
+
+public function rules() {
+    return [
+        'title'   =&gt; 'required|string|max:120',
+        'content' =&gt; 'required|string',
+        'status'  =&gt; 'in:draft,published',
+    ];
+}
+
+// Controller
+public function store(StorePostRequest $request) {
+    Post::create($request-&gt;validated()); // already validated!
+}</code></pre>
+
+  <h2>5. Debug Faster with Tinker</h2>
+  <p>Don't die-dump in random places. Use <code>php artisan tinker</code> to experiment with queries and models right in the terminal:</p>
+<pre><code>php artisan tinker
+
+&gt;&gt;&gt; $user = User::first();
+&gt;&gt;&gt; $user-&gt;posts()-&gt;count();
+=&gt; 12
+&gt;&gt;&gt; App\Models\User::where('status','active')-&gt;pluck('name');</code></pre>
+
+  <div class="bp-tip"><strong>Pro tip:</strong> install <code>laravel/telescope</code> or <code>barryvdh/laravel-debugbar</code> in local development — you'll instantly see every query your page runs and where the bottlenecks are.</div>
+
+  <p>Start applying these one at a time. The biggest win is usually #3 (queues) — it changes how fast your whole app feels.</p>
+
+  <div class="bp-next">
+    <a href="php-authentication.html"><i class="fas fa-arrow-left"></i> Prev: PHP Authentication</a>
+    <a href="bootstrap-tricks.html">Next: Bootstrap Tricks <i class="fas fa-arrow-right"></i></a>
+  </div>
+</article>
+
+<footer class="bp-footer">
+  <p>© <span id="y"></span> <a href="../index.html">Ahmed Sheikh</a> — Full Stack Laravel Developer</p>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* ============================================================
+   PETBOT — Typography System
+   Single source of truth for the type scale & font stacks.
+   Load AFTER bootstrap and the page stylesheets so these base
+   element rules win over Bootstrap's defaults (same specificity,
+   later in the cascade wins).
+
+   Hierarchy principle — every heading does NOT shout:
+     H1  display  — bold, large   (800)  · hero & page titles
+     H2  section  — strong, calm  (700)  · section headings
+     H3  block    — clear, quiet  (600)  · cards / sub-blocks
+     H4–H6        — quiet          (600)
+     Body         — muted gray-green
+     Labels       — small uppercase, letter-spaced (.text-label)
+   ============================================================ */
+
+:root {
+  /* ---- font stacks ---- */
+  --pb-font-heading: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --pb-font-body: 'Poppins', 'Segoe UI', Arial, sans-serif;
+
+  /* ---- type scale (desktop) ----
+     H1    48–64px   → 52px  (display)
+     H2    32–40px   → 34px  (section)
+     H3    22–28px   → 24px  (block)
+     H4               → 19px
+     H5               → 16px
+     H6               → 14px
+     Body  15–17px   → 16px
+     Small 13–14px   → 13.5px */
+  --pb-fs-h1: 52px;
+  --pb-fs-h2: 34px;
+  --pb-fs-h3: 24px;
+  --pb-fs-h4: 19px;
+  --pb-fs-h5: 16px;
+  --pb-fs-h6: 14px;
+  --pb-fs-body: 16px;
+  --pb-fs-small: 13.5px;
+  --pb-fs-micro: 12px;
+
+  /* label (eyebrow) treatment */
+  --pb-label-ls: 1.5px;
+}
+
+/* ---- base element defaults ---- */
+body {
+  font-family: var(--pb-font-body);
+  font-size: var(--pb-fs-body);
+  line-height: 1.65;
+  color: var(--pb-body-text, #3d4a43); /* muted gray-green, not pure black */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--pb-font-heading);
+  line-height: 1.25;
+  margin-top: 0;
+  color: var(--pb-deep-forest, #12372A);
+  text-wrap: balance;
+}
+
+/* H1 — display: bold and large, only for hero/page titles */
+h1 { font-size: var(--pb-fs-h1); font-weight: 800; letter-spacing: -0.5px; }
+/* H2 — section: strong but restrained */
+h2 { font-size: var(--pb-fs-h2); font-weight: 700; letter-spacing: -0.3px; }
+/* H3–H6 — progressively quieter */
+h3 { font-size: var(--pb-fs-h3); font-weight: 600; }
+h4 { font-size: var(--pb-fs-h4); font-weight: 600; }
+h5 { font-size: var(--pb-fs-h5); font-weight: 600; }
+h6 { font-size: var(--pb-fs-h6); font-weight: 600; }
+
+p {
+  font-size: var(--pb-fs-body);
+  line-height: 1.7;
+  color: var(--pb-body-text, #3d4a43);
+}
+
+small {
+  font-size: var(--pb-fs-small);
+}
+
+/* ---- labels: small uppercase with letter spacing ----
+   Use .text-label (or .eyebrow) above headings for quiet,
+   professional section labelling. Neutral — green is reserved
+   for actions/attention only. */
+.text-label,
+.eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--pb-label-ls);
+  color: var(--pb-deep-forest, #12372A);
+  margin-bottom: 10px;
+}
+
+/* ---- premium pill eyebrow (shared, light mode) ----
+   Sibling of .hero-eyebrow: a soft white pill used above section
+   headings across every page. Kept here (typography.css loads on
+   all pages) so storefront + product + about pages share it. */
+.sec-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 18px 8px 15px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--pb-border);
+  color: var(--pb-deep-forest);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.sec-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pb-deep-forest);
+  flex-shrink: 0;
+}
+
+/* ---- responsive downscale (tablets & phones) ---- */
+@media (max-width: 992px) {
+  :root {
+    --pb-fs-h1: 46px;
+    --pb-fs-h2: 32px;
+    --pb-fs-h3: 23px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --pb-fs-h1: 40px;
+    --pb-fs-h2: 30px;
+    --pb-fs-h3: 22px;
+    --pb-fs-h4: 18px;
+    --pb-fs-h5: 15px;
+    --pb-fs-body: 15px;
+  }
+}

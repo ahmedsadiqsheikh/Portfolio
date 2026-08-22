@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Connect | Feedback</title>
+  <link rel="stylesheet" href="nav.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="feedback.css">
+  <style>
+    /* ===== Container ===== */
+    .container {
+      width: 90%;
+      max-width: 600px;
+      margin: 120px auto 50px;
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: navy;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* ===== Rating ===== */
+    .rating {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+    }
+
+    .rating label {
+      font-weight: normal;
+    }
+
+    /* ===== Button ===== */
+    .btn {
+      display: block;
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      background: #32a1d6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #2685b5;
+    }
+
+    .note {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+    }
+
+    /* ===== Responsive Design ===== */
+    @media (max-width: 1024px) {
+      .container {
+        width: 85%;
+        padding: 25px 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+        flex-direction: column;
+        background: #0f172a;
+        position: absolute;
+        top: 90px;
+        left: 0;
+        width: 100%;
+      }
+
+      .nav.show {
+        display: flex;
+      }
+
+      .nav li {
+        text-align: center;
+        padding: 10px 0;
+      }
+
+      .navbtn {
+        display: block;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 28px;
+        cursor: pointer;
+        margin-right: 15px;
+      }
+
+      .container {
+        width: 95%;
+        margin-top: 100px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h2 {
+        font-size: 20px;
+      }
+
+      .btn {
+        font-size: 14px;
+        padding: 10px;
+      }
+
+      input,
+      select,
+      textarea {
+        font-size: 13px;
+      }
+
+      .rating {
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ Navbar -->
+  <div class="allcontainer">
+    <div class="bar">
+      <!-- Logo -->
+      <div class="logo">
+        <div class="brand1"><p>CC</p></div>
+        <div class="brand2">
+          <p>Campus Connect</p>
+          <p>College Event Hub</p>
+        </div>
+      </div>
+
+      <!-- Navbar Links -->
+      <nav class="navbar" id="mainNav" aria-label="Primary Navigation">
+        <ul class="nav">
+          <li><a class="navlink" href="index.html">Home</a></li>
+          <li><a class="navlink" href="about.html">About Us</a></li>
+          <li><a class="navlink" href="events.html">Events</a></li>
+          <li><a class="navlink" href="gallery.html">Gallery</a></li>
+          <li><a class="navlink active" href="feedback.html">Feedback</a></li>
+          <li><a class="navlink" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <div class="navbtn">
+        <button id="menuToggle" aria-controls="mainNav" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Feedback Form ===== -->
+  <div class="container">
+    <h2>Feedback Form</h2>
+    <form>
+      <label for="name">Name:</label>
+      <input type="text" id="name" placeholder="Enter your full name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="userType">User Type:</label>
+      <select id="userType" required>
+        <option value="">Select</option>
+        <option value="student">Student</option>
+        <option value="faculty">Faculty</option>
+        <option value="guest">Guest</option>
+      </select>
+
+      <label for="event">Event Attended:</label>
+      <select id="event" required>
+        <option value="">Select Event</option>
+        <option value="techwizz">Tech Wizz</option>
+        <option value="sportsday">Sports Day</option>
+        <option value="seminar">Seminar</option>
+      </select>
+
+      <label>Rating (1 - 5):</label>
+      <div class="rating">
+        <label><input type="radio" name="rating" value="1"> 1</label>
+        <label><input type="radio" name="rating" value="2"> 2</label>
+        <label><input type="radio" name="rating" value="3"> 3</label>
+        <label><input type="radio" name="rating" value="4"> 4</label>
+        <label><input type="radio" name="rating" value="5"> 5</label>
+      </div>
+
+      <label for="comments">Comments:</label>
+      <textarea id="comments" rows="5" placeholder="Give your feedback .."></textarea>
+
+      <button type="submit" class="btn">Submit</button>
+    </form>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-box">
+        <h2>Campus Connect</h2>
+        <p>Connecting students with campus events, opportunities, and updates in real-time. Stay informed, stay involved.</p>
+      </div>
+
+      <div class="footer-box">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-box">
+        <h3>Contact</h3>
+        <p><i class="fas fa-envelope"></i> info@campusconnect.edu</p>
+        <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+        <p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p>
+      </div>
+
+      <div class="footer-box">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a target="_blank" href="https://www.facebook.com/?_rdr" aria-label="Facebook">
+            <img width="25px" src="https://play-lh.googleusercontent.com/KCMTYuiTrKom4Vyf0G4foetVOwhKWzNbHWumV73IXexAIy5TTgZipL52WTt8ICL-oIo" alt="Facebook">
+          </a>
+          <a target="_blank" href="https://x.com/" aria-label="Twitter">
+            <img width="25px" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ3X0LHh-DqOD8MPrmr8K0XtCnIH6ftjqFQw&s" alt="Twitter">
+          </a>
+          <a target="_blank" href="https://www.instagram.com/" aria-label="Instagram">
+            <img width="25px" src="https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtNTMzLW5lb24tMDAzLmpwZw.jpg" alt="Instagram">
+          </a>
+          <a target="_blank" href="https://pk.linkedin.com/" aria-label="LinkedIn">
+            <img width="25px" src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn">
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Campus Connect. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ✅ Navbar Toggle JS -->
+  <script>
+    const toggleButton = document.getElementById("menuToggle");
+    const nav = document.getElementById("mainNav");
+
+    toggleButton.addEventListener("click", () => {
+      nav.classList.toggle("active");
+      toggleButton.setAttribute("aria-expanded", nav.classList.contains("active"));
+    });
+  </script>
+</body>
+</html>

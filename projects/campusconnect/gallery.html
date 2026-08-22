@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Connect - Events Gallery</title>
+  <style>
+        h1 {
+      text-align: center;
+      color: #1e3a8a;
+      font-size: 2.4rem;
+      margin-bottom: 25px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.15);
+      letter-spacing: 1px;
+      animation: fadeIn 0.8s ease-out;
+    }
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      animation: fadeIn 1s ease-out;
+    }
+
+    select {
+      padding: 10px 14px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    select:hover {
+      border-color: #3b82f6;
+      box-shadow: 0 6px 15px rgba(59,130,246,0.3);
+      transform: scale(1.03);
+    }
+
+    
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      grid-column: 1 / -1;
+      color: #1e40af;
+      font-size: 1.6rem;
+      border-left: 6px solid #3b82f6;
+      padding-left: 12px;
+      margin: 20px 0 10px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+      animation: slideIn 0.6s ease-out;
+    }
+
+    
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      border-radius: 16px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.04);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.08);
+    }
+
+    .card-body {
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: #1e293b;
+    }
+
+    .card-meta {
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .no-results {
+      text-align: center;
+      color: #6b7280;
+      font-size: 18px;
+      margin-top: 40px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+  </style>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="home.css"> 
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="nav.css">
+
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ✅ Navbar (same as index.html) -->
+  <div class="allcontainer">
+    <div class="bar">
+      <!-- Logo -->
+      <div class="logo">
+        <div class="brand1"><p>cc</p></div>
+        <div class="brand2">
+          <p>Campus Connect</p>
+          <p>College Event Hub</p>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="navbtn">
+        <button>☰</button>
+      </div>
+
+      <!-- Navbar Links -->
+      <div class="navbar">
+        <ul class="nav">
+          <li><a class="navlink" href="index.html">Home</a></li>
+          <li><a class="navlink" href="about.html">About Us</a></li>
+          <li><a class="navlink" href="events.html">Events</a></li>
+          <li><a class="navlink" href="gallery.html">Gallery</a></li>
+          <li><a class="navlink" href="feedback.html">Feedback</a></li>
+          <li><a class="navlink" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Gallery Section -->
+  <section class="gallery-section">
+    <h1>📸 Event Gallery</h1>
+
+    <div class="filters">
+      <select id="groupBySelect" aria-label="Group events by">
+        <option value="year">Group by Year</option>
+        <option value="category">Group by Category</option>
+      </select>
+
+      <select id="filterSelect" aria-label="Filter events"></select>
+    </div>
+
+    <div id="gallery" class="gallery"></div>
+    <div id="noResults" class="no-results" style="display:none;">
+      No events found for the selected filter.
+    </div>
+  </section>
+
+  <!-- ✅ Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <!-- About -->
+      <div class="footer-box">
+        <h2>Campus Connect</h2>
+        <p>Connecting students with campus events, opportunities, and updates in real-time. Stay informed, stay involved.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-box">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-box">
+        <h3>Contact</h3>
+        <p><i class="fas fa-envelope"></i> info@campusconnect.edu</p>
+        <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+        <p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p>
+      </div>
+
+      <!-- Social Media -->
+      <div class="footer-box">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+              <a target="_blank" href="https://www.facebook.com/?_rdr" aria-label="Facebook">
+            <img
+              src="https://play-lh.googleusercontent.com/KCMTYuiTrKom4Vyf0G4foetVOwhKWzNbHWumV73IXexAIy5TTgZipL52WTt8ICL-oIo"
+              width="25" alt="Facebook">
+          </a>
+          <a target="_blank" href="https://x.com/" aria-label="Twitter">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ3X0LHh-DqOD8MPrmr8K0XtCnIH6ftjqFQw&s"
+              width="25" alt="Twitter">
+          </a>
+          <a target="_blank" href="https://www.instagram.com/" aria-label="Instagram">
+            <img
+              src="https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtNTMzLW5lb24tMDAzLmpwZw.jpg"
+              width="25" alt="Instagram">
+          </a>
+          <a target="_blank" href="https://pk.linkedin.com/" aria-label="LinkedIn">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png"
+              width="25" alt="LinkedIn">
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Campus Connect. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ✅ Scripts -->
+  <script>
+    // Mobile Navbar Toggle (same as index.html)
+    const navBtn = document.querySelector(".navbtn button");
+    const navbar = document.querySelector(".navbar");
+
+    navBtn.addEventListener("click", () => {
+      navbar.classList.toggle("active");
+    });
+
+    // Events Data
+    const eventsData = [
+      { title: "Tech Fest 2023", year: "2023-24", category: "Technical", image: "https://media.edusanjal.com/__sized__/news_headers/sagarmatha_tech_fest_2023-thumbnail-1000x525-70.jpg" },
+      { title: "Robotics Workshop", year: "2023-24", category: "Technical", image: "https://t4.ftcdn.net/jpg/02/38/10/93/360_F_238109343_LOTvLNPaifLYAY4mffbxzkZdpRrrrNf2.jpg" },
+      { title: "Hackathon Night", year: "2022-23", category: "Technical", image: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F39lrjnfqdd8o7dpyr1x1.jpg" },
+      { title: "AI Conference", year: "2022-23", category: "Technical", image: "https://www.harrisburgu.edu/wp-content/uploads/AI-Conf-1600x686.jpg" },
+      { title: "Cultural Night 2023", year: "2023-24", category: "Cultural", image: "https://img.freepik.com/premium-vector/background-showcasing-silhouettes-traditional-dancers_1296679-1365.jpg" },
+      { title: "Music Fest", year: "2022-23", category: "Cultural", image: "https://ih1.redbubble.net/image.4364234199.4660/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.jpg" },
+      { title: "Fashion Show", year: "2023-24", category: "Cultural", image: "https://corizo.in/wp-content/uploads/2024/09/Fashion_Designing.jpg" },
+      { title: "Art Exhibition", year: "2022-23", category: "Cultural", image: "https://res.cloudinary.com/jerrick/image/upload/d_642250b563292b35f27461a7.png,f_jpg,fl_progressive,q_auto,w_1024/67bb0538b47e09001da24751.png" },
+      { title: "Sports Day 2023", year: "2023-24", category: "Sports", image: "https://leeds.ams3.digitaloceanspaces.com/media/qW6uzqDOh2UkzmCkMUT8zkEzLIijmRJ1NFwx9EsR.jpg" },
+      { title: "Cricket Tournament", year: "2022-23", category: "Sports", image: "https://www.topendsports.com/sport/cricket/images/cricket-bowled-pixabay.jpg" },
+      { title: "Football League", year: "2022-23", category: "Sports", image: "https://sportsogood.fr/wp-content/uploads/2021/12/crampons-foot.png" },
+      { title: "Annual Marathon", year: "2023-24", category: "Sports", image: "https://www.fayobserver.com/gcdn/authoring/2018/02/10/NTFO/ghows-NC-64dcd9c5-bda3-0966-e053-0100007f52a3-cce43d72.jpeg?width=660&height=472&fit=crop&format=pjpg&auto=webp" }
+    ];
+
+    const groupBySelect = document.getElementById('groupBySelect');
+    const filterSelect = document.getElementById('filterSelect');
+    const gallery = document.getElementById('gallery');
+    const noResults = document.getElementById('noResults');
+
+    function populateFilterOptions(groupBy) {
+      const uniqueValues = [...new Set(eventsData.map(event => event[groupBy]))].sort();
+      filterSelect.innerHTML = `<option value="all">All ${groupBy === 'year' ? 'Years' : 'Categories'}</option>`;
+      uniqueValues.forEach(val => {
+        filterSelect.innerHTML += `<option value="${val}">${val}</option>`;
+      });
+    }
+
+    function displayEvents(groupBy, filterValue) {
+      gallery.innerHTML = '';
+      let filtered = filterValue === 'all' ? eventsData : eventsData.filter(e => e[groupBy] === filterValue);
+
+      if (!filtered.length) {
+        noResults.style.display = 'block';
+        return;
+      }
+      noResults.style.display = 'none';
+
+      const grouped = filtered.reduce((acc, event) => {
+        acc[event[groupBy]] = acc[event[groupBy]] || [];
+        acc[event[groupBy]].push(event);
+        return acc;
+      }, {});
+
+      for (const group in grouped) {
+        gallery.innerHTML += `<h2>${group}</h2>`;
+        grouped[group].forEach(event => {
+          gallery.innerHTML += `
+            <div class="card">
+              <img src="${event.image}" alt="${event.title}">
+              <div class="card-body">
+                <div class="card-title">${event.title}</div>
+                <div class="card-meta">${event.year} | ${event.category}</div>
+              </div>
+            </div>`;
+        });
+      }
+    }
+
+    groupBySelect.addEventListener("change", () => {
+      populateFilterOptions(groupBySelect.value);
+      displayEvents(groupBySelect.value, 'all');
+    });
+
+    filterSelect.addEventListener("change", () => {
+      displayEvents(groupBySelect.value, filterSelect.value);
+    });
+
+    // Init
+    populateFilterOptions("year");
+    displayEvents("year", "all");
+  </script>
+</body>
+</html>

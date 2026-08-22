@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Connect</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #f9f9f9;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    .allcontainer {
+      width: 100%;
+      background: #0f172a;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .bar {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 15px 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand1 p {
+      font-size: 20px;
+      font-weight: bold;
+      background: #38bdf8;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .brand2 p:first-child {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .brand2 p:last-child {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .navbar {
+      display: flex;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      color: #38bdf8;
+    }
+
+    .navbtn {
+      display: none;
+    }
+
+    .navbtn button {
+      font-size: 22px;
+      padding: 6px 10px;
+      border: none;
+      background: #38bdf8;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .navbtn button:focus-visible {
+      outline: 3px solid #38bdf8;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+    }
+
+    @media (max-width: 768px) {
+      .bar {
+        position: relative;
+      }
+      .navbar {
+        display: none;
+        width: 100%;
+      }
+
+      .navbar.active {
+        display: block;
+        background: #0f172a;
+        padding: 15px;
+        border-radius: 10px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1001;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+      }
+
+      .navbar ul {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .navbar ul li {
+        text-align: left;
+      }
+
+      .navbar ul li a {
+        display: block;
+        padding: 8px 10px;
+        border-radius: 6px;
+        transition: background 0.3s;
+      }
+
+      .navbar ul li a:hover {
+        background: rgba(56, 189, 248, 0.1);
+        color: #38bdf8;
+      }
+
+      .navbtn {
+        display: block;
+        position: absolute;
+        right: 20px;
+        top: 15px;
+        z-index: 1002;
+      }
+    }
+
+    .herosection img {
+      width: 100%;
+      height: 650px;
+      object-fit: cover;
+    }
+
+    #about-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 120px 0;
+      gap: 40px;
+    }
+
+    .aboutpara {
+      flex: 1;
+      max-width: 500px;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-left: 50px;
+    }
+
+    .aboutpara span {
+      color: #3498db;
+      font-weight: 700;
+    }
+
+    .aboutimg {
+      flex: 1;
+      max-width: 400px;
+      height: 400px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      margin-right: 50px;
+    }
+
+    .aboutimg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .aboutimg img:hover {
+      transform: scale(1.03);
+    }
+
+    .stats-section {
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      color: white;
+      padding: 60px 20px;
+      margin: 60px 0;
+      text-align: center;
+      border-radius: 10px;
+    }
+
+    .stats-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 20px;
+    }
+
+    .stat-box {
+      padding: 20px;
+      min-width: 200px;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .stat-text {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    #about-section {
+      padding-top: 60px;
+    }
+
+    #about {
+      text-transform: uppercase;
+      text-align: center;
+      color: navy;
+      margin-top: 50px;
+      position: relative;
+      display: inline-block;
+    }
+
+    #about::after {
+      content: "";
+      display: block;
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(90deg, gold, darkorange, gold);
+      border-radius: 5px;
+      margin: 8px auto 0;
+    }
+
+    #about p,
+    #profpara p {
+      margin: 30px auto;
+      max-width: 700px;
+      text-align: center;
+      text-transform: capitalize;
+      color: black;
+      line-height: 1.6;
+    }
+
+    .box {
+      height: auto;
+      width: 350px;
+      margin: 20px;
+      border-radius: 20px;
+      background-color: #fff;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px lightblue;
+      overflow: hidden;
+    }
+
+    .box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px aquamarine;
+    }
+
+    .box img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-bottom: 3px solid #3498db;
+      transition: transform 0.5s ease;
+    }
+
+    .box img:hover {
+      transform: scale(1.05);
+    }
+
+    .box h2 {
+      color: navy;
+      text-align: center;
+      text-transform: capitalize;
+      margin: 10px 0;
+    }
+
+    .box p {
+      text-align: center;
+      text-transform: capitalize;
+      padding: 0 10px 20px;
+    }
+
+    #meetprof {
+      margin: 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer {
+      background: #0f172a;
+      color: #fff;
+      padding: 40px 20px;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+      gap: 20px;
+    }
+
+    .footer-box {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .footer-box h3 {
+      margin-bottom: 10px;
+    }
+
+    .footer-box ul {
+      list-style: none;
+    }
+
+    .footer-box ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer-box ul li a {
+      text-decoration: none;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .footer-box ul li a:hover {
+      color: #38bdf8;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      border-top: 1px solid #334155;
+      padding-top: 10px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .aboutpara,
+      .aboutimg {
+        margin: 0 auto;
+      }
+
+      .box {
+        width: 45%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #about-flex {
+        flex-direction: column;
+      }
+
+      .aboutpara,
+      .aboutimg {
+        max-width: 90%;
+      }
+
+      .box {
+        width: 90%;
+      }
+
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-box {
+        margin: 20px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navlink {
+        font-size: 16px;
+      }
+    }
+
+    /* ========== Animations ========== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Navbar ===== */
+.navbar ul li {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+.navbar ul li:nth-child(1) { animation-delay: 0.2s; }
+.navbar ul li:nth-child(2) { animation-delay: 0.4s; }
+.navbar ul li:nth-child(3) { animation-delay: 0.6s; }
+.navbar ul li:nth-child(4) { animation-delay: 0.8s; }
+.navbar ul li:nth-child(5) { animation-delay: 1s; }
+
+/* ===== Hero Section (Banner) ===== */
+.herosection img {
+  animation: zoomIn 1.2s ease forwards;
+}
+
+.banner .sec1 {
+  opacity: 0;
+  animation: fadeInLeft 1s ease forwards 0.5s;
+}
+.banner .sec2 {
+  opacity: 0;
+  animation: fadeInRight 1s ease forwards 0.8s;
+}
+
+.banner .btn,
+.banner .btn1 {
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.banner .btn:hover,
+.banner .btn1:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* ===== About Section ===== */
+.aboutpara {
+  opacity: 0;
+  animation: fadeInLeft 1s ease forwards 0.5s;
+}
+.aboutimg {
+  opacity: 0;
+  animation: fadeInRight 1s ease forwards 0.8s;
+}
+.aboutimg img {
+  transition: transform 0.5s ease;
+}
+.aboutimg img:hover {
+  transform: scale(1.08);
+}
+
+/* ===== Stats Section ===== */
+.stat-box {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+}
+.stat-box:nth-child(1) { animation-delay: 0.3s; }
+.stat-box:nth-child(2) { animation-delay: 0.5s; }
+.stat-box:nth-child(3) { animation-delay: 0.7s; }
+.stat-box:nth-child(4) { animation-delay: 0.9s; }
+
+/* ===== Cards / Boxes ===== */
+.box {
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+}
+.box:nth-child(1) { animation-delay: 0.3s; }
+.box:nth-child(2) { animation-delay: 0.5s; }
+.box:nth-child(3) { animation-delay: 0.7s; }
+.box:nth-child(4) { animation-delay: 0.9s; }
+
+.box {
+  transform: translateY(0);
+  transition: all 0.4s ease;
+}
+.box:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+.box img {
+  transition: transform 0.5s ease;
+}
+.box:hover img {
+  transform: scale(1.08);
+}
+
+/* ===== Footer ===== */
+.footer-box {
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+}
+.footer-box:nth-child(1) { animation-delay: 0.3s; }
+.footer-box:nth-child(2) { animation-delay: 0.5s; }
+.footer-box:nth-child(3) { animation-delay: 0.7s; }
+.footer-box:nth-child(4) { animation-delay: 0.9s; }
+
+  </style>
+</head>
+<body>
+  <div class="allcontainer">
+    <div class="bar">
+      <div class="logo">
+        <div class="brand1">
+          <p>CC</p>
+        </div>
+        <div class="brand2">
+          <p>Campus Connect</p>
+          <p>College Event Hub</p>
+        </div>
+      </div>
+
+      <nav class="navbar" id="mainNav" role="navigation" aria-label="Primary" aria-hidden="true">
+        <ul class="nav">
+          <li><a class="navlink" href="index.html">Home</a></li>
+          <li><a class="navlink" href="about.html">About Us</a></li>
+          <li><a class="navlink" href="events.html">Events</a></li>
+          <li><a class="navlink" href="gallery.html">Gallery</a></li>
+          <li><a class="navlink" href="feedback.html">Feedback</a></li>
+          <li><a class="navlink" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbtn">
+        <button id="menuToggle" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="herosection">
+    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80" alt="Hero Image">
+  </div>
+
+  <div id="about-section"></div>
+  <div id="about-flex">
+    <div class="aboutpara">
+      <p>Welcome to <span>Campus Connect College Event Hub</span>, a vibrant and inclusive community...</p>
+      <p>We believe in empowering students not only with knowledge but also with critical thinking...</p>
+      <p>Through innovative programs, industry partnerships, and a supportive learning environment...</p>
+    </div>
+    <div class="aboutimg">
+      <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80" alt="Students at college event">
+    </div>
+  </div>
+
+  <div class="stats-section">
+    <div class="stats-container">
+      <div class="stat-box">
+        <div class="stat-number">500+</div>
+        <div class="stat-text">Events Yearly</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">10K+</div>
+        <div class="stat-text">Students</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">200+</div>
+        <div class="stat-text">Faculty Members</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">50+</div>
+        <div class="stat-text">Student Clubs</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;">
+    <h1 id="about">Founder of College</h1>
+  </div>
+  <div id="meetprof">
+    <div class="box">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="">
+      <h2>Andrew</h2>
+      <p>Head of Physics Department</p>
+    </div>
+    <div class="box">
+      <img src="https://images.unsplash.com/photo-1557862921-37829c790f19?auto=format&fit=crop&w=600&q=80" alt="">
+      <h2>John Leads</h2>
+      <p>Mathematics and Problem Solving</p>
+    </div>
+  </div>
+
+  <div style="text-align:center;">
+    <h1 id="about">Meet Our College Team</h1>
+  </div>
+  <div id="profpara">
+    <p>There are some faculty for our college... students are satisfied with all faculty members.</p>
+  </div>
+  <div id="meetprof">
+    <div class="box">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5RlXJGaV53jJMGqJ5D0JUG7f0e_QXIBDTD_di55udYLkW_iJ5Q3vZWeV4W_62hGmA4pc&usqp=CAU" alt="">
+      <h2>Andrew</h2>
+      <p>Head of Physics Department</p>
+    </div>
+    <div class="box">
+      <img src="https://t3.ftcdn.net/jpg/03/07/89/24/360_F_307892428_lndp67oWtH7jag8q7vEqQQLDP0KH0fOb.jpg" alt="">
+      <h2>John Leads</h2>
+      <p>Mathematics & Problem Solving</p>
+    </div>
+    <div class="box">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTeY3OXnaJvvnmKEe-HTVPhNoA6a2StOT8dg&s" alt="">
+      <h2>Mellisa Veruns</h2>
+      <p>Chief of Computer & IT</p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-box">
+        <h2>Campus Connect</h2>
+        <p>Connecting students with campus events, opportunities, and updates in real-time.</p>
+      </div>
+
+      <div class="footer-box">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-box">
+        <h3>Contact</h3>
+        <p>📧 info@campusconnect.edu</p>
+        <p>📞 +92 300 1234567</p>
+        <p>📍 Karachi, Pakistan</p>
+      </div>
+
+      <div class="footer-box">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a target="_blank" href="https://www.facebook.com/?_rdr" aria-label="Facebook">
+            <img src="https://play-lh.googleusercontent.com/KCMTYuiTrKom4Vyf0G4foetVOwhKWzNbHWumV73IXexAIy5TTgZipL52WTt8ICL-oIo" width="25" alt="Facebook">
+          </a>
+          <a target="_blank" href="https://x.com/" aria-label="Twitter">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ3X0LHh-DqOD8MPrmr8K0XtCnIH6ftjqFQw&s" width="25" alt="Twitter">
+          </a>
+          <a target="_blank" href="https://www.instagram.com/" aria-label="Instagram">
+            <img src="https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtNTMzLW5lb24tMDAzLmpwZw.jpg" width="25" alt="Instagram">
+          </a>
+          <a target="_blank" href="https://pk.linkedin.com/" aria-label="LinkedIn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" width="25" alt="LinkedIn">
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Campus Connect. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggleButton = document.getElementById("menuToggle");
+      const nav = document.getElementById("mainNav");
+      const navLinks = nav.querySelectorAll("a.navlink");
+
+      function openMenu() {
+        nav.classList.add("active");
+        nav.removeAttribute("aria-hidden");
+        toggleButton.setAttribute("aria-expanded", "true");
+      }
+
+      function closeMenu() {
+        nav.classList.remove("active");
+        nav.setAttribute("aria-hidden", "true");
+        toggleButton.setAttribute("aria-expanded", "false");
+      }
+
+      function toggleMenu() {
+        const isOpen = nav.classList.contains("active");
+        if (isOpen) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      }
+
+      toggleButton.addEventListener("click", toggleMenu);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeMenu();
+        }
+      });
+
+      // Close when a link is clicked (use capture for delegation safety)
+      navLinks.forEach((link) => link.addEventListener("click", closeMenu));
+
+      // Reset on resize: if viewport goes wider than breakpoint, ensure menu is visible and ARIA correct
+      const mq = window.matchMedia("(min-width: 769px)");
+      function handleResize(e) {
+        if (e.matches) {
+          // Desktop: ensure nav is visible and aria states are neutral
+          nav.classList.remove("active");
+          nav.removeAttribute("aria-hidden");
+          toggleButton.setAttribute("aria-expanded", "false");
+        } else {
+          // Mobile: start hidden
+          if (!nav.classList.contains("active")) {
+            nav.setAttribute("aria-hidden", "true");
+          }
+        }
+      }
+      mq.addEventListener ? mq.addEventListener("change", handleResize) : mq.addListener(handleResize);
+      handleResize(mq);
+    })();
+  </script>
+</body>
+</html>

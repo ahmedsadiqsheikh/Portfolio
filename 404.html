@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | Ahmed Sheikh</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+  <!-- Fonts: Syne (headings) + Fira Code (mono) + Nunito Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0A0A0A; --bg2: #0F0F0F; --blue: #0B3D91; --cyan: #C68642;
+      --grad: linear-gradient(135deg, #0B3D91, #C68642);
+      --text: #F0EDE8; --text2: #A89880; --text3: #6B5A48;
+      --border: rgba(198,134,66,0.2);
+    }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: var(--bg); color: var(--text);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 100vh; overflow-x: hidden; text-align: center; padding: 40px 20px;
+    }
+    /* subtle grid overlay */
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(11,61,145,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11,61,145,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 100%);
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 50% 40% at 50% 30%, rgba(11,61,145,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 50% 90%, rgba(198,134,66,0.06) 0%, transparent 70%);
+    }
+
+    .err-wrap { position: relative; z-index: 1; max-width: 640px; }
+
+    .err-code {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(7rem, 22vw, 13rem); line-height: 1;
+      background: var(--grad); -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 45px rgba(11,61,145,0.35));
+      letter-spacing: -4px; user-select: none;
+    }
+
+    .err-terminal {
+      font-family: 'Fira Code', monospace; font-size: 0.85rem;
+      color: var(--cyan); background: rgba(11,61,145,0.1);
+      border: 1px solid var(--border); border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 16px; margin-bottom: 22px;
+    }
+    .err-terminal .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .err-terminal .dot.r { background: #ef4444; }
+    .err-terminal .dot.y { background: #f59e0b; }
+    .err-terminal .dot.g { background: #22c55e; }
+    .err-terminal span.cmd { color: var(--text2); }
+
+    h1 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(1.6rem, 4vw, 2.4rem); color: #fff;
+      margin-bottom: 14px;
+    }
+    .err-msg { color: var(--text2); font-size: 1rem; line-height: 1.8; max-width: 480px; margin: 0 auto 32px; }
+    .err-msg strong { color: var(--cyan); }
+
+    .err-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-prim {
+      background: var(--grad); color: #fff; text-decoration: none;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem;
+      padding: 13px 30px; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 9px;
+      box-shadow: 0 4px 20px rgba(11,61,145,0.3);
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    .btn-prim:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(11,61,145,0.45); }
+    .btn-out {
+      background: transparent; color: var(--cyan); text-decoration: none;
+      border: 1.5px solid rgba(0,194,255,0.5);
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem;
+      padding: 13px 30px; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 9px;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    .btn-out:hover { background: rgba(198,134,66,0.1); border-color: var(--cyan); transform: translateY(-3px); }
+
+    .err-footer { margin-top: 48px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .err-footer .logo {
+      font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; letter-spacing: 1px;
+    }
+    .err-footer .logo span { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .err-socials { display: flex; gap: 10px; }
+    .err-socials a {
+      width: 38px; height: 38px; border-radius: 9px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.03);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text2); text-decoration: none; font-size: 0.9rem;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    .err-socials a:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); }
+
+    /* blinking cursor */
+    .cursor-blink {
+      display: inline-block; width: 3px; height: 1em; margin-left: 2px;
+      background: var(--cyan); vertical-align: middle;
+      animation: blink 0.9s ease infinite;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+  </style>
+</head>
+<body>
+
+  <div class="err-wrap">
+    <div class="err-code">404</div>
+
+    <div class="err-terminal">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="cmd">~$ grep -r "page" ./portfolio</span><span class="cursor-blink"></span>
+    </div>
+
+    <h1>Page Not Found</h1>
+    <p class="err-msg">
+      The route you're looking for doesn't exist in my codebase. <strong>404: not found</strong> — maybe it moved, or maybe it was never deployed. Let's get you back to something that works.
+    </p>
+
+    <div class="err-btns">
+      <a href="index.html" class="btn-prim"><i class="fas fa-arrow-left"></i> Back to Home</a>
+      <a href="index.html#contact" class="btn-out"><i class="fas fa-envelope"></i> Contact Me</a>
+    </div>
+
+    <div class="err-footer">
+      <div class="logo"><span>AS.</span> — Ahmed Sheikh</div>
+      <div class="err-socials">
+        <a href="https://www.linkedin.com/in/ahmed-sheikh-249216371/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/ahmedsadiqsheikh" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://wa.me/923418042575" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:ahmedsadiqsheikh@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

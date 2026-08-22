@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 Bootstrap Tricks to Speed Up Your Workflow | Ahmed Sheikh</title>
+  <meta name="description" content="Bootstrap tricks and shortcuts: utility classes, spacing helpers, flexbox utilities, responsive images and custom theme colors that speed up frontend development.">
+  <link rel="canonical" href="https://ahmedsheikhdev.com/blog/bootstrap-tricks.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="10 Bootstrap Tricks to Speed Up Your Workflow | Ahmed Sheikh">
+  <meta property="og:description" content="Bootstrap tricks and shortcuts: utility classes, spacing helpers, flexbox utilities, responsive images and custom theme colors that speed up frontend development.">
+  <meta property="og:url" content="https://ahmedsheikhdev.com/blog/bootstrap-tricks.html">
+  <meta property="og:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <meta property="og:site_name" content="Ahmed Sheikh — Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="10 Bootstrap Tricks to Speed Up Your Workflow | Ahmed Sheikh">
+  <meta name="twitter:description" content="Bootstrap tricks and shortcuts: utility classes, spacing helpers, flexbox utilities, responsive images and custom theme colors that speed up frontend development.">
+  <meta name="twitter:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "10 Bootstrap Tricks to Speed Up Your Workflow",
+    "description": "Bootstrap tricks and shortcuts: utility classes, spacing helpers, flexbox utilities, responsive images and custom theme colors.",
+    "author": { "@type": "Person", "name": "Ahmed Sheikh", "url": "https://ahmedsheikhdev.com/" },
+    "datePublished": "2026-08-01",
+    "inLanguage": "en",
+    "mainEntityOfPage": "https://ahmedsheikhdev.com/blog/bootstrap-tricks.html"
+  }
+  </script>
+</head>
+<body>
+
+<nav class="bp-nav">
+  <div class="bp-nav-inner">
+    <a href="../index.html" class="bp-logo">A<span>.</span>S</a>
+    <a href="../index.html#blog" class="bp-back"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+  </div>
+</nav>
+
+<article class="bp-article">
+  <span class="bp-cat">Frontend</span>
+  <h1>10 Bootstrap Tricks to Speed Up Your Workflow</h1>
+  <div class="bp-meta">
+    <span><i class="fas fa-user"></i> Ahmed Sheikh</span>
+    <span><i class="fas fa-calendar"></i> Aug 2026</span>
+    <span><i class="fas fa-clock"></i> 5 min read</span>
+  </div>
+
+  <p>Bootstrap is more than a grid — the utility classes do 80% of the CSS work for you. These are the tricks I use in every single project.</p>
+
+  <h2>1. Stop Writing Custom CSS for Spacing</h2>
+  <p>Margin and padding utilities cover almost every layout gap:</p>
+<pre><code>&lt;div class="mt-4 mb-3 px-3 py-2"&gt;   &lt;!-- 1.5rem top, 1rem bottom --&gt;
+&lt;div class="mx-auto"&gt;              &lt;!-- center horizontally --&gt;
+&lt;div class="gap-3 d-flex"&gt;         &lt;!-- spacing between flex children --&gt;</code></pre>
+
+  <h2>2. Center Anything with Flexbox Utilities</h2>
+<pre><code>&lt;div class="d-flex align-items-center justify-content-center vh-100"&gt;
+  &lt;h1&gt;Perfectly centered&lt;/h1&gt;
+&lt;/div&gt;</code></pre>
+
+  <h2>3. Responsive Images with One Class</h2>
+<pre><code>&lt;img src="photo.jpg" class="img-fluid" alt="..."&gt;</code></pre>
+  <p><code>img-fluid</code> = <code>max-width: 100%; height: auto;</code>. Your images will never overflow again.</p>
+
+  <h2>4. Customize the Theme Colors in One Place</h2>
+  <p>Use Bootstrap's CSS variables instead of hard-coded colors:</p>
+<pre><code>/* Override in your own stylesheet */
+:root {
+  --bs-primary: #0B3D91;
+  --bs-success: #22c55e;
+}
+
+.btn-primary { background-color: var(--bs-primary); }
+.text-primary { color: var(--bs-primary) !important; }</code></pre>
+
+  <h2>5. Hide Elements Responsively Without JS</h2>
+<pre><code>&lt;div class="d-none d-md-block"&gt;   &lt;!-- hidden on mobile, shown on md+ --&gt;
+&lt;div class="d-md-none"&gt;            &lt;!-- shown on mobile only --&gt;</code></pre>
+
+  <h2>6. Use Bootstrap Icons — They're Tiny</h2>
+  <p>Bootstrap Icons are SVG and tree-shakeable. One line to include, then:</p>
+<pre><code>&lt;i class="bi bi-rocket-takeoff"&gt;&lt;/i&gt;
+&lt;i class="bi bi-shield-check"&gt;&lt;/i&gt;</code></pre>
+
+  <h2>7. The Offcanvas Component Beats Custom Modals</h2>
+  <p>For mobile menus and filter panels, <code>offcanvas</code> gives you slide-in panels with zero JavaScript:</p>
+<pre><code>&lt;button class="btn btn-primary" data-bs-toggle="offcanvas" data-bs-target="#menu"&gt;Menu&lt;/button&gt;
+
+&lt;div class="offcanvas offcanvas-start" id="menu"&gt;
+  &lt;div class="offcanvas-body"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <h2>8. Vertical Stacking in One Line</h2>
+<pre><code>&lt;div class="vstack gap-2"&gt;
+  &lt;button class="btn btn-primary"&gt;A&lt;/button&gt;
+  &lt;button class="btn btn-outline-primary"&gt;B&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+
+  <h2>9. Object-Fit Utilities for Image Cropping</h2>
+<pre><code>&lt;img src="cover.jpg" class="w-100 object-fit-cover" style="height: 220px;" alt="..."&gt;</code></pre>
+  <p>Perfect for equal-height cards and thumbnails.</p>
+
+  <h2>10. Know Your Breakpoints</h2>
+  <table>
+    <tr><th>Prefix</th><th>Min width</th><th>Typical device</th></tr>
+    <tr><td>sm</td><td>576px</td><td>Phones landscape</td></tr>
+    <tr><td>md</td><td>768px</td><td>Tablets</td></tr>
+    <tr><td>lg</td><td>992px</td><td>Laptops</td></tr>
+    <tr><td>xl</td><td>1200px</td><td>Desktops</td></tr>
+    <tr><td>xxl</td><td>1400px</td><td>Large screens</td></tr>
+  </table>
+
+  <div class="bp-tip"><strong>Pro tip:</strong> build mobile-first. Write the base styles for small screens, then layer <code>md</code>/<code>lg</code> overrides — it's how Bootstrap itself works and produces less CSS overall.</div>
+
+  <div class="bp-next">
+    <a href="laravel-tips.html"><i class="fas fa-arrow-left"></i> Prev: Laravel Tips</a>
+    <a href="javascript-es6.html">Next: JavaScript ES6+ <i class="fas fa-arrow-right"></i></a>
+  </div>
+</article>
+
+<footer class="bp-footer">
+  <p>© <span id="y"></span> <a href="../index.html">Ahmed Sheikh</a> — Full Stack Laravel Developer</p>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

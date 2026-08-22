@@ -1,0 +1,107 @@
+/* ============================================================
+   PETBOT — Color System
+   Single source of truth for the brand palette.
+   Load FIRST among the site stylesheets (right after Bootstrap /
+   fonts) so every other :root block and page rule can reuse
+   these tokens.
+   ============================================================ */
+
+:root {
+  /* ---- PETBOT Brand Palette ---- */
+  --pb-forest-deep: #0D2B1F; /* darkest forest — footer/sidebar gradient base */
+  --pb-deep-forest: #12372A; /* deep forest — headings, dark buttons, footer   */
+  --pb-forest-mid:  #1B6E3E; /* forest mid  — footer gradient                  */
+  --pb-green:       #198754; /* primary green — ACTION/ATTENTION ONLY: CTAs,
+                                 active/selected states, notifications, success  */
+  --pb-green-l:     #2EA05F; /* muted light green — status dots, subtle accents */
+  --pb-soft-green:  #EAF6EF; /* soft green — status/success chips & toggles only */
+  --pb-dark:        #101815; /* near-black — body/heading text, dark UI        */
+  --pb-off-white:   #F7F9F8; /* off-white — page & section backgrounds         */
+  --pb-mint:        #5EEAA0; /* mint — text/icon accents on dark forest        */
+
+  /* ---- semantic / surface tokens (shared with the admin panel) ---- */
+  --pb-card:        #ffffff; /* card & panel surfaces                             */
+  --pb-muted:       #6b7c72; /* secondary text, captions, labels                  */
+  --pb-body-text:   #3d4a43; /* muted gray-green body copy (premium, not pure black) */
+  --pb-border:      #e2e9e4; /* hairline borders, dividers, input strokes         */
+  --pb-danger:      #dc3545; /* destructive actions, errors, out of stock         */
+  --pb-warn:        #ff9f1c; /* warnings, low stock                               */
+  --pb-info:        #0d6efd; /* informational accents                             */
+  --pb-purple:      #7c3aed; /* shipped / neutral accent                          */
+  --pb-amber:       #b7791f; /* amber text on soft amber chips                    */
+
+  /* ---- rgb triplets (for rgba() shadows & glows) ---- */
+  --pb-green-rgb:        25, 135, 84;
+  --pb-green-l-rgb:      46, 160, 95;
+  --pb-deep-forest-rgb:  18, 55, 42;
+  --pb-forest-deep-rgb:  13, 43, 31;
+  --pb-danger-rgb:       220, 53, 69;
+  --pb-mint-rgb:         94, 234, 160;
+}
+
+/* ------------------------------------------------------------
+   Rebranded Bootstrap utilities
+   The site markup uses .btn-success / .text-success / .bg-success
+   / .alert-success / .bg-dark — point them at the PETBOT palette
+   so nothing renders with stock Bootstrap shades.
+   ------------------------------------------------------------ */
+.text-success {
+  color: var(--pb-green) !important;
+}
+
+.bg-success {
+  background-color: var(--pb-green) !important;
+}
+
+.alert-success {
+  background-color: var(--pb-soft-green);
+  border-color: #CDEBDC;
+  color: var(--pb-deep-forest);
+}
+
+.bg-dark {
+  background-color: var(--pb-dark) !important;
+}
+
+/* small italic caption used under demo-labeled sections */
+.demo-note {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--pb-muted);
+  margin: 14px auto 0;
+  max-width: 760px;
+  line-height: 1.6;
+}
+
+/* inline "Demo Content" pill next to section headings */
+.demo-badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 10px;
+  background: #EEF1EF;
+  color: var(--pb-dark);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* initials avatar used instead of stock/borrowed customer photos */
+.review-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 10px;
+  background: var(--pb-deep-forest);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

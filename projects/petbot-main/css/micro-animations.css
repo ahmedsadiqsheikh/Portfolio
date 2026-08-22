@@ -1,0 +1,267 @@
+/* ============================================================
+   PETBOT — Micro Interactions (site-wide, calm)
+   A restrained hover layer: colour + border transitions and a
+   gentle 1px lift. No shine sweeps, no wiggles, no glows, no
+   spring physics — hierarchy comes from colour, not motion.
+   Load AFTER the page stylesheets + aos-custom.css.
+   ============================================================ */
+
+:root {
+  --pb-ease:   cubic-bezier(0.22, 1, 0.36, 1);    /* smooth, subtle */
+  /* --pb-green / --pb-green-l intentionally NOT redefined here — they live in
+     css/colors.css (loaded first on every page). Duplicating them would let
+     this file silently override the palette if colors.css ever changes. */
+}
+
+/* ============================================================
+   0. GLOBAL HOVER HARNESS
+   Hover-only effects are gated so touch devices never get
+   sticky hover states. Focus states always apply.
+   ============================================================ */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+  /* ==========================================================
+     1. BUTTONS — colour + border transitions only (no lift)
+     Buttons carry their own hierarchy: solid / outline / text.
+     ========================================================== */
+
+  .btn,
+  .btn2,
+  .filter-btn,
+  .tab-btn,
+  .btn-submit,
+  .cf-submit-btn,
+  .map-cta,
+  .arrow-btn,
+  .checkout-btn,
+  .continue-shopping {
+    transition: background-color 0.25s ease, color 0.25s ease,
+                border-color 0.25s ease;
+  }
+
+  .btn:active,
+  .btn2:active,
+  .filter-btn:active,
+  .tab-btn:active,
+  .cf-submit-btn:active,
+  .map-cta:active,
+  .checkout-btn:active {
+    transform: translateY(0) scale(0.98);
+    transition-duration: 0.1s;
+  }
+
+  /* arrow buttons (carousels / sliders) — quiet hover, no spin */
+  .arrow-btn {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  }
+  .arrow-btn:hover {
+    background: var(--pb-deep-forest);
+    color: #fff;
+  }
+
+  .hero-arrow:hover {
+    background: rgba(255, 255, 255, 0.35);
+    color: #fff;
+  }
+
+  .filter-btn:hover,
+  .tab-btn:hover {
+    border-color: var(--pb-border);
+    background: #f0f3f1;
+  }
+
+  .offers-dots button {
+    transition: background 0.25s ease;
+  }
+  .offers-dots button:hover {
+    background: var(--pb-deep-forest);
+  }
+
+  /* ==========================================================
+     2. CARDS — quiet border tint, no lift, no glow
+     Product cards (.home-card) deliberately have NO hover
+     motion — the focus stays on image, name, price and CTA.
+     ========================================================== */
+
+  .why-feature,
+  .contact-card,
+  .card,
+  .about-card,
+  .offer-card,
+  .stat-box,
+  .review,
+  .client-chip,
+  .faq-item,
+  .checkout-cart,
+  .sign-up,
+  .contact-side-card,
+  .submit-review,
+  .newsletter-box,
+  .cart-item,
+  .cart-summary {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .why-feature:hover,
+  .contact-card:hover,
+  .stat-box:hover,
+  .review:hover,
+  .checkout-cart:hover,
+  .sign-up:hover,
+  .contact-side-card:hover,
+  .submit-review:hover,
+  .faq-item:hover {
+    border-color: #d7dfda;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  .newsletter-box:hover {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+  }
+
+  /* ==========================================================
+     3. IMAGES — quiet zoom only, no rotate / glow
+     ========================================================== */
+
+  .circle-box img,
+  .about-card img,
+  .story-section img,
+  .mission-section img,
+  .card img {
+    transition: transform 0.4s var(--pb-ease);
+  }
+
+  .circle-box:hover img {
+    transform: scale(1.05);
+  }
+
+  .story-section img:hover,
+  .mission-section img:hover,
+  .about-card img:hover {
+    transform: scale(1.03);
+  }
+
+  /* brand logo — subtle settle, no tilt / drop-shadow */
+  .navbar-brand img,
+  .footer-brand-img {
+    transition: transform 0.3s var(--pb-ease);
+  }
+  .navbar-brand:hover img {
+    transform: scale(1.04);
+  }
+
+  /* ==========================================================
+     4. NAVBAR — colour transitions only
+     ========================================================== */
+
+  .nav-link {
+    transition: color 0.25s ease;
+  }
+
+  .dropdown-item {
+    transition: color 0.25s ease, background 0.25s ease;
+  }
+  .dropdown-item:hover {
+    background: #f0f3f1;
+  }
+
+  .cart-nav-link,
+  .wishlist-nav-link,
+  .search-glass,
+  .side-icon,
+  .footer-contact i {
+    transition: color 0.25s ease;
+  }
+
+  /* ==========================================================
+     5. LINKS & MISC
+     ========================================================== */
+
+  .footer-links a {
+    transition: color 0.25s ease;
+  }
+
+  .brand-logo {
+    transition: color 0.25s ease;
+  }
+
+  .faq-item .faq-icon {
+    transition: transform 0.3s var(--pb-ease);
+  }
+  .faq-item.open .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .lb-nav:hover,
+  .lb-close:hover {
+    background: var(--pb-deep-forest);
+    color: #fff;
+  }
+}
+
+/* ============================================================
+   ALWAYS-ON STATES (focus / touch-friendly)
+   ============================================================ */
+
+/* visible keyboard focus for every interactive control */
+.btn:focus-visible,
+.btn2:focus-visible,
+.filter-btn:focus-visible,
+.tab-btn:focus-visible,
+.btn-submit:focus-visible,
+.cf-submit-btn:focus-visible,
+.map-cta:focus-visible,
+.arrow-btn:focus-visible,
+.checkout-btn:focus-visible,
+.continue-shopping:focus-visible,
+.qty-btn:focus-visible,
+.cart-remove:focus-visible,
+.search-btn:focus-visible,
+.dropdown-item:focus-visible,
+.side-link:focus-visible,
+.footer-links a:focus-visible,
+.nav-link:focus-visible {
+  outline: 3px solid rgba(25, 135, 84, 0.45);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* accessibility: all hover rules above are already gated behind
+   prefers-reduced-motion: no-preference, so reduced-motion users
+   never receive motion. */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn2,
+  .filter-btn,
+  .tab-btn,
+  .btn-submit,
+  .cf-submit-btn,
+  .map-cta,
+  .arrow-btn,
+  .checkout-btn,
+  .continue-shopping,
+  .home-card,
+  .why-feature,
+  .contact-card,
+  .card,
+  .about-card,
+  .offer-card,
+  .stat-box,
+  .review,
+  .client-chip,
+  .faq-item,
+  .checkout-cart,
+  .sign-up,
+  .contact-side-card,
+  .submit-review,
+  .newsletter-box,
+  .cart-item,
+  .cart-summary,
+  .nav-link,
+  .dropdown-item,
+  .footer-links a,
+  .brand-logo {
+    transition: none !important;
+  }
+}

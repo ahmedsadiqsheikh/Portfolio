@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WordPress Speed Optimization Checklist | Ahmed Sheikh</title>
+  <meta name="description" content="WordPress speed optimization checklist: caching, image compression, minification, lazy loading, CDN and database cleanup for faster loading WordPress sites.">
+  <link rel="canonical" href="https://ahmedsheikhdev.com/blog/wordpress-speed.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="WordPress Speed Optimization Checklist | Ahmed Sheikh">
+  <meta property="og:description" content="WordPress speed optimization checklist: caching, image compression, minification, lazy loading, CDN and database cleanup for faster loading WordPress sites.">
+  <meta property="og:url" content="https://ahmedsheikhdev.com/blog/wordpress-speed.html">
+  <meta property="og:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <meta property="og:site_name" content="Ahmed Sheikh — Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WordPress Speed Optimization Checklist | Ahmed Sheikh">
+  <meta name="twitter:description" content="WordPress speed optimization checklist: caching, image compression, minification, lazy loading, CDN and database cleanup for faster loading WordPress sites.">
+  <meta name="twitter:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "WordPress Speed Optimization Checklist",
+    "description": "WordPress speed optimization checklist: caching, image compression, minification, lazy loading, CDN and database cleanup.",
+    "author": { "@type": "Person", "name": "Ahmed Sheikh", "url": "https://ahmedsheikhdev.com/" },
+    "datePublished": "2026-08-01",
+    "inLanguage": "en",
+    "mainEntityOfPage": "https://ahmedsheikhdev.com/blog/wordpress-speed.html"
+  }
+  </script>
+</head>
+<body>
+
+<nav class="bp-nav">
+  <div class="bp-nav-inner">
+    <a href="../index.html" class="bp-logo">A<span>.</span>S</a>
+    <a href="../index.html#blog" class="bp-back"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+  </div>
+</nav>
+
+<article class="bp-article">
+  <span class="bp-cat">WordPress</span>
+  <h1>WordPress Speed Optimization Checklist</h1>
+  <div class="bp-meta">
+    <span><i class="fas fa-user"></i> Ahmed Sheikh</span>
+    <span><i class="fas fa-calendar"></i> Aug 2026</span>
+    <span><i class="fas fa-clock"></i> 5 min read</span>
+  </div>
+
+  <p>Google ranks fast sites higher, and visitors leave slow ones. This is the exact checklist I run on every WordPress site I touch — in order of impact.</p>
+
+  <h2>1. Enable Caching (Biggest Win)</h2>
+  <p>A caching plugin serves a static HTML copy instead of running PHP + database queries on every visit:</p>
+<pre><code>Recommended: WP Super Cache / W3 Total Cache / WP Rocket (premium)
+
+Key settings:
+- Page caching: ON
+- Browser caching: ON (expires headers for images/CSS/JS)
+- Object caching: ON if available (Redis/Memcached)</code></pre>
+
+  <h2>2. Compress &amp; Resize Images</h2>
+  <p>Uncompressed images are usually 60-80% of a page's weight:</p>
+  <ul>
+    <li>Convert to <strong>WebP</strong> (Smush, ShortPixel, or <code>imagick</code>)</li>
+    <li>Resize to actual display size — don't upload 4000px photos for a 800px slot</li>
+    <li>Enable lazy loading so below-the-fold images wait to load</li>
+  </ul>
+
+  <h2>3. Minify CSS &amp; JavaScript</h2>
+  <p>Whitespace, comments and long variable names add up. Autoptimize or WP Rocket combine and minify:</p>
+<pre><code>Typical result: 3 CSS files + 5 JS files become 1 + 1,
+saving several HTTP requests and ~30-50% file size.</code></pre>
+
+  <div class="bp-tip"><strong>Careful:</strong> after minifying, always test the whole site — an aggressive setting can break sliders and forms. Start with CSS only, then JS.</div>
+
+  <h2>4. Use a CDN</h2>
+  <p>A CDN (Cloudflare free tier works great) serves your static assets from servers near the visitor:</p>
+<pre><code>Cloudflare free: DNS + CDN + SSL + basic caching
+Result: big improvement for international visitors</code></pre>
+
+  <h2>5. Cut Down Plugins</h2>
+  <p>Every plugin adds CSS, JS and database queries. Audit them:</p>
+  <ul>
+    <li>Delete plugins you don't use (don't just deactivate)</li>
+    <li>Replace heavy plugins with lightweight alternatives</li>
+    <li>Check <strong>Query Monitor</strong> to see which plugins slow each page</li>
+  </ul>
+
+  <h2>6. Clean the Database</h2>
+<pre><code>WP-Optimize or WP-Sweep can remove:
+- Post revisions (hundreds of copies of old content)
+- Spam comments &amp; trashed items
+- Transients (temporary options that expire)
+
+Caution: back up first!</code></pre>
+
+  <h2>7. Optimize the Hosting Basics</h2>
+  <ul>
+    <li>Use the latest PHP version (8.x is significantly faster than 7.x)</li>
+    <li>Keep WordPress core, themes and plugins updated</li>
+    <li>Avoid shared hosting for busy sites — consider VPS/cloud</li>
+  </ul>
+
+  <h2>Measure Before and After</h2>
+  <p>Use <strong>PageSpeed Insights</strong> and GTmetrix to get a baseline before touching anything, then re-test after each step. A good target:</p>
+  <table>
+    <tr><th>Metric</th><th>Good</th><th>Great</th></tr>
+    <tr><td>LCP (largest content)</td><td>&lt; 2.5s</td><td>&lt; 1.8s</td></tr>
+    <tr><td>Total page weight</td><td>&lt; 1.5MB</td><td>&lt; 800KB</td></tr>
+    <tr><td>Requests</td><td>&lt; 60</td><td>&lt; 40</td></tr>
+  </table>
+
+  <div class="bp-next">
+    <a href="mysql-optimization.html"><i class="fas fa-arrow-left"></i> Prev: MySQL Optimization</a>
+    <a href="laravel-tips.html">Next: Laravel Tips <i class="fas fa-arrow-right"></i></a>
+  </div>
+</article>
+
+<footer class="bp-footer">
+  <p>© <span id="y"></span> <a href="../index.html">Ahmed Sheikh</a> — Full Stack Laravel Developer</p>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

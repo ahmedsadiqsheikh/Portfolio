@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Product — PETBOT Admin</title>
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="(prefers-reduced-motion: no-preference)">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet" media="(prefers-reduced-motion: reduce)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/colors.css">
+<link rel="stylesheet" href="../css/buttons.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="../css/typography.css">
+</head>
+<body data-page="editproduct">
+
+  <aside class="pb-sidebar" id="pbSidebar"></aside>
+  <div class="pb-sidebar-overlay" id="pbSidebarOverlay"></div>
+  <header class="pb-topbar" id="pbTopbar"></header>
+
+  <main class="pb-content">
+    <div class="pb-page-head">
+      <div>
+        <div class="pb-crumb"><a href="index.html">Dashboard</a> / <a href="products.html">Products</a> / <span id="productFormTitle">Edit Product</span></div>
+        <h1 id="pageTitle">Edit Product</h1>
+      </div>
+      <div class="pb-page-actions">
+        <button class="pb-btn pb-btn-light" onclick="PB.goto('products.html')"><i class="bi bi-arrow-left"></i> Back to Products</button>
+      </div>
+    </div>
+
+    <form id="productForm" novalidate>
+      <div class="pb-card">
+        <div class="pb-card-head"><h2>Product Information</h2></div>
+        <div class="pb-card-body">
+          <div class="pb-form-grid">
+            <div class="pb-field full">
+              <label for="pName">Product name <span class="req">*</span></label>
+              <input class="pb-input" id="pName" type="text" placeholder="e.g. Classic Water Bottle 500ml" required>
+              <span class="pb-err-msg"><i class="bi bi-exclamation-circle"></i> Product name is required</span>
+            </div>
+            <div class="pb-field">
+              <label for="pCategory">Category <span class="req">*</span></label>
+              <select class="pb-select" id="pCategory"></select>
+              <span class="pb-err-msg"><i class="bi bi-exclamation-circle"></i> Please choose a category</span>
+            </div>
+            <div class="pb-field">
+              <label for="pRating">Rating (0 – 5)</label>
+              <input class="pb-input" id="pRating" type="number" min="0" max="5" step="0.1" value="4.5" placeholder="4.5">
+            </div>
+            <div class="pb-field">
+              <label for="pPrice">Sale price (PKR) <span class="req">*</span></label>
+              <input class="pb-input" id="pPrice" type="number" min="1" placeholder="e.g. 250">
+              <span class="pb-err-msg"><i class="bi bi-exclamation-circle"></i> Enter a valid price</span>
+            </div>
+            <div class="pb-field">
+              <label for="pOldPrice">Original price (PKR)</label>
+              <input class="pb-input" id="pOldPrice" type="number" min="0" placeholder="e.g. 350">
+              <span class="pb-err-msg"><i class="bi bi-exclamation-circle"></i> Original price must be higher than sale price</span>
+            </div>
+            <div class="pb-field">
+              <label for="pQty">Stock quantity <span class="req">*</span></label>
+              <input class="pb-input" id="pQty" type="number" min="0" placeholder="e.g. 100">
+              <span class="pb-err-msg"><i class="bi bi-exclamation-circle"></i> Enter a valid quantity</span>
+            </div>
+            <div class="pb-field" id="pDiscFieldWrap">
+              <label>Discount preview</label>
+              <div class="pb-input" style="background:var(--pb-off-white);color:var(--pb-deep-forest);font-weight:700" id="pDiscountPreview">—</div>
+            </div>
+            <div class="pb-field full">
+              <label for="pDesc">Description</label>
+              <textarea class="pb-textarea" id="pDesc" placeholder="Short description shown to customers..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pb-card pb-mt">
+        <div class="pb-card-head">
+          <div><h2>Sizes & Variants</h2><div class="pb-card-sub">Sell this product in multiple sizes — each with its own price and stock</div></div>
+          <label class="pb-switch">
+            <input type="checkbox" id="pHasVariants">
+            <span class="pb-switch-track"></span>
+            <span>Multiple sizes</span>
+          </label>
+        </div>
+        <div class="pb-card-body">
+          <p class="pb-help" id="variantOffHint" style="margin:0">Turn on "Multiple sizes" to add sizes like 500ml, 1L or 1.5L — each with its own price and stock.</p>
+          <div id="variantEditor" style="display:none">
+            <div id="variantRows"></div>
+            <div id="variantSummary" class="pb-muted" style="font-size:12.5px;margin-bottom:12px"></div>
+            <button type="button" class="pb-btn pb-btn-light pb-btn-sm" id="addVariantBtn"><i class="bi bi-plus-lg"></i> Add Size</button>
+            <p class="pb-help" style="margin:12px 0 0">Price &amp; stock above are replaced by your sizes — the lowest price is shown, stock is totalled across all sizes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pb-card pb-mt">
+        <div class="pb-card-head"><h2>Product Image</h2></div>
+        <div class="pb-card-body">
+          <div class="pb-form-grid">
+            <div class="pb-field">
+              <label>Replace image</label>
+              <div class="pb-drop" onclick="document.getElementById('pImageFile').click()">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <b>Click to choose a new image</b>
+                <small>PNG, JPG or WEBP · max 1.8 MB</small>
+              </div>
+              <input type="file" id="pImageFile" accept="image/*" style="display:none">
+            </div>
+            <div class="pb-field">
+              <label for="pImageUrl">…or paste an image URL</label>
+              <input class="pb-input" id="pImageUrl" type="url" placeholder="https://…">
+              <span class="pb-help">Current image is pre-filled; keep it to keep the existing photo.</span>
+            </div>
+          </div>
+          <img id="pImgPreview" class="pb-img-preview" style="display:none;margin-top:16px" alt="Preview">
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px">
+        <button type="button" class="pb-btn pb-btn-light" onclick="PB.goto('products.html')">Cancel</button>
+        <button type="submit" class="pb-btn pb-btn-primary"><i class="bi bi-check-lg"></i> Update Product</button>
+      </div>
+    </form>
+  </main>
+
+  <div class="pb-login-gate" id="pbLoginGate"></div>
+  <div class="pb-toasts" id="pbToasts"></div>
+  <div id="pbModals"></div>
+
+  <script src="../config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

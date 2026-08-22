@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build Secure PHP Authentication from Scratch | Ahmed Sheikh</title>
+  <meta name="description" content="Learn how to build secure PHP login and registration with password_hash, PDO prepared statements, session regeneration and CSRF protection.">
+  <link rel="canonical" href="https://ahmedsheikhdev.com/blog/php-authentication.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Build Secure PHP Authentication from Scratch | Ahmed Sheikh">
+  <meta property="og:description" content="Learn how to build secure PHP login and registration with password_hash, PDO prepared statements, session regeneration and CSRF protection.">
+  <meta property="og:url" content="https://ahmedsheikhdev.com/blog/php-authentication.html">
+  <meta property="og:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <meta property="og:site_name" content="Ahmed Sheikh — Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Build Secure PHP Authentication from Scratch | Ahmed Sheikh">
+  <meta name="twitter:description" content="Learn how to build secure PHP login and registration with password_hash, PDO prepared statements, session regeneration and CSRF protection.">
+  <meta name="twitter:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Build Secure PHP Authentication from Scratch",
+    "description": "Learn how to build secure PHP login and registration with password_hash, PDO prepared statements, session regeneration and CSRF protection.",
+    "author": { "@type": "Person", "name": "Ahmed Sheikh", "url": "https://ahmedsheikhdev.com/" },
+    "datePublished": "2026-08-01",
+    "inLanguage": "en",
+    "mainEntityOfPage": "https://ahmedsheikhdev.com/blog/php-authentication.html"
+  }
+  </script>
+</head>
+<body>
+
+<nav class="bp-nav">
+  <div class="bp-nav-inner">
+    <a href="../index.html" class="bp-logo">A<span>.</span>S</a>
+    <a href="../index.html#blog" class="bp-back"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+  </div>
+</nav>
+
+<article class="bp-article">
+  <span class="bp-cat">PHP</span>
+  <h1>Build Secure PHP Authentication from Scratch</h1>
+  <div class="bp-meta">
+    <span><i class="fas fa-user"></i> Ahmed Sheikh</span>
+    <span><i class="fas fa-calendar"></i> Aug 2026</span>
+    <span><i class="fas fa-clock"></i> 6 min read</span>
+  </div>
+
+  <p>Authentication is the front door of every web app — and the most attacked part. In this guide I'll show you how to build a login + registration system in plain PHP with the security practices that actually matter.</p>
+
+  <h2>1. Hash Passwords with password_hash()</h2>
+  <p>Never store plain text or MD5/SHA1 passwords. PHP has you covered:</p>
+<pre><code>// Register — creating the user
+$hash = password_hash($_POST['password'], PASSWORD_DEFAULT);
+
+$stmt = $pdo-&gt;prepare(
+    'INSERT INTO users (name, email, password) VALUES (?, ?, ?)'
+);
+$stmt-&gt;execute([$_POST['name'], $_POST['email'], $hash]);</code></pre>
+
+  <h2>2. Always Use PDO Prepared Statements</h2>
+  <p>Concatenating user input into SQL is how accounts get hacked. Prepared statements separate the query from the data:</p>
+<pre><code>$stmt = $pdo-&gt;prepare('SELECT * FROM users WHERE email = ?');
+$stmt-&gt;execute([$email]);
+$user = $stmt-&gt;fetch();</code></pre>
+
+  <h2>3. Verify Login with password_verify()</h2>
+<pre><code>if ($user &amp;&amp; password_verify($_POST['password'], $user['password'])) {
+    // Correct credentials!
+    session_regenerate_id(true);          // prevent session fixation
+    $_SESSION['user_id'] = $user['id'];
+    header('Location: dashboard.php');
+    exit;
+}</code></pre>
+
+  <div class="bp-tip"><strong>Key security detail:</strong> always call <code>session_regenerate_id()</code> after login. It prevents <em>session fixation</em>, where an attacker forces a known session ID on the victim.</div>
+
+  <h2>4. Add CSRF Protection to Every Form</h2>
+  <p>A CSRF token makes sure the form was submitted by your site, not by a malicious third-party site:</p>
+<pre><code>// Generate once per session
+if (empty($_SESSION['csrf'])) {
+    $_SESSION['csrf'] = bin2hex(random_bytes(32));
+}
+
+// In the form
+&lt;input type="hidden" name="csrf" value="&lt;?= $_SESSION['csrf'] ?&gt;"&gt;
+
+// On submit — verify
+if (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {
+    die('Invalid CSRF token');
+}</code></pre>
+
+  <h2>5. Rate-Limit Login Attempts</h2>
+  <p>Without rate limiting, bots can brute-force passwords. Track failed attempts in the database:</p>
+<pre><code>// On every failed login
+$stmt = $pdo-&gt;prepare('UPDATE users SET failed_logins = failed_logins + 1, last_attempt = NOW() WHERE email = ?');
+$stmt-&gt;execute([$email]);
+
+// Before checking the password
+if ($user &amp;&amp; $user['failed_logins'] &gt;= 5
+    &amp;&amp; strtotime($user['last_attempt']) &gt; time() - 900) {
+    die('Too many attempts. Try again in 15 minutes.');
+}</code></pre>
+
+  <h2>6. The Complete Login Flow Checklist</h2>
+  <table>
+    <tr><th>Step</th><th>What to do</th></tr>
+    <tr><td>Register</td><td><code>password_hash()</code>, prepared insert, unique email check</td></tr>
+    <tr><td>Login</td><td>Prepared select, <code>password_verify()</code>, <code>session_regenerate_id()</code></td></tr>
+    <tr><td>Session</td><td>Store only the user ID, never the password</td></tr>
+    <tr><td>Logout</td><td><code>session_unset()</code> + <code>session_destroy()</code> + regenerate cookie</td></tr>
+    <tr><td>Every form</td><td>CSRF token check</td></tr>
+  </table>
+
+  <p>In production projects I'd recommend a framework (Laravel gives you all of this for free), but understanding the manual version is what makes you a better developer.</p>
+
+  <div class="bp-next">
+    <a href="laravel-tips.html"><i class="fas fa-arrow-left"></i> Prev: Laravel Tips</a>
+    <a href="mysql-optimization.html">Next: MySQL Optimization <i class="fas fa-arrow-right"></i></a>
+  </div>
+</article>
+
+<footer class="bp-footer">
+  <p>© <span id="y"></span> <a href="../index.html">Ahmed Sheikh</a> — Full Stack Laravel Developer</p>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | Campus Connect</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="events.css">
+  <link rel="stylesheet" href="footer.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .allcontainer {
+      width: 100%;
+      background: #0f172a;
+      color: #fff;
+    }
+
+    .bar {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo .brand1 p {
+      font-size: 26px;
+      font-weight: bold;
+      background: #38bdf8;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-right: 10px;
+      text-transform: uppercase;
+    }
+
+    .logo .brand2 p:first-child {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .logo .brand2 p:last-child {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    /* Navbar Links */
+    .navbar {
+      display: flex;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      color: #38bdf8;
+    }
+
+    /* Mobile Menu Button */
+    .navbtn {
+      display: none;
+    }
+
+    .navbtn button {
+      font-size: 26px;
+      padding: 5px 12px;
+      border: none;
+      background: #38bdf8;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* ========== Responsive Navbar ========== */
+    @media (max-width: 768px) {
+      .bar {
+        flex-wrap: wrap;
+      }
+
+      .navbar {
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        background: #1e293b;
+        padding: 15px;
+        margin-top: 10px;
+        border-radius: 8px;
+      }
+
+      .navbar ul {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .navbtn {
+        display: block;
+      }
+
+      .navbar.active {
+        display: flex;
+      }
+    }
+
+    /* ========== Animations ========== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== Logo Animation ===== */
+.logo {
+  opacity: 0;
+  animation: fadeInLeft 0.8s ease forwards;
+}
+
+/* ===== Navbar Links Animation ===== */
+.navbar ul li {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+.navbar ul li:nth-child(1) { animation-delay: 0.2s; }
+.navbar ul li:nth-child(2) { animation-delay: 0.4s; }
+.navbar ul li:nth-child(3) { animation-delay: 0.6s; }
+.navbar ul li:nth-child(4) { animation-delay: 0.8s; }
+.navbar ul li:nth-child(5) { animation-delay: 1s; }
+
+/* Hover Effect for Navbar Links */
+.navbar ul li a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+.navbar ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #38bdf8;
+  transition: width 0.3s ease;
+}
+.navbar ul li a:hover {
+  color: #38bdf8;
+}
+.navbar ul li a:hover::after {
+  width: 100%;
+}
+
+/* ===== Mobile Menu Animation ===== */
+@media (max-width: 768px) {
+  .navbar {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.5s ease;
+  }
+
+  .navbar.active {
+    max-height: 400px; /* enough height for dropdown */
+    opacity: 1;
+  }
+
+  .navbar ul li {
+    opacity: 0;
+    animation: fadeInRight 0.6s ease forwards;
+  }
+  .navbar.active ul li:nth-child(1) { animation-delay: 0.2s; }
+  .navbar.active ul li:nth-child(2) { animation-delay: 0.4s; }
+  .navbar.active ul li:nth-child(3) { animation-delay: 0.6s; }
+  .navbar.active ul li:nth-child(4) { animation-delay: 0.8s; }
+  .navbar.active ul li:nth-child(5) { animation-delay: 1s; }
+}
+
+    h1 {
+      text-align: center;
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: #0f172a;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+      letter-spacing: 1px;
+      animation: fadeSlideDown 1s ease;
+    }
+
+    /* Buttons */
+    .filter-buttons {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .filter-buttons button {
+      margin: 6px;
+      padding: 12px 28px;
+      cursor: pointer;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      color: white;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+    .filter-buttons button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .filter-buttons button.active {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 4px 14px rgba(34,197,94,0.4);
+    }
+
+    /* Category description */
+    .category-description {
+      max-width: 800px;
+      margin: 0 auto 35px auto;
+      font-size: 17px;
+      color: #334155;
+      line-height: 1.8;
+      text-align: center;
+      background: white;
+      padding: 25px 28px;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      max-height: 500px;
+      transition: max-height 0.6s ease, background-color 0.3s ease, color 0.3s ease;
+      animation: fadeIn 1s ease;
+    }
+    .desc-technical { background: #e0f2fe; color: #075985; border-left: 6px solid #0284c7; }
+    .desc-cultural  { background: #fef3c7; color: #78350f; border-left: 6px solid #ca8a04; }
+    .desc-sports    { background: #dcfce7; color: #166534; border-left: 6px solid #22c55e; }
+
+    /* Event cards */
+    .events-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 28px;
+      padding: 10px 5px 50px;
+    }
+    .event-card {
+      background: white;
+      border-radius: 22px;
+      padding: 22px 25px 30px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeIn 0.8s forwards;
+      border-top: 6px solid transparent;
+      display: flex;
+      flex-direction: column;
+    }
+    .event-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.18);
+    }
+    .event-card.technical { border-top-color: #0284c7; }
+    .event-card.cultural  { border-top-color: #ca8a04; }
+    .event-card.sports    { border-top-color: #22c55e; }
+
+    .event-image {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      transition: transform 0.4s ease;
+    }
+    .event-image:hover { transform: scale(1.07); }
+
+    .event-title {
+      font-size: 23px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+    .event-date, .event-venue {
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .event-desc {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #334155;
+      margin-top: 8px;
+      flex-grow: 1;
+    }
+
+    /* Category badge */
+    .category-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      font-size: 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      color: white;
+      box-shadow: 0 2px 6px rgba(2,132,199,0.5);
+      user-select: none;
+    }
+    .category-badge.cultural { background: linear-gradient(135deg, #facc15, #ca8a04); }
+    .category-badge.sports   { background: linear-gradient(135deg, #4ade80, #16a34a); }
+
+    /* Gallery */
+    .image-gallery {
+      margin-top: 15px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .image-gallery img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .image-gallery img:hover {
+      transform: scale(1.15);
+      z-index: 10;
+      position: relative;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1000;
+    }
+    #lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    }
+    #lightbox.show { visibility: visible; opacity: 1; }
+
+    /* Animations */
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeSlideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+ 
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="allcontainer">
+    <div class="bar">
+      <!-- Logo -->
+      <div class="logo">
+        <div class="brand1">
+          <p>cc</p>
+        </div>
+        <div class="brand2">
+          <p>Campus Connect</p>
+          <p>College Event Hub</p>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="navbtn">
+        <button>☰</button>
+      </div>
+
+      <!-- Navbar Links -->
+      <div class="navbar">
+        <ul class="nav">
+          <li><a class="navlink" href="index.html">Home</a></li>
+          <li><a class="navlink" href="about.html">About Us</a></li>
+          <li><a class="navlink" href="events.html">Events</a></li>
+          <li><a class="navlink" href="gallery.html">Gallery</a></li>
+          <li><a class="navlink" href="feedback.html">Feedback</a></li>
+          <li><a class="navlink" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+    <h1>🌟 College Events 2025 🌟</h1>
+
+  <div class="filter-buttons">
+    <button onclick="filterEvents('all')" class="active">All</button>
+    <button onclick="filterEvents('technical')">Technical</button>
+    <button onclick="filterEvents('cultural')">Cultural</button>
+    <button onclick="filterEvents('sports')">Sports</button>
+  </div>
+
+  <div class="category-description" id="category-description">
+    Explore all events happening this year. Use the buttons above to filter by category.
+  </div>
+
+  <div class="events-container" id="events"></div>
+
+  <!-- Lightbox -->
+  <div id="lightbox"><img src="" alt="Expanded view"></div>
+
+  <script>
+    const aiImages = {
+      technical: [
+        "https://media.istockphoto.com/id/1460853312/photo/abstract-connected-dots-and-lines-concept-of-ai-technology-motion-of-digital-data-flow.jpg?s=612x612&w=0&k=20&c=bR6oXBoagK2Yagty_At67Dx_wiYRuKJY3hM_ZHCuIxo=",
+        "https://alcorfund.com/wp-content/uploads/2020/09/Technical-Innovation.png",
+        "https://imageio.forbes.com/specials-images/imageserve/62ea057f9f71bb80937b70bb/0x0.jpg?format=jpg&height=900&width=1600&fit=bounds",
+        "https://www.naukrigulf.com/career-tips/wp-content/uploads/2018/10/Technical-Skills.jpg",
+        "https://png.pngtree.com/thumb_back/fh260/background/20220215/pngtree-vector-technology-circle-and-technical-background-image_975750.jpg" ,
+            "https://www.endsystems.co.uk/content/uploads/technical-documentation.jpg" // 6th image
+
+     
+      ],
+      cultural: [
+        "https://thumbs.dreamstime.com/b/finger-prints-diversity-tree-color-illustration-background-set-vector-file-layered-easy-manipulation-custom-coloring-32018617.jpg",
+        "https://sloanreview.mit.edu/wp-content/uploads/2024/02/2024SPRING_Harrison-1290x860-1.jpg",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCE5fo8pLbaADRZWUXREMbCd3D0bjjwNyGdg&s",
+        "https://julianstodd.wordpress.com/wp-content/uploads/2015/07/image29.jpg",
+        "https://t4.ftcdn.net/jpg/14/82/84/63/360_F_1482846399_CJzFeWTeC6bJKe7n7CKHb4nyN7OIpf25.jpg" ,
+            "https://council.science/wp-content/uploads/2021/04/andrea-leon-vNrpgkrRtlk-unsplash-spices-market-e1619621824845.jpg" // 6th image
+  ],
+
+    
+  
+      sports: [
+        "https://www.carmel.school.nz/wp-content/uploads/2023/09/sport-e1694037746968.png",
+        "https://sport.ec.europa.eu/sites/default/files/styles/eac_ratio_16_9_xl/public/sport-active-part-erasmus-plus-crop.jpg?h=5dabf909&itok=Y0mYc50D",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqHiCNums4CsQeFxahY1ZSjxbHLE3fyxQvQQ&s",
+        "data:image/jpeg;base64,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",
+        "https://la28.org/content/dam/latwentyeight/olympic-sports/desktop/OLYHockeyDesktop.jpg" ,
+            "https://images.unsplash.com/photo-1716155249759-b5f068f74e63?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YmFkbWludG9uJTIwcmFja2V0fGVufDB8fDB8fHww" // 6th image
+
+      ]
+    };
+
+    const categoryDescriptions = {
+      all: "Explore all events happening this year. Use the buttons above to filter by category.",
+      technical: "⚙️ Technical events focus on innovation, creativity, and problem-solving. They include hackathons, coding challenges, robotics competitions, and tech expos. Perfect for students to showcase their skills and learn cutting-edge trends.",
+      cultural: "🎭 Cultural events bring together music, dance, drama, and art. They celebrate diversity and creativity, giving students a platform to express talent and enjoy traditions in a lively atmosphere.",
+      sports: "🏆 Sports events promote fitness, teamwork, and discipline. From cricket to athletics and indoor games, they boost spirit and energy while strengthening friendships and fair play."
+    };
+
+    const eventsData = [
+      {
+        name: "TechFest 2025",
+        date: "20 Sep 2025, 10:00 AM – 4:00 PM",
+        venue: "Main Auditorium",
+        description: "A celebration of technology with project exhibitions, coding contests, and workshops.",
+        category: "technical",
+        img: aiImages.technical[0],
+        gallery: aiImages.technical
+      },
+      {
+        name: "Annual Day Celebration",
+        date: "5 Oct 2025, 6:00 PM",
+        venue: "Open Air Theatre",
+        description: "An evening filled with cultural performances, music, dance, and awards.",
+        category: "cultural",
+        img: aiImages.cultural[0],
+        gallery: aiImages.cultural
+      },
+      {
+        name: "Inter-College Sports Meet",
+        date: "15 Nov 2025, 8:00 AM – 6:00 PM",
+        venue: "College Sports Ground",
+        description: "A day full of exciting inter-college tournaments and athletics.",
+        category: "sports",
+        img: aiImages.sports[0],
+        gallery: aiImages.sports
+      }
+    ];
+
+    function displayEvents(events) {
+      const container = document.getElementById("events");
+      container.innerHTML = "";
+      events.forEach(event => {
+        const categoryClass = event.category.toLowerCase();
+
+        let galleryHTML = '<div class="image-gallery">';
+        event.gallery.forEach(src => {
+          galleryHTML += `<img src="${src}" alt="${event.category} related image" loading="lazy" onclick="openLightbox('${src}')" />`;
+        });
+        galleryHTML += '</div>';
+
+        container.innerHTML += `
+          <div class="event-card ${categoryClass}">
+            <img class="event-image" src="${event.img}" alt="${event.category} event image" />
+            <div class="category-badge ${categoryClass}">${event.category}</div>
+            <div class="event-title">${event.name}</div>
+            <div class="event-date">📅 ${event.date}</div>
+            <div class="event-venue">📍 ${event.venue}</div>
+            <div class="event-desc">${event.description}</div>
+            ${galleryHTML}
+          </div>
+        `;
+      });
+    }
+
+    function filterEvents(category) {
+      document.querySelectorAll(".filter-buttons button").forEach(btn => btn.classList.remove("active"));
+      document.querySelector(`.filter-buttons button[onclick="filterEvents('${category}')"]`).classList.add("active");
+
+      const descBox = document.getElementById("category-description");
+      descBox.style.maxHeight = "0px"; 
+      setTimeout(() => {
+        descBox.innerText = categoryDescriptions[category];
+        descBox.className = "category-description"; 
+        if (category !== "all") descBox.classList.add("desc-" + category);
+        descBox.style.maxHeight = "500px";
+      }, 300);
+
+      displayEvents(category === 'all' ? eventsData : eventsData.filter(e => e.category === category));
+    }
+
+    function openLightbox(src) {
+      const lightbox = document.getElementById("lightbox");
+      lightbox.querySelector("img").src = src;
+      lightbox.classList.add("show");
+    }
+    document.getElementById("lightbox").addEventListener("click", () => {
+      document.getElementById("lightbox").classList.remove("show");
+    });
+
+    displayEvents(eventsData);
+  </script>
+   <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-box">
+          <h2>Campus Connect</h2>
+          <p>Connecting students with campus events, opportunities, and updates
+            in real-time. Stay informed, stay involved.</p>
+        </div>
+
+        <div class="footer-box">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="events.html">Event</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-box">
+          <h3>Contact</h3>
+          <p><i class="fas fa-envelope"></i> info@campusconnect.edu</p>
+          <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+          <p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p>
+        </div>
+
+        <div class="footer-box">
+          <h3>Follow Us</h3>
+        <div class="social-icons">
+  <a target="_blank" href="https://www.facebook.com/?_rdr" aria-label="Facebook"><i class="facebook-f"><img width="25px" height="100%" src="https://play-lh.googleusercontent.com/KCMTYuiTrKom4Vyf0G4foetVOwhKWzNbHWumV73IXexAIy5TTgZipL52WTt8ICL-oIo" alt=""></i></a>
+  <a target="_blank" href="https://x.com/" aria-label="Twitter"><i class="twitter"></i><img width="25px" height="100%"  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ3X0LHh-DqOD8MPrmr8K0XtCnIH6ftjqFQw&s" alt=""></a>
+  <a target="_blank" href="https://www.instagram.com/" aria-label="Instagram"><i class="instagram"><img width="25px" height="100%" src="https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3JtNTMzLW5lb24tMDAzLmpwZw.jpg" alt=""></i></a>
+  <a target="_blank" href="https://pk.linkedin.com/" aria-label="LinkedIn"><i class="linkedin-in"><img width="25px" height="100%" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/LinkedIn_logo_initials.png/960px-LinkedIn_logo_initials.png" alt=""></i></a>
+</div>
+</div>
+</div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Campus Connect. All rights reserved.</p>
+      </div>
+    </footer>
+  <!-- JS for Navbar -->
+  <script>
+    const navBtn = document.querySelector(".navbtn button");
+    const navbar = document.querySelector(".navbar");
+
+    navBtn.addEventListener("click", () => {
+      navbar.classList.toggle("active");
+    });
+  </script>
+
+  <script src="js/events.js"></script>
+</body>
+</html>

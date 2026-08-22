@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PETBOT | Secure Checkout</title>
+<meta name="description" content="Complete your PETBOT order securely with billing and payment details for your PET bottles, jars and cups.">
+<meta name="keywords" content="PETBOT checkout, secure payment, order online">
+<meta name="robots" content="index, follow">
+<meta name="author" content="PETBOT Industries">
+<link rel="canonical" href="https://petbot.com/checkout.html">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PETBOT">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="PETBOT | Secure Checkout">
+<meta property="og:description" content="Complete your PETBOT order securely with billing and payment details for your PET bottles, jars and cups.">
+<meta property="og:url" content="https://petbot.com/checkout.html">
+<meta property="og:image" content="https://petbot.com/og-image.png">
+<meta property="og:image:alt" content="PETBOT logo">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PETBOT | Secure Checkout">
+<meta name="twitter:description" content="Complete your PETBOT order securely with billing and payment details for your PET bottles, jars and cups.">
+<meta name="twitter:image" content="https://petbot.com/og-image.png">
+<meta name="twitter:image:alt" content="PETBOT logo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="(prefers-reduced-motion: no-preference)">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=optional" rel="stylesheet" media="(prefers-reduced-motion: reduce)">
+<link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<link rel="stylesheet" href="css/colors.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/typography.css">
+<link rel="stylesheet" href="css/aos-custom.css">
+<link rel="stylesheet" href="css/micro-animations.css">
+<link rel="stylesheet" href="css/forms.css">
+<style>
+/* checkout-specific refinements */
+.checkout-hero {
+  background: linear-gradient(135deg, var(--pb-forest-deep), var(--pb-deep-forest));
+  color: #fff;
+  text-align: center;
+  padding: 60px 20px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.checkout-hero h1 {
+  font-size: 48px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.checkout-hero p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.checkout-section {
+  margin-top: -40px;
+  padding-bottom: 60px;
+}
+
+.checkout-order-card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 120px;
+}
+
+.checkout-order-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--pb-border);
+}
+
+.checkout-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 15px;
+  color: #444;
+}
+
+.checkout-line small {
+  color: #888;
+}
+
+.checkout-total {
+  font-size: 18px;
+  font-weight: bold;
+  color: #222;
+  border-top: 1px dashed #ddd;
+  margin-top: 8px;
+  padding-top: 12px;
+}
+
+.checkout-total span:last-child {
+  color: var(--pb-dark);
+}
+
+#checkoutEmpty {
+  color: #888;
+  font-size: 14px;
+  text-align: center;
+  padding: 12px 0;
+}
+
+#checkoutEmpty.shake {
+  animation: pbShake 0.45s ease;
+}
+
+@keyframes pbShake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-9px); }
+  30% { transform: translateX(8px); }
+  45% { transform: translateX(-6px); }
+  60% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+.checkout-form-card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.checkout-form-card h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.icon-container {
+  margin-bottom: 16px;
+  font-size: 24px;
+}
+
+.icon-container i {
+  margin-right: 6px;
+}
+
+/* accept cards label — keep inline */
+.form-check-label {
+  font-size: 14px;
+}
+
+@media (max-width: 576px) {
+  .checkout-hero h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+<body>
+
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <span class="preloader-spinner" aria-hidden="true"></span>
+      <span class="preloader-title">PETBOT</span>
+      <span class="preloader-text" role="status">Loading<span class="preloader-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <nav class="navbar navbar-expand-lg bg-light">
+    <div class="container-fluid">
+      <i class="bi bi-list" id="toggleBtn"></i>
+      <a class="navbar-brand" href="index.html"><img src="images_src/logo/logo1.webp" width="100" height="100" alt=""></a>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="gallery.html">Gallery</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link" role="button" data-bs-toggle="dropdown" aria-expanded="false" tabindex="0">
+              Products
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="bottles.html">Bottles</a></li>
+              <li><a class="dropdown-item" href="jar.html">Jars</a></li>
+              <li><a class="dropdown-item" href="glass.html">Cup</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" aria-disabled="true" href="contact.html">Contact</a>
+          <li><a href="signup.html" class="btn text-light reg-btn btn-success fw-bold ms-3 mt-2">Register</a></li>
+          </li>
+        </ul>
+      </div>
+      <a href="cart.html" class="cart-nav-link" aria-label="Cart"><i class="bi bi-cart3"></i><span class="cart-count">0</span></a>
+      <a href="wishlist.html" class="wishlist-nav-link" aria-label="Wishlist"><i class="bi bi-heart"></i><span class="wishlist-count">0</span></a>
+      <i class="bi bi-search search-glass bi-rotate-90" onclick="openSearch()"></i>
+    </div>
+
+    <!-- Search Slide Panel -->
+    <div class="search-overlay" id="searchOverlay">
+      <div class="search-box">
+        <button class="close-search bg-success" onclick="closeSearch()">
+          <i class="bi bi-x-lg text-light"></i>
+        </button>
+        <label class="visually-hidden" for="searchInput">Search</label>
+        <input type="text" id="searchInput" name="search" placeholder="Search here..." />
+        <button class="search-btn bg-success">Search</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="alert alert-light">
+    <i class="bi bi-x-lg" id="sidebarClose"></i>
+    <a href="index.html" class="d-block" aria-label="PETBOT — Home"><img loading="lazy" src="images_src/logo/logo1.webp" width="150" height="150" class="d-block mx-auto" alt="PETBOT"></a>
+    <ul>
+      <li><a class="side-link" href="index.html">Home</a></li>
+      <hr>
+      <li><a class="side-link" href="about.html">About Us</a></li>
+      <hr>
+      <li><a class="side-link" href="gallery.html">Gallery</a></li>
+      <hr>
+      <li><a class="side-link" href="wishlist.html">Wishlist</a></li>
+      <hr>
+      <li><a class="side-link" href="cart.html">Cart</a></li>
+      <hr>
+      <li class="nav-item dropdown">
+        <a class="dropdown-toggle side-link" role="button" data-bs-toggle="collapse"
+          data-bs-target="#sidebarProducts" aria-expanded="false" tabindex="0">
+          Products
+        </a>
+        <hr>
+        <ul class="collapse bg-light" id="sidebarProducts">
+          <li><a class="side-link" href="bottles.html">Bottles</a></li>
+          <li><a class="side-link" href="jar.html">Jars</a></li>
+          <li><a class="side-link" href="glass.html">Cup</a></li>
+        </ul>
+      </li>
+      <li><a class="side-link" href="contact.html">Contact</a></li>
+      <li><a href="signup.html" class="btn text-light bg-dark fw-bold mt-2">Register</a></li>
+      <hr>
+    </ul>
+  </div>
+  <div id="overlay"></div>
+
+  <!-- Checkout hero -->
+  <div class="checkout-hero">
+    <h1 data-aos="fade-down">Secure Checkout</h1>
+    <p data-aos="fade-up" data-aos-delay="100">Complete your order with confidence.</p>
+  </div>
+
+  <!-- Main checkout section -->
+  <section class="checkout-section container">
+    <div class="row g-4">
+      <!-- Left column: form -->
+      <div class="col-lg-7" data-aos="fade-right">
+        <div class="checkout-form-card">
+          <form action="" novalidate>
+            <div class="row g-3">
+              <div class="col-12">
+                <h2>Billing Address</h2>
+              </div>
+              <div class="col-sm-6">
+                <div class="float-field">
+                  <input type="text" id="fname" name="firstname" placeholder=" " required>
+                  <label for="fname"><i class="bi bi-person"></i> Full Name</label>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="float-field">
+                  <input type="email" id="email" name="email" placeholder=" " required>
+                  <label for="email"><i class="bi bi-envelope-fill"></i> Email</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="float-field">
+                  <input type="text" id="adr" name="address" placeholder=" " required>
+                  <label for="adr"><i class="bi bi-person-vcard"></i> Address</label>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="float-field">
+                  <input type="text" id="city" name="city" placeholder=" " required>
+                  <label for="city"><i class="bi bi-bank"></i> City</label>
+                </div>
+              </div>
+              <div class="col-sm-3">
+                <div class="float-field">
+                  <input type="text" id="state" name="state" placeholder=" " required>
+                  <label for="state">State</label>
+                </div>
+              </div>
+              <div class="col-sm-3">
+                <div class="float-field">
+                  <input type="text" id="zip" name="zip" placeholder=" " required>
+                  <label for="zip">Zip</label>
+                </div>
+              </div>
+
+              <div class="col-12 mt-4">
+                <h2>Payment</h2>
+              </div>
+              <div class="col-12">
+                <label class="small fw-semibold text-muted">Accepted Cards</label>
+                <div class="icon-container">
+                  <i class="bi bi-credit-card-2-front" style="color:navy;"></i>
+                  <i class="bi bi-credit-card-2-front" style="color:blue;"></i>
+                  <i class="bi bi-credit-card-2-front" style="color:red;"></i>
+                  <i class="bi bi-credit-card-2-front" style="color:orange;"></i>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="float-field">
+                  <input type="text" id="cname" name="cardname" placeholder=" " required>
+                  <label for="cname">Name on Card</label>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="float-field">
+                  <input type="text" id="ccnum" name="cardnumber" placeholder=" " inputmode="numeric" autocomplete="cc-number" required>
+                  <label for="ccnum">Credit card number</label>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="float-field">
+                  <input type="text" id="expmonth" name="expmonth" placeholder=" " inputmode="numeric" autocomplete="cc-exp-month" required>
+                  <label for="expmonth">Exp Month</label>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="float-field">
+                  <input type="text" id="expyear" name="expyear" placeholder=" " inputmode="numeric" autocomplete="cc-exp-year" required>
+                  <label for="expyear">Exp Year</label>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="float-field">
+                  <input type="text" id="cvv" name="cvv" placeholder=" " inputmode="numeric" autocomplete="cc-csc" maxlength="4" required>
+                  <label for="cvv">CVV</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-check mt-3">
+              <input type="checkbox" class="form-check-input" checked="checked" name="sameadr" id="sameadr">
+              <label class="form-check-label" for="sameadr">Shipping address same as billing</label>
+            </div>
+
+            <div id="checkoutSuccess" class="form-success d-none">
+              <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+              <h3>Order placed!</h3>
+              <p>Redirecting you to your order confirmation&hellip;</p>
+            </div>
+
+            <div class="d-flex gap-3 mt-4 flex-wrap">
+              <button type="submit" id="orderBtn" class="btn btn-success pb-btn-block flex-grow-1">Order now <i class="bi bi-arrow-right"></i></button>
+              <a href="index.html" class="btn btn-outline-danger">Continue Shopping</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right column: order summary -->
+      <div class="col-lg-5" data-aos="fade-left">
+        <div class="checkout-order-card">
+          <h3>Your Order</h3>
+          <div id="checkoutItems"></div>
+          <div id="checkoutEmpty" style="display:none;">Your cart is empty &mdash; add some products first.</div>
+          <div id="checkoutTotals">
+            <hr>
+            <div class="checkout-line"><span>Subtotal</span><span id="checkoutSubtotal">PKR 0</span></div>
+            <div class="checkout-line"><span>Shipping</span><span>Free</span></div>
+            <div class="checkout-line checkout-total"><span>Total</span><span id="checkoutTotal">PKR 0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- About -->
+        <div class="footer-col footer-about">
+          <a href="index.html" class="d-block" aria-label="PETBOT — Home"><img loading="lazy" src="images_src/logo/logo1.webp" width="110" alt="PETBOT Logo" class="footer-brand-img" height="110"></a>
+          <h2 class="footer-logo">PETBOT</h2>
+          <p class="footer-text">
+            Your trusted partner in premium PET packaging solutions. We craft durable,
+            lightweight and food-grade PET bottles, jars and cups designed to protect
+            your product and elevate your brand.
+          </p>
+          <div class="footer-contact">
+            <p><i class="bi bi-geo-alt-fill"></i> Baldia Town, Karachi, Pakistan</p>
+            <p><i class="bi bi-telephone-fill"></i> 0316 0260319</p>
+            <p><i class="bi bi-envelope-fill"></i> petbot@gmail.com</p>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="admin/index.html">Admin Panel</a></li>
+          </ul>
+        </div>
+
+        <!-- Products -->
+        <div class="footer-col">
+          <h3>Products</h3>
+          <ul class="footer-links">
+            <li><a href="bottles.html">Bottles</a></li>
+            <li><a href="jar.html">Jars</a></li>
+            <li><a href="glass.html">Cups &amp; Glasses</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-col">
+          <h3>Services</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">Custom Manufacturing</a></li>
+            <li><a href="about.html">Private Labeling</a></li>
+            <li><a href="contact.html">Bulk Orders</a></li>
+            <li><a href="contact.html">Design Support</a></li>
+            <li><a href="about.html">Fast Delivery</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter + Social -->
+        <div class="footer-col footer-news">
+          <h3>Newsletter</h3>
+          <p class="footer-text">Subscribe for product updates, offers and industry news.</p>
+          <form class="footer-newsletter js-newsletter" novalidate>
+            <label class="visually-hidden" for="footerEmail">Email address</label>
+            <input type="email" id="footerEmail" name="email" placeholder="Your email address" required>
+            <button type="submit" aria-label="Subscribe"><i class="bi bi-send-fill"></i></button>
+          </form>
+          <span class="news-msg" role="status"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2025 PetBot Industries. All Rights Reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="about.html">Privacy Policy</a>
+          <span>&bull;</span>
+          <a href="contact.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastMsg" class="toast-msg"></div>
+  <script src="js/products.js"></script>
+  <script src="js/formkit.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/search.js"></script>
+  <script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="js/aos-init.js"></script>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+</body>
+</html>

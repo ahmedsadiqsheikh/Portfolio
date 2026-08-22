@@ -1,0 +1,163 @@
+/* ============================================
+   AHMED SHEIKH PORTFOLIO — light-mode.css
+   Light theme overrides + theme toggle button
+   Toggled via <html data-theme="light|dark">
+============================================ */
+
+/* ---- BASE: color-scheme + toggle button ---- */
+:root { color-scheme: dark; --ring-track: rgba(255,255,255,0.12); }
+html[data-theme="light"] { color-scheme: light; --ring-track: rgba(30,25,20,0.12); }
+
+/* ============================================
+   SMOOTH THEME SWITCH
+   Script adds .theme-switching to <html> for
+   ~450ms so colors cross-fade instead of jumping.
+============================================ */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: background-color 0.45s ease, color 0.45s ease,
+                border-color 0.45s ease, box-shadow 0.45s ease, opacity 0.45s ease !important;
+  }
+  /* Tiny spin on the newly visible icon */
+  html.theme-switching .theme-toggle i { animation: themeSpin 0.5s ease; }
+  @keyframes themeSpin {
+    from { transform: rotate(-120deg) scale(0.5); opacity: 0; }
+    to   { transform: rotate(0) scale(1); opacity: 1; }
+  }
+}
+
+/* Theme toggle button (visible in both themes) */
+.theme-toggle {
+  position: relative; z-index: 102;
+  width: 40px; height: 40px;
+  margin-left: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--cyan);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.95rem;
+  transition: var(--trans);
+}
+.theme-toggle:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: var(--cyan-dim);
+  transform: translateY(-2px);
+}
+.theme-toggle:active { transform: scale(0.9); }
+.theme-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+/* Show sun in dark mode (click = go light), moon in light mode */
+.theme-toggle .theme-ico-dark { display: none; }
+html[data-theme="light"] .theme-toggle .theme-ico-dark { display: block; }
+html[data-theme="light"] .theme-toggle .theme-ico-light { display: none; }
+.nav-actions { display: flex; align-items: center; }
+
+/* ============================================
+   LIGHT THEME VARIABLES
+   (gradient buttons keep brand navy/copper)
+============================================ */
+html[data-theme="light"] {
+  --bg:        #F7F5F1;
+  --bg2:       #EFEBE4;
+  --bg3:       #E6E1D7;
+  --blue:      #0B3D91;
+  --blue-l:    #1555C9;
+  --cyan:      #A4662B;   /* slightly deepened copper for light-bg contrast */
+  --cyan-dim:  rgba(164,102,43,0.12);
+  --glow:      rgba(11,61,145,0.15);
+  --border:    rgba(160,105,48,0.30);
+  --border2:   rgba(30,25,20,0.10);
+  --text:      #221E19;
+  --text2:     #5B5245;
+  --text3:     #85755F;
+  --white:     #FFFFFF;   /* stays white on gradient buttons */
+  --card:      rgba(255,255,255,0.88);
+  --grad:      linear-gradient(135deg, #0B3D91, #C68642);
+  --grad2:     linear-gradient(135deg, #C68642, #0B3D91);
+  --sh:        0 8px 32px rgba(30,25,20,0.12);
+  --sh-blue:   0 0 30px rgba(11,61,145,0.15);
+  --sh-copper: 0 0 25px rgba(198,134,66,0.18);
+  --shadow-card:   0 8px 32px rgba(30,25,20,0.08), 0 0 20px rgba(11,61,145,0.08);
+  --shadow-btn:    0 4px 20px rgba(11,61,145,0.18);
+  --shadow-btn-lg: 0 10px 30px rgba(11,61,145,0.25);
+  --glow-gold:     0 0 12px rgba(198,134,66,0.35);
+  --glow-green:    0 0 8px rgba(34,197,94,0.40);
+}
+
+/* ---- Headings & text that used --white (keep --white on gradient buttons) ---- */
+html[data-theme="light"] .hero-h1,
+html[data-theme="light"] .sec-h,
+html[data-theme="light"] .about-name,
+html[data-theme="light"] .ai-idea strong,
+html[data-theme="light"] .aj-title,
+html[data-theme="light"] .aj-name,
+html[data-theme="light"] .bc-name,
+html[data-theme="light"] .proj-title,
+html[data-theme="light"] .blog-title,
+html[data-theme="light"] .gh-tile-num,
+html[data-theme="light"] .gh-langs-head h3,
+html[data-theme="light"] .exp-col-title,
+html[data-theme="light"] .tl-title,
+html[data-theme="light"] .ach-title,
+html[data-theme="light"] .testi-name,
+html[data-theme="light"] .contact-info h3,
+html[data-theme="light"] .footer-title,
+html[data-theme="light"] .rm-title,
+html[data-theme="light"] .hf-card-title { color: var(--text); }
+
+html[data-theme="light"] .nav-links a.active { color: var(--cyan); }
+
+/* ---- Hardcoded dark surfaces -> light equivalents ---- */
+html[data-theme="light"] #navbar.stuck {
+  background: rgba(248,246,241,0.92);
+  box-shadow: 0 12px 40px rgba(30,25,20,0.14), 0 1px 0 rgba(160,105,48,0.15);
+}
+html[data-theme="light"] .hero-social,
+html[data-theme="light"] .footer-socials a { background: rgba(30,25,20,0.04); }
+html[data-theme="light"] .hf-card   { background: rgba(255,255,255,0.92); }
+html[data-theme="light"] .hero-stats { background: rgba(255,255,255,0.78); }
+html[data-theme="light"] .sk-bar,
+html[data-theme="light"] .gh-lang-bar { background: rgba(30,25,20,0.09); }
+html[data-theme="light"] .cs-panel { background: rgba(30,25,20,0.035); }
+/* Case study flow cards: flip dark card bg in light mode */
+html[data-theme="light"] .cs-card { background: rgba(255,255,255,0.85); }
+html[data-theme="light"] .cs-step.cs-result .cs-card { background: linear-gradient(135deg, rgba(34,197,94,0.10), rgba(255,255,255,0.85)); }
+html[data-theme="light"] .cs-step.cs-result .cs-node { border-color: rgba(34,197,94,0.45); }
+html[data-theme="light"] .cs-node { box-shadow: 0 0 0 3px rgba(255,255,255,0.6), var(--sh-blue); }
+html[data-theme="light"] .sp-pill  { background: rgba(255,255,255,0.95); }
+
+/* ---- Fine-tuning for light bg ---- */
+/* About code block: string token needs a dark gold on light bg */
+html[data-theme="light"] .ac-str { color: #9a6b1f; }
+/* Selection: softer navy, dark text for contrast */
+html[data-theme="light"] ::selection { background: rgba(11,61,145,0.18); color: var(--text); }
+/* Testimonial quote mark slightly stronger on light */
+html[data-theme="light"] .testi-quote { color: rgba(11,61,145,0.45); }
+/* Hero value box: lighter tint so it reads as a soft highlight */
+html[data-theme="light"] .hero-value {
+  background: linear-gradient(135deg, rgba(11,61,145,0.07), rgba(198,134,66,0.05));
+}
+/* Resume modal: light frame + softer shadow */
+html[data-theme="light"] .rm-body  { background: #EFEBE4; }
+html[data-theme="light"] .rm-card  { box-shadow: 0 20px 60px rgba(30,25,20,0.25); }
+
+/* Globe canvas hint — slightly brighter sphere in light mode */
+html[data-theme="light"] #globeCanvas { opacity: 0.92; }
+
+/* ============================================
+   LIGHT THEME: CONTACT FORM ALERT CONTRAST
+   Deeper green/red so status text stays readable
+   on the light tinted alert backgrounds.
+============================================ */
+html[data-theme="light"] #contactAlert.ok { color: #15803d; }
+html[data-theme="light"] #contactAlert.err { color: #b91c1c; }
+
+/* Lighter cards already flip via --card; give the
+   dark device-mockup screens a subtle frame in light mode */
+html[data-theme="light"] .device-show {
+  background: radial-gradient(ellipse at 50% 0%, rgba(11,61,145,0.14), transparent 70%), var(--bg3);
+}

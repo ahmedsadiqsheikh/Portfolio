@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="D9YRXNW8zCNwxHyCMC9lk7lIWLMv17l-eLsnYuUcq7g" />
+  <link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/colors.css">
+<link rel="stylesheet" href="css/buttons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="(prefers-reduced-motion: no-preference)">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=optional" rel="stylesheet" media="(prefers-reduced-motion: reduce)">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/aos-custom.css">
+  <link rel="stylesheet" href="css/micro-animations.css">
+  <title>PETBOT | Your Cart</title>
+  <meta name="description" content="Review the items in your PETBOT shopping cart before checkout. PET bottles, jars and cups — secure and easy ordering.">
+  <meta name="keywords" content="PETBOT cart, shopping cart, PET bottles jars cups, checkout">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="PETBOT Industries">
+  <link rel="canonical" href="https://petbot.com/cart.html">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PETBOT">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="PETBOT | Your Cart">
+  <meta property="og:description" content="Review the items in your PETBOT shopping cart before checkout. PET bottles, jars and cups — secure and easy ordering.">
+  <meta property="og:url" content="https://petbot.com/cart.html">
+  <meta property="og:image" content="https://petbot.com/og-image.png">
+  <meta property="og:image:alt" content="PETBOT logo">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PETBOT | Your Cart">
+  <meta name="twitter:description" content="Review the items in your PETBOT shopping cart before checkout. PET bottles, jars and cups — secure and easy ordering.">
+  <meta name="twitter:image" content="https://petbot.com/og-image.png">
+  <meta name="twitter:image:alt" content="PETBOT logo">
+  <style>
+    .cart-hero {
+      background: linear-gradient(135deg, var(--pb-forest-deep), var(--pb-deep-forest));
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cart-hero h1 {
+      font-size: 48px; /* H1 scale 48–64 */
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .cart-hero p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0;
+    }
+
+    .cart-section {
+      margin-top: -40px;
+      padding-bottom: 60px;
+    }
+
+    /* --- cart item row --- */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .cart-item img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .cart-item-rating {
+      color: #f5a623;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-unit {
+      color: #888;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f5f1;
+      border-radius: 12px;
+      padding: 4px 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--pb-dark);
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .qty-btn:hover {
+      background: var(--pb-deep-forest);
+      color: #fff;
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .cart-item-total {
+      font-weight: 800;
+      color: var(--pb-dark);
+      font-size: 16px;
+      min-width: 80px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .cart-remove {
+      border: none;
+      background: none;
+      color: #dc3545;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 8px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .cart-remove:hover {
+      transform: scale(1.1);
+    }
+
+    /* --- order summary --- */
+    .cart-summary {
+      position: sticky;
+      top: 120px;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .cart-summary h3 {
+      font-size: 20px; /* H4-scale look, H3 semantics */
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--pb-border);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      color: #555;
+      font-size: 15px;
+    }
+
+    .summary-row.total {
+      font-size: 19px;
+      font-weight: 800;
+      color: #222;
+      border-top: 1px dashed #ddd;
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .summary-row.total span:last-child {
+      color: var(--pb-dark);
+    }
+
+    .checkout-btn {
+      display: block;
+      text-align: center;
+      background: var(--pb-green);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 13px;
+      border: 2px solid var(--pb-green);
+      border-radius: 12px;
+      margin-top: 18px;
+      text-decoration: none;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .checkout-btn:hover {
+      color: #fff;
+      background: var(--pb-deep-forest);
+      border-color: var(--pb-deep-forest);
+    }
+
+    .continue-shopping {
+      display: block;
+      text-align: center;
+      margin-top: 14px;
+      color: var(--pb-deep-forest);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .continue-shopping:hover {
+      color: var(--pb-dark);
+    }
+
+    /* --- empty state --- */
+    .cart-empty {
+      text-align: center;
+      padding: 90px 20px;
+      color: #666;
+    }
+
+    .cart-empty i {
+      font-size: 70px;
+      color: #c9d3cd;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .cart-empty h3 {
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 8px;
+    }
+
+    .cart-empty p {
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 576px) {
+      .cart-hero h1 {
+        font-size: 30px;
+      }
+
+      .cart-item {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .cart-item img {
+        width: 70px;
+        height: 70px;
+      }
+
+      .cart-item-total {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <span class="preloader-spinner" aria-hidden="true"></span>
+      <span class="preloader-title">PETBOT</span>
+      <span class="preloader-text" role="status">Loading<span class="preloader-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <nav class="navbar navbar-expand-lg  bg-light">
+    <div class="container-fluid">
+      <i class="bi bi-list" id="toggleBtn"></i>
+      <a class="navbar-brand" href="index.html"><img src="images_src/logo/logo1.webp" width="100" height="100" alt=""></a>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav  mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="gallery.html">Gallery</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link" role="button" data-bs-toggle="dropdown" aria-expanded="false" tabindex="0">
+              Products 
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="bottles.html">Bottles</a></li>
+              <li><a class="dropdown-item" href="jar.html">Jars</a></li>
+              <li><a class="dropdown-item" href="glass.html">Cup</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" aria-disabled="true" href="contact.html">Contact</a>
+        <li><a href="signup.html" class="btn text-light reg-btn btn-success fw-bold ms-3 mt-2">Register</a></li>
+          </li>
+        </ul> 
+      </div>
+      <a href="cart.html" class="cart-nav-link" aria-label="Cart"><i class="bi bi-cart3"></i><span class="cart-count">0</span></a>
+      <a href="wishlist.html" class="wishlist-nav-link" aria-label="Wishlist"><i class="bi bi-heart"></i><span class="wishlist-count">0</span></a>
+      <i class="bi bi-search search-glass bi-rotate-90" onclick="openSearch()"></i>
+    </div>
+    
+<!-- Search Slide Panel -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+        <button class="close-search bg-success" onclick="closeSearch()">
+            <i class="bi bi-x-lg text-light"></i>
+        </button>
+        <label class="visually-hidden" for="searchInput">Search</label>
+        <input type="text" id="searchInput" name="search" placeholder="Search here..." />
+        <button class="search-btn bg-success">Search</button>
+    </div>
+</div>
+  </nav>
+  <!-- Sidebar -->
+  <div id="sidebar" class="alert alert-light">
+    <!-- Close button -->
+    <i class="bi bi-x-lg" id="sidebarClose"></i>
+    <a href="index.html" class="d-block" aria-label="PETBOT — Home"><img loading="lazy" src="images_src/logo/logo1.webp" width="150" height="150" class="d-block mx-auto" alt="PETBOT"></a>
+    <ul>
+      <li><a class="side-link" href="index.html">Home</a></li>
+      <hr>
+      <li><a class="side-link" href="about.html">About Us</a></li>
+      <hr>
+      <li><a class="side-link" href="gallery.html">Gallery</a></li>
+      <hr>
+      <li><a class="side-link" href="wishlist.html">Wishlist</a></li>
+      <hr>
+      <li><a class="side-link" href="cart.html">Cart</a></li>
+      <hr>
+      <li class="nav-item dropdown">
+        <a class=" dropdown-toggle side-link" role="button" data-bs-toggle="collapse"
+          data-bs-target="#sidebarProducts" aria-expanded="false" tabindex="0">
+          Products
+        </a>
+        <hr>
+        <ul class="collapse bg-light" id="sidebarProducts">
+          <li><a class="side-link" href="bottles.html">Bottles</a></li>
+          <li><a class="side-link" href="jar.html">Jars</a></li>
+          <li><a class="side-link" href="glass.html">Cup</a></li>
+        </ul>
+      </li>
+      <li><a class="side-link" href="contact.html">Contact</a></li>
+         <li><a href="signup.html" class="btn text-light bg-dark fw-bold mt-2">Register</a></li>
+      <hr>
+    </ul>
+  </div>
+  <!-- overlay -->
+  <div id="overlay"></div>
+
+  <!-- Cart page content -->
+  <div class="cart-hero">
+    <h1 data-aos="fade-down">Shopping Cart</h1>
+    <p data-aos="fade-up" data-aos-delay="100">Review your items and proceed to checkout.</p>
+  </div>
+
+  <section class="cart-section container">
+    <div class="row">
+      <div class="col-lg-8" data-aos="fade-right">
+        <div id="cartItems" class="cart-items"></div>
+
+        <div id="cartEmpty" class="cart-empty" style="display:none;">
+          <i class="bi bi-cart3"></i>
+          <h3>Your cart is empty</h3>
+          <p>Looks like you haven't added anything yet.</p>
+          <a href="index.html#product-cards" class="btn btn-hero-primary">Explore Products</a>
+        </div>
+      </div>
+
+      <div class="col-lg-4" data-aos="fade-left">
+        <div id="cartSummary" class="cart-summary" style="display:none;">
+          <h3>Order Summary</h3>
+          <div class="summary-row"><span>Items</span><span id="cartItemCount">0</span></div>
+          <div class="summary-row"><span>Subtotal</span><span id="subtotal">PKR 0</span></div>
+          <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+          <div class="summary-row total"><span>Total</span><span id="cartTotal">PKR 0</span></div>
+          <a href="checkout.html" class="checkout-btn">Proceed to Checkout <i class="bi bi-arrow-right"></i></a>
+          <a href="index.html#product-cards" class="continue-shopping"><i class="bi bi-arrow-left"></i> Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </section>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- About -->
+      <div class="footer-col footer-about">
+        <a href="index.html" class="d-block" aria-label="PETBOT — Home"><img loading="lazy" src="images_src/logo/logo1.webp" width="110" alt="PETBOT Logo" class="footer-brand-img" height="110"></a>
+        <h2 class="footer-logo">PETBOT</h2>
+        <p class="footer-text">
+          Your trusted partner in premium PET packaging solutions. We craft durable,
+          lightweight and food-grade PET bottles, jars and cups designed to protect
+          your product and elevate your brand.
+        </p>
+        <div class="footer-contact">
+          <p><i class="bi bi-geo-alt-fill"></i> Baldia Town, Karachi, Pakistan</p>
+          <p><i class="bi bi-telephone-fill"></i> 0316 0260319</p>
+          <p><i class="bi bi-envelope-fill"></i> petbot@gmail.com</p>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="admin/index.html">Admin Panel</a></li>
+        </ul>
+      </div>
+
+      <!-- Products -->
+      <div class="footer-col">
+        <h3>Products</h3>
+        <ul class="footer-links">
+          <li><a href="bottles.html">Bottles</a></li>
+          <li><a href="jar.html">Jars</a></li>
+          <li><a href="glass.html">Cups &amp; Glasses</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul class="footer-links">
+          <li><a href="about.html">Custom Manufacturing</a></li>
+          <li><a href="about.html">Private Labeling</a></li>
+          <li><a href="contact.html">Bulk Orders</a></li>
+          <li><a href="contact.html">Design Support</a></li>
+          <li><a href="about.html">Fast Delivery</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter + Social -->
+      <div class="footer-col footer-news">
+        <h3>Newsletter</h3>
+        <p class="footer-text">Subscribe for product updates, offers and industry news.</p>
+        <form class="footer-newsletter js-newsletter" novalidate>
+          <label class="visually-hidden" for="footerEmail">Email address</label>
+          <input type="email" id="footerEmail" name="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Subscribe"><i class="bi bi-send-fill"></i></button>
+        </form>
+        <span class="news-msg" role="status"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>&copy; 2025 PetBot Industries. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="about.html">Privacy Policy</a>
+        <span>&bull;</span>
+        <a href="contact.html">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <div id="toastMsg" class="toast-msg"></div>
+<script src="js/products.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="js/aos-init.js"></script>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+</body>
+</html>

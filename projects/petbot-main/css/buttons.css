@@ -1,0 +1,241 @@
+/* ============================================================
+   PETBOT Unified Button System — three tiers, calm
+   · Tier 1  Primary  (.btn-success / .pb-btn-primary) — SOLID green
+   · Tier 2  Secondary (.btn-outline-*) — simple 2px outline
+   · Tier 3  Tertiary  (.btn-text) — plain text link with arrow
+   No gradients, no shadows, no hover lift. Hierarchy comes from
+   fill vs outline vs text — not from decoration.
+   Works with Bootstrap buttons and standalone markup.
+   ============================================================ */
+
+/* ---------- 1. Base ---------- */
+.btn,
+.pb-btn,
+.btn2,
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.btn:disabled,
+.pb-btn:disabled,
+.btn2:disabled {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* ---------- 2. Tier 1 — Primary: SOLID green ---------- */
+.btn-success,
+.btn-primary,
+.btn-submit,
+.pb-btn-primary,
+.reg-btn {
+  background-color: var(--pb-green, #198754);
+  color: #fff;
+  border-color: var(--pb-green, #198754);
+}
+
+.btn-success:hover,
+.btn-primary:hover,
+.btn-submit:hover,
+.pb-btn-primary:hover,
+.reg-btn:hover {
+  background-color: var(--pb-deep-forest, #12372A);
+  color: #fff;
+  border-color: var(--pb-deep-forest, #12372A);
+}
+
+/* ---------- 3. Tier 2 — Secondary: simple outline ---------- */
+.btn-outline-success,
+.btn-outline-primary,
+.pb-btn-outline,
+.btn2 {
+  background: transparent;
+  color: var(--pb-green, #198754);
+  border-color: var(--pb-green, #198754);
+}
+
+.btn-outline-success:hover,
+.btn-outline-primary:hover,
+.pb-btn-outline:hover,
+.btn2:hover {
+  background: #f0f3f1;
+  color: var(--pb-deep-forest, #12372A);
+  border-color: var(--pb-deep-forest, #12372A);
+}
+
+/* outline danger (Continue Shopping etc.) */
+.btn-outline-danger {
+  background: transparent;
+  color: var(--pb-danger, #dc3545);
+  border-color: var(--pb-danger, #dc3545);
+}
+
+.btn-outline-danger:hover {
+  background: #fdecee;
+  color: var(--pb-danger, #dc3545);
+  border-color: var(--pb-danger, #dc3545);
+}
+
+/* ---------- 4. Tier 3 — Tertiary: plain text link ---------- */
+/* quiet & neutral — the filled/outline tiers carry the green */
+.btn-text,
+.text-link,
+.continue-shopping {
+  background: transparent;
+  border: none;
+  padding: 8px 2px;
+  color: var(--pb-deep-forest, #12372A);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-text:hover,
+.text-link:hover,
+.continue-shopping:hover {
+  color: var(--pb-dark, #101815);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- 5. Ghost (borderless, quiet) ---------- */
+.pb-btn-ghost,
+.btn-ghost {
+  background: transparent;
+  color: var(--pb-muted, #6b7c72);
+  border-color: transparent;
+}
+
+.pb-btn-ghost:hover,
+.btn-ghost:hover {
+  background: #f0f3f1;
+  color: var(--pb-dark, #101815);
+  border-color: transparent;
+}
+
+/* ---------- 6. Light (white button, for dark sections) ---------- */
+.pb-btn-light {
+  background: #fff;
+  color: var(--pb-deep-forest, #12372A);
+  border-color: #fff;
+}
+
+.pb-btn-light:hover {
+  background: #f0f3f1;
+  color: var(--pb-dark, #101815);
+  border-color: #f0f3f1;
+}
+
+/* ---------- 7. Danger / soft danger (destructive) ---------- */
+.pb-btn-danger {
+  background: var(--pb-danger, #dc3545);
+  color: #fff;
+  border-color: var(--pb-danger, #dc3545);
+}
+
+.pb-btn-danger:hover {
+  background: #b02a37;
+  color: #fff;
+  border-color: #b02a37;
+}
+
+.pb-btn-soft-danger {
+  background: #fdecee;
+  color: var(--pb-danger, #dc3545);
+  border-color: transparent;
+}
+
+.pb-btn-soft-danger:hover {
+  background: var(--pb-danger, #dc3545);
+  color: #fff;
+  border-color: var(--pb-danger, #dc3545);
+}
+
+/* ---------- 8. Sizes ---------- */
+.pb-btn-sm,
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 13px;
+  gap: 6px;
+}
+
+.btn-lg {
+  padding: 16px 38px;
+  font-size: 16px;
+  gap: 10px;
+}
+
+.pb-btn-block,
+.btn-block {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---------- 9. Press state (tactile, no lift) ---------- */
+.btn:active,
+.pb-btn:active,
+.btn2:active,
+.btn-submit:active {
+  transform: scale(0.98);
+  transition-duration: 0.1s;
+}
+
+/* ---------- 10. Unified focus-visible ring (accessibility) ---------- */
+.btn:focus-visible,
+.pb-btn:focus-visible,
+.btn2:focus-visible,
+.btn-submit:focus-visible,
+.btn-hero-primary:focus-visible,
+.btn-hero-outline:focus-visible,
+.btn-hero-text:focus-visible,
+.reg-btn:focus-visible,
+.cf-submit-btn:focus-visible,
+.filter-btn:focus-visible,
+.tab-btn:focus-visible,
+.card-cart-btn:focus-visible,
+.qv-add-cart:focus-visible,
+.map-cta:focus-visible,
+.checkout-btn:focus-visible,
+.search-btn:focus-visible,
+.btn-text:focus-visible,
+.text-link:focus-visible {
+  outline: 3px solid rgba(var(--pb-green-rgb, 25, 135, 84), 0.45);
+  outline-offset: 3px;
+}
+
+/* ---------- 11. Icon alignment ---------- */
+.btn i,
+.pb-btn i,
+.btn2 i,
+.btn-submit i,
+.btn-text i {
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+/* allow long labels to wrap on small screens */
+@media (max-width: 480px) {
+  .btn,
+  .pb-btn,
+  .btn2,
+  .btn-submit {
+    white-space: normal;
+  }
+}

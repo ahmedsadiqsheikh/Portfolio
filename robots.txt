@@ -1,0 +1,26 @@
+# ============================================
+#  AHMED SHEIKH PORTFOLIO — robots.txt
+#  https://ahmedsheikhdev.com/
+# ============================================
+
+User-agent: *
+Allow: /
+
+# --- Internal / demo admin paths (don't index) ---
+Disallow: /projects/javeria_store-upload/admin/
+Disallow: /projects/javeria_store-upload/ajax/
+Disallow: /projects/javeria_store-upload/cache/
+Disallow: /projects/javeria_store-upload/config/
+Disallow: /projects/javeria_store-upload/includes/
+Disallow: /projects/javeria_store-upload/logs/
+Disallow: /projects/javeria_store-upload/user/
+Disallow: /projects/javeria_store-upload/vendor/
+Disallow: /projects/javeria_store-upload/uploads/
+
+# --- Error pages ---
+Disallow: /404.html
+Disallow: /500.html
+Disallow: /maintenance.html
+
+# --- Sitemap ---
+Sitemap: https://ahmedsheikhdev.com/sitemap.xml

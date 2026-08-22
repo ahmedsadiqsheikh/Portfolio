@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary Meta -->
+  <title>Ahmed Sheikh | Full Stack Developer & Web Designer in Pakistan</title>
+  <meta name="description" content="Hire Ahmed Sheikh — Full Stack Developer building secure, scalable Laravel applications with modern UI and clean architecture. PHP, Laravel, MySQL, WordPress & SEO expertise. Available for internships, freelance & full-time roles.">
+  <meta name="keywords" content="Ahmed Sheikh, Full Stack Developer Pakistan, PHP Developer, Laravel Developer, WordPress Expert, Web Designer, MySQL, JavaScript, Freelance Web Developer">
+  <meta name="author" content="Ahmed Sheikh">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="canonical" href="https://ahmedsheikhdev.com/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+  <!-- Geo (local SEO) -->
+  <meta name="geo.region" content="PK">
+  <meta name="geo.placename" content="Pakistan">
+
+  <!-- Open Graph (LinkedIn / Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ahmed Sheikh | Full Stack Developer & Web Designer">
+  <meta property="og:description" content="Building secure, scalable Laravel applications with modern UI and clean architecture. PHP, Laravel, MySQL, WordPress & JavaScript. Available for internships, freelance work, and full-time opportunities.">
+  <meta property="og:url" content="https://ahmedsheikhdev.com/">
+  <meta property="og:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ahmed Sheikh — Full Stack Developer portfolio homepage">
+  <meta property="og:site_name" content="Ahmed Sheikh — Portfolio">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ahmed Sheikh | Full Stack Developer">
+  <meta name="twitter:description" content="Secure, scalable Laravel applications with modern UI & clean architecture. PHP, Laravel, MySQL, WordPress & JavaScript. Available for internships, freelance & full-time work.">
+  <meta name="twitter:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Ahmed Sheikh — Full Stack Developer portfolio homepage">
+
+  <!-- Structured Data: Person -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ahmed Sheikh",
+    "url": "https://ahmedsheikhdev.com/",
+    "image": "https://ahmedsheikhdev.com/assets/og-image.png",
+    "jobTitle": "Full Stack Developer & Web Designer",
+    "worksFor": { "@type": "Organization", "name": "Freelance" },
+    "address": { "@type": "PostalAddress", "addressCountry": "PK" },
+    "email": "mailto:ahmedsadiq2505b@aptechsite.net",
+    "telephone": "+92-341-8042575",
+    "sameAs": [
+      "https://www.linkedin.com/in/ahmedsheikhdev/",
+      "https://github.com/ahmedsadiqsheikh"
+    ],
+    "knowsAbout": ["PHP", "Laravel", "MySQL", "WordPress", "JavaScript", "HTML", "CSS", "SEO"]
+  }
+  </script>
+
+  <!-- Fonts: Syne (headings) + Nunito Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Nunito+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Performance: preconnect + preload third-party origins/fonts -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Devicon (brand tech icons) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+  <!-- Styles (minified) -->
+  <link rel="stylesheet" href="assets/css/style.min.css">
+  <link rel="stylesheet" href="assets/css/responsive.min.css">
+  <link rel="stylesheet" href="assets/css/light-mode.css">
+
+  <!-- Theme: light/dark (no-flash init + toggle) -->
+  <script>
+    (function(){
+      var root = document.documentElement;
+      var saved = null;
+      try { saved = localStorage.getItem('as-theme'); } catch(e){}
+      var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var switchTimer = null;
+      function apply(theme, animate){
+        root.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if(meta) meta.setAttribute('content', theme === 'light' ? '#F7F5F1' : '#0A0A0A');
+        var btn = document.querySelector('.theme-toggle');
+        if(btn){
+          btn.setAttribute('aria-pressed', theme === 'light');
+          btn.title = theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+        }
+        // GitHub streak card: dark theme in dark mode, default (dark text) in light mode
+        var streak = document.querySelector('img.gh-streak');
+        if(streak){
+          var sTheme = theme === 'light' ? 'default' : 'dark';
+          streak.setAttribute('src', streak.getAttribute('src').replace(/theme=[a-z]+/, 'theme=' + sTheme));
+        }
+        if(animate){
+          root.classList.add('theme-switching');
+          if(switchTimer) clearTimeout(switchTimer);
+          switchTimer = setTimeout(function(){ root.classList.remove('theme-switching'); }, 500);
+        }
+      }
+      apply(saved || (prefersLight ? 'light' : 'dark'), false);
+      // Re-apply once the DOM is ready so the streak card matches the initial theme
+      document.addEventListener('DOMContentLoaded', function(){ apply(root.getAttribute('data-theme'), false); });
+      document.addEventListener('click', function(e){
+        var btn = e.target && e.target.closest ? e.target.closest('.theme-toggle') : null;
+        if(!btn) return;
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('as-theme', next); } catch(err){}
+        apply(next, true);
+      });
+    })();
+  </script>
+
+  <!-- Google Analytics 4 (GA4) -->
+  <!-- Replace G-XXXXXXXXXX with your Measurement ID (Admin → Data Streams → your stream → Measurement ID) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
+  </script>
+
+  <!-- Microsoft Clarity (behavior analytics: heatmaps, session recordings, scroll/click tracking) -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "YOUR_CLARITY_PROJECT_ID");
+  </script>
+</head>
+<body>
+
+<!-- SKIP LINK (keyboard users) -->
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- READING PROGRESS BAR -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><div class="sp-fill" id="spFill"></div></div>
+
+<!-- PRELOADER -->
+<div id="preloader" aria-hidden="true">
+  <div class="pre-logo">AS.</div>
+  <div class="pre-bar"><div class="pre-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <span class="logo-a">A</span><span class="logo-s">S</span>
+      <span class="logo-dot"></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle" aria-label="Toggle light/dark mode" aria-pressed="false" title="Switch to light mode">
+        <i class="fas fa-sun theme-ico-light" aria-hidden="true"></i>
+        <i class="fas fa-moon theme-ico-dark" aria-hidden="true"></i>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<section id="home">
+  <!-- Background layers -->
+  <div class="hero-bg-grad"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-wrap">
+
+    <!-- LEFT: Text Content -->
+    <div class="hero-left">
+
+      <div class="h-reveal">
+        <div class="hero-location">
+          <i class="fas fa-map-marker-alt"></i> Based in Pakistan
+        </div>
+      </div>
+
+      <div class="h-reveal">
+        <div class="hero-eyebrow">Full Stack Laravel Developer</div>
+      </div>
+
+      <div class="h-reveal">
+        <h1 class="hero-h1">Ahmed<br>Sheikh</h1>
+      </div>
+
+      <div class="h-reveal">
+        <div class="hero-role" aria-hidden="true">
+          <span class="ty-prefix">I build </span>
+          <span class="ty-text" id="tyText"></span>
+          <span class="ty-cur"></span>
+        </div>
+      </div>
+
+      <div class="h-reveal">
+        <div class="hero-value">
+          <i class="fas fa-bullseye"></i>
+          <p>Building <span>secure, scalable Laravel applications</span> with <span>modern UI</span> &amp; <span>clean architecture</span>.</p>
+        </div>
+        <p class="hero-p">
+          Backend-first development with PHP, Laravel &amp; MySQL — from database design and REST APIs to pixel-perfect, responsive UIs. Clean code, optimized performance and SEO built in.
+        </p>
+      </div>
+
+      <div class="h-reveal">
+        <div class="hero-btns">
+          <a href="#projects" class="btn-prim"><i class="fas fa-eye"></i> View My Work</a>
+          <button type="button" class="btn-out btn-preview" data-preview-resume><i class="fas fa-eye"></i> Preview Resume</button>
+          <a href="assets/resume.pdf" class="btn-out" download><i class="fas fa-download"></i> Resume</a>
+        </div>
+      </div>
+
+      <div class="h-reveal">
+        <div class="hero-socials">
+          <span class="hs-label">Follow:</span>
+          <a href="https://www.linkedin.com/in/ahmed-sheikh-249216371/" target="_blank" class="hero-social" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://github.com/ahmedsadiqsheikh" target="_blank" class="hero-social" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://wa.me/923418042575" target="_blank" class="hero-social" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:ahmedsadiqsheikh@gmail.com" class="hero-social" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <!-- Trust signals strip -->
+      <div class="hero-stats h-reveal delay-13" aria-label="Trust signals">
+        <div class="hs-item">
+          <span class="hs-num" data-n="4">0</span>
+          <span class="hs-label">Years Learning</span>
+        </div>
+        <div class="hs-item">
+          <span class="hs-num" data-n="20">0</span>
+          <span class="hs-label">Projects Completed</span>
+        </div>
+        <div class="hs-item">
+          <span class="hs-num" data-n="15">0</span>
+          <span class="hs-label">Technologies</span>
+        </div>
+        <div class="hs-item">
+          <span class="hs-num" data-n="1000">0</span>
+          <span class="hs-label">GitHub Commits</span>
+        </div>
+        <div class="hs-item">
+          <span class="hs-num" data-prefix="<" data-n="24" data-suffix="h">0</span>
+          <span class="hs-label">Response Time</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: 3D Globe + Floating Cards -->
+    <div class="hero-right">
+
+      <!-- Floating Info Cards - like Abdul Hadi -->
+      <div class="hf-card hfc-1">
+        <div class="hf-card-icon"><i class="fas fa-code"></i></div>
+        <div class="hf-card-title">Clean Code</div>
+        <div class="hf-card-sub">Structured, readable &amp; maintainable development</div>
+      </div>
+
+      <div class="hf-card hfc-2">
+        <div class="hf-card-icon"><i class="fab fa-wordpress"></i></div>
+        <div class="hf-card-title">WordPress</div>
+        <div class="hf-card-sub">Custom themes, plugins &amp; WooCommerce</div>
+      </div>
+
+      <div class="hf-card hfc-3">
+        <div class="hf-card-icon"><i class="fas fa-mobile-alt"></i></div>
+        <div class="hf-card-title">Responsive</div>
+        <div class="hf-card-sub">Pixel-perfect on every screen &amp; device</div>
+      </div>
+
+      <div class="hf-card hfc-4">
+        <div class="hf-card-icon"><i class="fas fa-search"></i></div>
+        <div class="hf-card-title">SEO Ready</div>
+        <div class="hf-card-sub">Optimized for rankings &amp; performance</div>
+      </div>
+
+      <!-- Globe -->
+      <div class="globe-wrap">
+        <canvas id="globeCanvas"></canvas>
+        <div class="globe-glow-ring gg-outer"></div>
+        <div class="globe-glow-ring gg-inner"></div>
+        <div class="globe-shadow"></div>
+      </div>
+    </div>
+
+  </div><!-- end hero-wrap -->
+
+  <!-- Scroll indicator -->
+  <div class="scroll-ind">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>Scroll</span>
+    <span class="scroll-kbd"><i class="fas fa-keyboard"></i> Use ↑ ↓ keys</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section section-alt">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-up">
+        <div class="about-img-frame">
+          <img src="assets/images/profile.webp" alt="Ahmed Sheikh — Full Stack Developer" loading="lazy" decoding="async" width="380" height="475">
+        </div>
+        <div class="about-code-block">
+          <span class="ac-var">const</span> dev = {<br>
+          &nbsp;&nbsp;<span class="ac-key">name:</span> <span class="ac-str">"Ahmed"</span>,<br>
+          &nbsp;&nbsp;<span class="ac-key">stack:</span> <span class="ac-str">"Full Stack"</span>,<br>
+          &nbsp;&nbsp;<span class="ac-key">coffee:</span> <span class="ac-num">∞</span><br>
+          }
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="sec-tag">// About Me</div>
+        <h2 class="sec-h">Who <span>I Am</span></h2>
+        <div class="sec-line mb-24"></div>
+        <div class="about-name">Ahmed Sheikh</div>
+        <span class="about-role">Full Stack Laravel Developer · WordPress Expert · SEO Specialist</span>
+        <p class="about-p">
+          My journey started at Aptech, where I learned web development from the ground up. While pursuing my education, I kept building real-world projects — turning every concept I learned into a live website, app or e-commerce platform.
+        </p>
+        <p class="about-p">
+          Today I work as a Full Stack Developer with hands-on expertise across the full development lifecycle — from crafting pixel-perfect frontends with HTML, CSS, Bootstrap &amp; jQuery, to building robust, scalable backends with PHP, Laravel &amp; MySQL.
+        </p>
+        <p class="about-p">
+          I have deep experience with WordPress — from custom theme development to WooCommerce and performance optimization. I'm also well-versed in SEO best practices, Git version control, and working with structured data formats like XML and JSON.
+        </p>
+        <div class="about-type fade-up">
+          <div class="at-label"><i class="fas fa-user-tag"></i> What kind of developer am I?</div>
+          <p class="at-line">I'm a <strong>backend-first developer</strong> who cares deeply about the frontend — I design the database, build secure APIs, then craft UIs that make the data feel effortless. I solve real problems with clean architecture, not just code that works.</p>
+          <div class="at-chips">
+            <span class="at-chip"><i class="fas fa-database"></i> Backend-First</span>
+            <span class="at-chip"><i class="fab fa-laravel"></i> Laravel Focused</span>
+            <span class="at-chip"><i class="fas fa-puzzle-piece"></i> Problem Solver</span>
+            <span class="at-chip"><i class="fas fa-mobile-alt"></i> UI Detail-Oriented</span>
+            <span class="at-chip"><i class="fas fa-robot"></i> AI Curious</span>
+          </div>
+
+          <div class="ai-ideas fade-up">
+            <div class="ai-ideas-label"><i class="fas fa-robot"></i> AI Projects I Want to Build</div>
+            <div class="ai-ideas-grid">
+              <div class="ai-idea">
+                <i class="fas fa-comments"></i>
+                <strong>AI Chatbot Assistant</strong>
+                <span>Laravel + OpenAI API support &amp; enquiry bot</span>
+              </div>
+              <div class="ai-idea">
+                <i class="fas fa-chart-line"></i>
+                <strong>Smart Analytics</strong>
+                <span>AI insights for e-commerce dashboards</span>
+              </div>
+              <div class="ai-idea">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                <strong>Content AI</strong>
+                <span>Auto SEO meta &amp; blog generation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-info">
+          <div class="ai-row"><i class="fas fa-envelope"></i><span><a href="mailto:ahmedsadiqsheikh@gmail.com">ahmed@email.com</a></span></div>
+          <div class="ai-row"><i class="fas fa-phone"></i><span>+92 300 0000000</span></div>
+          <div class="ai-row"><i class="fas fa-map-marker-alt"></i><span>Pakistan</span></div>
+          <div class="ai-row"><i class="fas fa-circle dot-green"></i><span>Available for Hire</span></div>
+          <div class="ai-row"><i class="fab fa-linkedin"></i><span><a href="https://www.linkedin.com/in/ahmed-sheikh-249216371/" target="_blank">linkedin.com/in/ahmedsheikhdev</a></span></div>
+          <div class="ai-row"><i class="fab fa-github"></i><span><a href="https://github.com/ahmedsadiqsheikh" target="_blank">github.com/ahmedsheikhdev</a></span></div>
+        </div>
+        <div class="about-btns">
+          <a href="assets/resume.pdf" class="btn-prim" download><i class="fas fa-download"></i> Download CV</a>
+          <button type="button" class="btn-out btn-preview" data-preview-resume><i class="fas fa-eye"></i> Preview</button>
+          <a href="#contact" class="btn-out"><i class="fas fa-comment"></i> Contact Me</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Developer Journey Timeline -->
+    <div class="about-journey fade-up">
+      <div class="aj-title"><i class="fas fa-route"></i> My Developer Journey</div>
+      <div class="aj-track">
+        <div class="aj-step">
+          <span class="aj-year">2022</span>
+          <div class="aj-dot"></div>
+          <span class="aj-name">Started Coding</span>
+          <span class="aj-desc">HTML, CSS &amp; JavaScript at Aptech</span>
+        </div>
+        <div class="aj-step">
+          <span class="aj-year">2023</span>
+          <div class="aj-dot"></div>
+          <span class="aj-name">PHP + MySQL + WP</span>
+          <span class="aj-desc">Internship &amp; first live client sites</span>
+        </div>
+        <div class="aj-step">
+          <span class="aj-year">2024</span>
+          <div class="aj-dot"></div>
+          <span class="aj-name">Full-Stack Freelance</span>
+          <span class="aj-desc">Laravel, SEO &amp; Javeria Store e-commerce</span>
+        </div>
+        <div class="aj-step">
+          <span class="aj-year">2025</span>
+          <div class="aj-dot"></div>
+          <span class="aj-name">Expanding Stack</span>
+          <span class="aj-desc">React &amp; modern JS — building this portfolio</span>
+        </div>
+        <div class="aj-step">
+          <span class="aj-year">Future</span>
+          <div class="aj-dot"></div>
+          <span class="aj-name">Bigger Products</span>
+          <span class="aj-desc">Teams, large-scale apps &amp; AI-assisted dev</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="container">
+    <div class="sec-header center fade-up">
+      <span class="sec-tag">// My Skills</span>
+      <h2 class="sec-h">Technical <span>Expertise</span></h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="skill-filter fade-up">
+      <button class="sf-btn active" data-f="all">All Skills</button>
+      <button class="sf-btn" data-f="frontend">Frontend</button>
+      <button class="sf-btn" data-f="backend">Backend</button>
+      <button class="sf-btn" data-f="cms">CMS</button>
+      <button class="sf-btn" data-f="tools">Tools</button>
+    </div>
+
+    <div class="skills-grid" id="skillsGrid">
+      <!-- Frontend -->
+      <div class="skill-card fade-up" data-cat="frontend"><div class="sk-icon"><i class="devicon-html5-plain colored"></i></div><div class="sk-name">HTML5</div><span class="sk-sub">Semantic HTML5, WCAG, Forms, SEO structure</span><div class="sk-bar"><div class="sk-fill" data-w="95"></div></div><span class="sk-pct">95%</span></div>
+      <div class="skill-card fade-up" data-cat="frontend"><div class="sk-icon"><i class="devicon-css3-plain colored"></i></div><div class="sk-name">CSS3</div><span class="sk-sub">Flexbox, Grid, Sass, Tailwind, Animations</span><div class="sk-bar"><div class="sk-fill" data-w="90"></div></div><span class="sk-pct">90%</span></div>
+      <div class="skill-card fade-up" data-cat="frontend"><div class="sk-icon"><i class="devicon-javascript-plain colored"></i></div><div class="sk-name">JavaScript</div><span class="sk-sub">ES6+, Fetch API, Async/Await, DOM, JSON</span><div class="sk-bar"><div class="sk-fill" data-w="82"></div></div><span class="sk-pct">82%</span></div>
+      <div class="skill-card fade-up" data-cat="frontend"><div class="sk-icon"><i class="devicon-bootstrap-plain colored"></i></div><div class="sk-name">Bootstrap</div><span class="sk-sub">Grid, Components, Custom themes, RTL</span><div class="sk-bar"><div class="sk-fill" data-w="90"></div></div><span class="sk-pct">90%</span></div>
+      <div class="skill-card fade-up" data-cat="frontend"><div class="sk-icon"><i class="devicon-jquery-plain colored"></i></div><div class="sk-name">jQuery</div><span class="sk-sub">DOM, AJAX/JSON, Plugins, UI animations</span><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div><span class="sk-pct">80%</span></div>
+      <div class="skill-card fade-up" data-cat="frontend"><div class="sk-icon"><i class="devicon-tailwindcss-original colored"></i></div><div class="sk-name">Tailwind</div><span class="sk-sub">Utility-first CSS, Responsive, Custom themes</span><div class="sk-bar"><div class="sk-fill" data-w="72"></div></div><span class="sk-pct">72%</span></div>
+      <!-- Backend -->
+      <div class="skill-card fade-up" data-cat="backend"><div class="sk-icon"><i class="devicon-php-plain colored"></i></div><div class="sk-name">PHP</div><span class="sk-sub">OOP, REST APIs, MVC, Auth &amp; Sessions</span><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div><span class="sk-pct">80%</span></div>
+      <div class="skill-card fade-up" data-cat="backend"><div class="sk-icon"><i class="devicon-laravel-plain colored"></i></div><div class="sk-name">Laravel</div><span class="sk-sub">Eloquent, Blade, Routing, Middleware, Artisan</span><div class="sk-bar"><div class="sk-fill" data-w="78"></div></div><span class="sk-pct">78%</span></div>
+      <div class="skill-card fade-up" data-cat="backend"><div class="sk-icon"><i class="devicon-mysql-original colored"></i></div><div class="sk-name">MySQL</div><span class="sk-sub">Database design, PDO, Joins, Indexing</span><div class="sk-bar"><div class="sk-fill" data-w="75"></div></div><span class="sk-pct">75%</span></div>
+      <div class="skill-card fade-up" data-cat="backend"><div class="sk-icon"><i class="fas fa-file-code"></i></div><div class="sk-name">XML / JSON</div><span class="sk-sub">REST data, Parsing, Sitemaps, Schema markup</span><div class="sk-bar"><div class="sk-fill" data-w="75"></div></div><span class="sk-pct">75%</span></div>
+      <!-- CMS -->
+      <div class="skill-card fade-up" data-cat="cms"><div class="sk-icon"><i class="devicon-wordpress-plain colored"></i></div><div class="sk-name">WordPress</div><span class="sk-sub">Themes, Plugins, WooCommerce, Elementor, ACF</span><div class="sk-bar"><div class="sk-fill" data-w="88"></div></div><span class="sk-pct">88%</span></div>
+      <!-- Tools -->
+      <div class="skill-card fade-up" data-cat="tools"><div class="sk-icon"><i class="devicon-git-plain colored"></i></div><div class="sk-name">Git</div><span class="sk-sub">Branching, Merging, Rebase, Workflows</span><div class="sk-bar"><div class="sk-fill" data-w="82"></div></div><span class="sk-pct">82%</span></div>
+      <div class="skill-card fade-up" data-cat="tools"><div class="sk-icon"><i class="devicon-github-original colored"></i></div><div class="sk-name">GitHub</div><span class="sk-sub">Repos, Pull Requests, Actions/CI, Pages</span><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div><span class="sk-pct">80%</span></div>
+      <div class="skill-card fade-up" data-cat="tools"><div class="sk-icon"><i class="fas fa-search"></i></div><div class="sk-name">SEO</div><span class="sk-sub">On-page, Technical, Search Console, GA4</span><div class="sk-bar"><div class="sk-fill" data-w="78"></div></div><span class="sk-pct">78%</span></div>
+      <div class="skill-card fade-up" data-cat="tools"><div class="sk-icon"><i class="fas fa-file-word"></i></div><div class="sk-name">MS Office</div><span class="sk-sub">Word, Excel, PowerPoint, Documentation</span><div class="sk-bar"><div class="sk-fill" data-w="85"></div></div><span class="sk-pct">85%</span></div>
+      <!-- Learning -->
+      <div class="skill-card fade-up" data-cat="frontend"><span class="sk-badge">Learning</span><div class="sk-icon"><i class="devicon-react-original colored"></i></div><div class="sk-name">React</div><span class="sk-sub">Hooks, Components, State, Next.js (in progress)</span><div class="sk-bar"><div class="sk-fill" data-w="50"></div></div><span class="sk-pct">50%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section section-alt">
+  <div class="container">
+    <div class="sec-header center fade-up">
+      <span class="sec-tag">// Full Stack Portfolio</span>
+      <h2 class="sec-h">Backend-First <span>Projects</span></h2>
+      <p class="sec-sub">From database schema to UI — complete applications with real backend logic, secure authentication and data-driven features.</p>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- Backend capabilities strip -->
+    <div class="bc-strip fade-up">
+      <div class="bc-item"><div class="bc-ico"><i class="fas fa-code-branch"></i></div><div class="bc-name">REST APIs</div><div class="bc-sub">APIs that power data-driven apps</div></div>
+      <div class="bc-item"><div class="bc-ico"><i class="fas fa-shield-alt"></i></div><div class="bc-name">Auth &amp; Sessions</div><div class="bc-sub">Secure logins that protect data</div></div>
+      <div class="bc-item"><div class="bc-ico"><i class="fas fa-database"></i></div><div class="bc-name">Database Design</div><div class="bc-sub">Schemas built for speed &amp; scale</div></div>
+      <div class="bc-item"><div class="bc-ico"><i class="fas fa-tachometer-alt"></i></div><div class="bc-name">Admin Panels</div><div class="bc-sub">Dashboards that run the business</div></div>
+    </div>
+
+    <div class="proj-filter fade-up">
+      <button class="pf-btn active" data-pf="all">All Projects</button>
+      <button class="pf-btn" data-pf="fullstack">Full Stack</button>
+      <button class="pf-btn" data-pf="web">Web Apps</button>
+      <button class="pf-btn" data-pf="frontend">Frontend</button>
+      <button class="pf-btn" data-pf="clone">Clone Projects</button>
+    </div>
+
+    <div class="projects-grid" id="projGrid">
+
+      <!-- 1: Javeria Store -->
+      <div class="proj-card fade-up" data-pc="fullstack">
+        <div class="device-show">
+          <div class="feat-badge">⭐ Featured</div>
+          <div class="lap">
+            <div class="lap-cam"></div>
+            <div class="lap-screen"><img src="assets/images/projects/javeriastore.webp" alt="Javeria Store" loading="lazy"></div>
+            <div class="lap-base"></div>
+          </div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen"><img src="assets/images/projects/javeriastore.webp" alt="Javeria Store mobile" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat">Full Stack</div>
+          <div class="proj-title">Javeria Store</div>
+          <div class="proj-desc">A production-grade PHP &amp; MySQL e-commerce platform — 15+ modules: catalog, cart, wishlist, coupons, reviews, checkout and a 22-page admin dashboard.</div>
+          <div class="proj-links">
+            <a href="https://javeriastore.site.je/" class="pl-btn pl-btn-demo" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="https://github.com/ahmedsadiqsheikh" class="pl-btn pl-btn-code" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+          <div class="proj-tags"><span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span><span class="proj-tag">JavaScript</span><span class="proj-tag">Bootstrap</span></div>
+          <button class="cs-toggle" aria-expanded="false">
+            <span class="cs-toggle-l"><i class="fas fa-file-lines"></i> Case Study</span>
+            <i class="fas fa-chevron-down cs-arrow"></i>
+          </button>
+          <div class="cs-panel">
+            <div class="cs-flow">
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">01</span><i class="fas fa-circle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-circle-exclamation"></i> Problem</div>
+                  <p>Building a full online store from scratch — secure auth, cart persistence, coupon math, order lifecycle and an admin panel — is a large scope with many failure points.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">02</span><i class="fas fa-lightbulb"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-lightbulb"></i> Solution</div>
+                  <p>Used a modular PHP MVC-style architecture with PDO prepared statements, session-based cart, a coupon engine, review moderation and a 22-page admin dashboard (orders, products, customers, analytics, coupons, settings).</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">03</span><i class="fas fa-database"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-database"></i> Architecture</div>
+                  <ul class="cs-list">
+                    <li>MySQL schema: users, products, categories, carts, wishlists, orders, order_items, coupons, reviews, messages</li>
+                    <li>Normalized tables with foreign-key constraints &amp; indexed lookups</li>
+                    <li>PDO prepared statements everywhere — zero string-concatenated SQL</li>
+                    <li>Session-based auth with hashed passwords (password_hash / password_verify)</li>
+                    <li>Session cart with coupon discount calculation at checkout</li>
+                    <li>AJAX endpoints for add-to-cart, wishlist toggle &amp; coupon apply (JSON responses)</li>
+                  </ul>
+                  <div class="cs-tags"><span class="cs-tag">PHP</span><span class="cs-tag">MySQL</span><span class="cs-tag">PDO</span><span class="cs-tag">AJAX</span><span class="cs-tag">Bootstrap</span></div>
+                  <p style="margin-top:8px">The same MVC + ORM-style patterns map directly to Laravel (Eloquent, Blade, middleware) — architecture that scales into framework projects.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">04</span><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-triangle-exclamation"></i> Challenges</div>
+                  <p>Securing every query against SQL injection, keeping cart/coupon math consistent, and building the admin dashboard without a framework.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step cs-result">
+                <div class="cs-node"><span class="cs-step-num">05</span><i class="fas fa-trophy"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-trophy"></i> Result</div>
+                  <p>15+ working modules; admin manages products, orders, customers, coupons &amp; analytics from one dashboard.</p>
+                  <div class="cs-stats">
+                    <div class="cs-stat"><strong>15+</strong><span>Modules</span></div>
+                    <div class="cs-stat"><strong>22</strong><span>Admin Pages</span></div>
+                    <div class="cs-stat"><strong>100%</strong><span>Prepared SQL</span></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2: Health-care -->
+      <div class="proj-card fade-up" data-pc="fullstack">
+        <div class="device-show">
+          <div class="feat-badge">⭐ Featured</div>
+          <div class="lap">
+            <div class="lap-cam"></div>
+            <div class="lap-screen"><img src="assets/images/projects/healthcare-laptop.png" alt="Health-care" loading="lazy"></div>
+            <div class="lap-base"></div>
+          </div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen"><img src="assets/images/projects/healthcare-mobile.png" alt="Health-care mobile" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat">Full Stack</div>
+          <div class="proj-title">Health-care</div>
+          <div class="proj-desc">A complete doctor-patient appointment system — patient registration, doctor search by specialization, appointment booking, disease info, and a full admin + doctor panel with dashboard.</div>
+          <div class="proj-links">
+            <a href="https://health-care1.lovestoblog.com/?i=1" class="pl-btn pl-btn-demo" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="https://github.com/ahmedsadiqsheikh" class="pl-btn pl-btn-code" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+          <div class="proj-tags"><span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span><span class="proj-tag">Bootstrap</span><span class="proj-tag">jQuery</span></div>
+          <button class="cs-toggle" aria-expanded="false">
+            <span class="cs-toggle-l"><i class="fas fa-file-lines"></i> Case Study</span>
+            <i class="fas fa-chevron-down cs-arrow"></i>
+          </button>
+          <div class="cs-panel">
+            <div class="cs-flow">
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">01</span><i class="fas fa-circle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-circle-exclamation"></i> Problem</div>
+                  <p>Patients had no easy way to find doctors by specialization, book appointments online, or access their medical info — everything was manual and phone-based.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">02</span><i class="fas fa-lightbulb"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-lightbulb"></i> Solution</div>
+                  <p>Built a full appointment platform with patient registration, doctor search by specialization, slot-based booking, disease encyclopedia, and separate admin &amp; doctor panels with dashboards.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">03</span><i class="fas fa-database"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-database"></i> Architecture</div>
+                  <ul class="cs-list">
+                    <li>MySQL schema: patients, doctors, specializations, appointments, diseases</li>
+                    <li>Role-based panels — Admin, Doctor, Patient with session auth</li>
+                    <li>Doctor search &amp; filter by specialization with icon mapping</li>
+                    <li>Appointment booking with date/time slot management</li>
+                    <li>Disease encyclopedia with news and symptoms</li>
+                    <li>Feedback system and contact form with PHPMailer integration</li>
+                  </ul>
+                  <div class="cs-tags"><span class="cs-tag">PHP</span><span class="cs-tag">MySQL</span><span class="cs-tag">Bootstrap</span><span class="cs-tag">PHPMailer</span></div>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">04</span><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-triangle-exclamation"></i> Challenges</div>
+                  <p>Managing three separate user roles with different dashboards, ensuring appointment slot consistency, and integrating email notifications via PHPMailer.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step cs-result">
+                <div class="cs-node"><span class="cs-step-num">05</span><i class="fas fa-trophy"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-trophy"></i> Result</div>
+                  <p>Full appointment system with 3 user roles, doctor search, disease info and admin management — all from a single PHP + MySQL stack.</p>
+                  <div class="cs-stats">
+                    <div class="cs-stat"><strong>3</strong><span>User Roles</span></div>
+                    <div class="cs-stat"><strong>11+</strong><span>Specializations</span></div>
+                    <div class="cs-stat"><strong>100%</strong><span>Responsive</span></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4: Campus Connect / My Website -->
+      <div class="proj-card fade-up" data-pc="frontend">
+        <div class="device-show">
+          <div class="lap">
+            <div class="lap-cam"></div>
+            <div class="lap-screen"><img src="assets/images/projects/campus-laptop.webp" alt="Campus Connect" loading="lazy"></div>
+            <div class="lap-base"></div>
+          </div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen"><img src="assets/images/projects/campus-mobile.webp" alt="Campus Connect mobile" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat">Frontend</div>
+          <div class="proj-title">Campus Connect</div>
+          <div class="proj-desc">A 6-page university website — Home, About, Events, Gallery, Contact &amp; Feedback — with shared navigation, jQuery event filters and a Bootstrap grid.</div>
+          <div class="proj-links">
+            <a href="projects/campusconnect/index.html" class="pl-btn pl-btn-demo" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="https://github.com/ahmedsadiqsheikh" class="pl-btn pl-btn-code" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+          <div class="proj-tags"><span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span><span class="proj-tag">Bootstrap</span><span class="proj-tag">jQuery</span></div>
+          <button class="cs-toggle" aria-expanded="false">
+            <span class="cs-toggle-l"><i class="fas fa-file-lines"></i> Case Study</span>
+            <i class="fas fa-chevron-down cs-arrow"></i>
+          </button>
+          <div class="cs-panel">
+            <div class="cs-flow">
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">01</span><i class="fas fa-circle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-circle-exclamation"></i> Problem</div>
+                  <p>Campus pages existed separately with inconsistent styling and no shared navigation — students couldn't find events or the gallery easily.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">02</span><i class="fas fa-lightbulb"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-lightbulb"></i> Solution</div>
+                  <p>Built 6 pages on a shared navbar/footer system with one design language. Added jQuery-powered event filtering and a Bootstrap responsive grid.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">03</span><i class="fas fa-layer-group"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-layer-group"></i> Architecture</div>
+                  <ul class="cs-list">
+                    <li>6 linked pages sharing one navbar/footer component</li>
+                    <li>Single design language via shared CSS &amp; Bootstrap grid</li>
+                    <li>jQuery event-filter engine rendering cards by category</li>
+                    <li>Gallery grid &amp; feedback form wired into the shared layout</li>
+                  </ul>
+                  <div class="cs-tags"><span class="cs-tag">HTML5</span><span class="cs-tag">CSS3</span><span class="cs-tag">Bootstrap</span><span class="cs-tag">jQuery</span></div>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">04</span><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-triangle-exclamation"></i> Challenges</div>
+                  <p>Keeping navigation identical across all 6 pages and making event-card filtering fast and smooth.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step cs-result">
+                <div class="cs-node"><span class="cs-step-num">05</span><i class="fas fa-trophy"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-trophy"></i> Result</div>
+                  <p>6 pages with a single consistent design system; event discovery went from scattered links to one filtered hub.</p>
+                  <div class="cs-stats">
+                    <div class="cs-stat"><strong>6</strong><span>Pages</span></div>
+                    <div class="cs-stat"><strong>1</strong><span>Design System</span></div>
+                    <div class="cs-stat"><strong>100%</strong><span>Responsive</span></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5: Gym Website -->
+      <div class="proj-card fade-up" data-pc="frontend">
+        <div class="device-show">
+          <div class="lap">
+            <div class="lap-cam"></div>
+            <div class="lap-screen"><img src="assets/images/projects/gym-laptop.webp" alt="Gym Website" loading="lazy"></div>
+            <div class="lap-base"></div>
+          </div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen"><img src="assets/images/projects/gym-mobile.webp" alt="Gym Website mobile" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat">Frontend</div>
+          <div class="proj-title">Gym Website</div>
+          <div class="proj-desc">A lead-focused fitness site — hero CTA, 3 membership plans, 4 trainer profiles and a weekly schedule on a 5-page Bootstrap layout.</div>
+          <div class="proj-links">
+            <a href="projects/gymweb/home.html" class="pl-btn pl-btn-demo" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="https://github.com/ahmedsadiqsheikh" class="pl-btn pl-btn-code" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+          <div class="proj-tags"><span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span><span class="proj-tag">Bootstrap</span><span class="proj-tag">JavaScript</span></div>
+          <button class="cs-toggle" aria-expanded="false">
+            <span class="cs-toggle-l"><i class="fas fa-file-lines"></i> Case Study</span>
+            <i class="fas fa-chevron-down cs-arrow"></i>
+          </button>
+          <div class="cs-panel">
+            <div class="cs-flow">
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">01</span><i class="fas fa-circle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-circle-exclamation"></i> Problem</div>
+                  <p>The gym had no digital presence — visitors couldn't see plans, trainers or class schedules before walking in.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">02</span><i class="fas fa-lightbulb"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-lightbulb"></i> Solution</div>
+                  <p>Designed a conversion-first layout — strong hero CTA, pricing tiers, trainer cards and a clear schedule table; diet &amp; shop pages add depth.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">03</span><i class="fas fa-layer-group"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-layer-group"></i> Architecture</div>
+                  <ul class="cs-list">
+                    <li>5-page structure (Home, About, Diet, Shop, Contact)</li>
+                    <li>Reusable navbar/footer across all pages</li>
+                    <li>Conversion-first hierarchy — CTA above the fold everywhere</li>
+                    <li>Mobile-first Bootstrap grid from 320px up</li>
+                  </ul>
+                  <div class="cs-tags"><span class="cs-tag">HTML5</span><span class="cs-tag">CSS3</span><span class="cs-tag">Bootstrap</span><span class="cs-tag">JavaScript</span></div>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">04</span><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-triangle-exclamation"></i> Challenges</div>
+                  <p>Balancing a bold fitness aesthetic with fast load times and mobile-first content ordering.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step cs-result">
+                <div class="cs-node"><span class="cs-step-num">05</span><i class="fas fa-trophy"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-trophy"></i> Result</div>
+                  <p>5-page site with a CTA on every screen; fully responsive from 320px up.</p>
+                  <div class="cs-stats">
+                    <div class="cs-stat"><strong>5</strong><span>Pages</span></div>
+                    <div class="cs-stat"><strong>3</strong><span>Plans</span></div>
+                    <div class="cs-stat"><strong>4</strong><span>Trainers</span></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6: Galleria Paints -->
+      <div class="proj-card fade-up" data-pc="frontend">
+        <div class="device-show">
+          <div class="lap">
+            <div class="lap-cam"></div>
+            <div class="lap-screen"><img src="assets/images/projects/galleria-laptop.webp" alt="Galleria Paints" loading="lazy"></div>
+            <div class="lap-base"></div>
+          </div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen"><img src="assets/images/projects/galleria-mobile.webp" alt="Galleria Paints mobile" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat">Frontend</div>
+          <div class="proj-title">Galleria Paints</div>
+          <div class="proj-desc">A premium paint-company site — animated hero, 14+ product finishes with category filters, testimonials slider and 1-click WhatsApp enquiry.</div>
+          <div class="proj-links">
+            <a href="https://galleria-painting.netlify.app/" class="pl-btn pl-btn-demo" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="https://github.com/ahmedsadiqsheikh" class="pl-btn pl-btn-code" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+          <div class="proj-tags"><span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span><span class="proj-tag">jQuery</span><span class="proj-tag">Bootstrap</span></div>
+          <button class="cs-toggle" aria-expanded="false">
+            <span class="cs-toggle-l"><i class="fas fa-file-lines"></i> Case Study</span>
+            <i class="fas fa-chevron-down cs-arrow"></i>
+          </button>
+          <div class="cs-panel">
+            <div class="cs-flow">
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">01</span><i class="fas fa-circle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-circle-exclamation"></i> Problem</div>
+                  <p>An offline paint business had no web presence — customers couldn't browse finishes or send quick enquiries.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">02</span><i class="fas fa-lightbulb"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-lightbulb"></i> Solution</div>
+                  <p>Designed a brand-first catalog with category filters, a testimonials slider, and a WhatsApp CTA wired to a pre-filled chat message; contact form for longer enquiries.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">03</span><i class="fas fa-layer-group"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-layer-group"></i> Architecture</div>
+                  <ul class="cs-list">
+                    <li>Multi-page brand site: home, categories, gallery, about, contact</li>
+                    <li>JS-driven product catalog with category filter engine</li>
+                    <li>Testimonials slider + gallery grid components</li>
+                    <li>WhatsApp deep-link enquiry flow + contact form</li>
+                  </ul>
+                  <div class="cs-tags"><span class="cs-tag">HTML5</span><span class="cs-tag">CSS3</span><span class="cs-tag">jQuery</span><span class="cs-tag">Bootstrap</span></div>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">04</span><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-triangle-exclamation"></i> Challenges</div>
+                  <p>Making 14+ high-res finish images load fast while keeping the premium look intact on mobile.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step cs-result">
+                <div class="cs-node"><span class="cs-step-num">05</span><i class="fas fa-trophy"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-trophy"></i> Result</div>
+                  <p>Complete catalog live with 1-click WhatsApp enquiry — enquiries now route straight to the owner's phone.</p>
+                  <div class="cs-stats">
+                    <div class="cs-stat"><strong>14+</strong><span>Finishes</span></div>
+                    <div class="cs-stat"><strong>1-Click</strong><span>WhatsApp</span></div>
+                    <div class="cs-stat"><strong>100%</strong><span>Responsive</span></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7: Netflix Clone -->
+      <div class="proj-card fade-up" data-pc="clone">
+        <div class="device-show">
+          <div class="lap">
+            <div class="lap-cam"></div>
+            <div class="lap-screen"><img src="assets/images/projects/netflix-laptop.webp" alt="Netflix Clone" loading="lazy"></div>
+            <div class="lap-base"></div>
+          </div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen"><img src="assets/images/projects/netflix-mobile.webp" alt="Netflix Clone mobile" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat">Clone Project</div>
+          <div class="proj-title">Netflix Clone</div>
+          <div class="proj-desc">A pixel-perfect Netflix homepage clone — 4 breakpoints (320px–1440px), 6+ content rows and hover-preview cards, built with pure HTML, CSS &amp; JS.</div>
+          <div class="proj-links">
+            <a href="projects/netflix.html" class="pl-btn pl-btn-demo" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="https://github.com/ahmedsadiqsheikh" class="pl-btn pl-btn-code" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+          <div class="proj-tags"><span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span><span class="proj-tag">JavaScript</span></div>
+          <button class="cs-toggle" aria-expanded="false">
+            <span class="cs-toggle-l"><i class="fas fa-file-lines"></i> Case Study</span>
+            <i class="fas fa-chevron-down cs-arrow"></i>
+          </button>
+          <div class="cs-panel">
+            <div class="cs-flow">
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">01</span><i class="fas fa-circle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-circle-exclamation"></i> Problem</div>
+                  <p>Netflix's dark, dense UI is hard to replicate precisely without design files — most clones break below 768px or feel laggy on hover.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">02</span><i class="fas fa-lightbulb"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-lightbulb"></i> Solution</div>
+                  <p>Built a component-based layout with CSS Grid &amp; Flexbox, a reusable movie-row component, and GPU-accelerated hover transitions. Tested at 320px, 768px, 1024px and 1440px.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">03</span><i class="fas fa-layer-group"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-layer-group"></i> Architecture</div>
+                  <ul class="cs-list">
+                    <li>Component-based UI: hero, genre rows, hover-preview cards</li>
+                    <li>CSS Grid &amp; Flexbox layout system with reusable movie-row</li>
+                    <li>GPU-accelerated transforms for 60fps hover transitions</li>
+                    <li>Lazy-loaded images + responsive mobile navigation</li>
+                  </ul>
+                  <div class="cs-tags"><span class="cs-tag">HTML5</span><span class="cs-tag">CSS3</span><span class="cs-tag">JavaScript</span></div>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">04</span><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-triangle-exclamation"></i> Challenges</div>
+                  <p>Matching Netflix's exact spacing &amp; typography at every breakpoint while keeping hover animations at 60fps on low-end devices.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step cs-result">
+                <div class="cs-node"><span class="cs-step-num">05</span><i class="fas fa-trophy"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-trophy"></i> Result</div>
+                  <p>100% responsive across 4 breakpoints, ~95 Lighthouse performance score, smooth 60fps hover interactions.</p>
+                  <div class="cs-stats">
+                    <div class="cs-stat"><strong>4</strong><span>Breakpoints</span></div>
+                    <div class="cs-stat"><strong>~95</strong><span>LH Score</span></div>
+                    <div class="cs-stat"><strong>60fps</strong><span>Hover</span></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8: Tic Tac Toe -->
+      <div class="proj-card fade-up" data-pc="web">
+        <div class="device-show">
+          <div class="lap">
+            <div class="lap-cam"></div>
+            <div class="lap-screen"><img src="assets/images/projects/tictactoe-laptop.webp" alt="Tic Tac Toe Game" loading="lazy"></div>
+            <div class="lap-base"></div>
+          </div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen"><img src="assets/images/projects/tictactoe-mobile.webp" alt="Tic Tac Toe mobile" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat">Web App</div>
+          <div class="proj-title">Tic Tac Toe Game</div>
+          <div class="proj-desc">A complete two-player Tic Tac Toe game in vanilla JS — win detection across all 8 patterns, live scoreboard and restart, in under 150 lines.</div>
+          <div class="proj-links">
+            <a href="projects/tictactoe.html" class="pl-btn pl-btn-demo" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="https://github.com/ahmedsadiqsheikh" class="pl-btn pl-btn-code" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+          <div class="proj-tags"><span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span><span class="proj-tag">JavaScript</span></div>
+          <button class="cs-toggle" aria-expanded="false">
+            <span class="cs-toggle-l"><i class="fas fa-file-lines"></i> Case Study</span>
+            <i class="fas fa-chevron-down cs-arrow"></i>
+          </button>
+          <div class="cs-panel">
+            <div class="cs-flow">
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">01</span><i class="fas fa-circle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-circle-exclamation"></i> Problem</div>
+                  <p>Simple games often ship with buggy win detection — missing diagonals, wrong draw handling and cluttered state logic.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">02</span><i class="fas fa-lightbulb"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-lightbulb"></i> Solution</div>
+                  <p>Encapsulated game state in a 3×3 array, win-check against all 8 patterns, scoreboard persisted to localStorage, and one-tap restart with zero page reload.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">03</span><i class="fas fa-layer-group"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-layer-group"></i> Architecture</div>
+                  <ul class="cs-list">
+                    <li>Single source of truth: 3×3 board array</li>
+                    <li>Win-check against all 8 patterns (rows, cols, diagonals)</li>
+                    <li>Scoreboard persisted to localStorage</li>
+                    <li>Zero-reload restart via state reset</li>
+                  </ul>
+                  <div class="cs-tags"><span class="cs-tag">HTML5</span><span class="cs-tag">CSS3</span><span class="cs-tag">JavaScript</span></div>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">04</span><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-triangle-exclamation"></i> Challenges</div>
+                  <p>Handling every win/draw edge case cleanly while keeping the whole game readable and under ~150 lines of JS.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step cs-result">
+                <div class="cs-node"><span class="cs-step-num">05</span><i class="fas fa-trophy"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-trophy"></i> Result</div>
+                  <p>100% bug-free gameplay verified over 100+ manual test rounds; all 8 win patterns covered.</p>
+                  <div class="cs-stats">
+                    <div class="cs-stat"><strong>8</strong><span>Win Patterns</span></div>
+                    <div class="cs-stat"><strong>&lt;150</strong><span>Lines</span></div>
+                    <div class="cs-stat"><strong>100%</strong><span>Verified</span></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9: Spotify Clone -->
+      <div class="proj-card fade-up" data-pc="clone">
+        <div class="device-show">
+          <div class="lap">
+            <div class="lap-cam"></div>
+            <div class="lap-screen"><img src="assets/images/projects/spotify-laptop.webp" alt="Spotify Clone" loading="lazy"></div>
+            <div class="lap-base"></div>
+          </div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen"><img src="assets/images/projects/spotify-mobile.webp" alt="Spotify Clone mobile" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat">Clone Project</div>
+          <div class="proj-title">Spotify Clone</div>
+          <div class="proj-desc">A Spotify UI clone — 3-panel layout (sidebar, main, player), playlist cards and an animated progress bar, fully responsive with ~90+ Lighthouse score.</div>
+          <div class="proj-links">
+            <a href="projects/spotify.html" class="pl-btn pl-btn-demo" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="https://github.com/ahmedsadiqsheikh" class="pl-btn pl-btn-code" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+          <div class="proj-tags"><span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span><span class="proj-tag">JavaScript</span></div>
+          <button class="cs-toggle" aria-expanded="false">
+            <span class="cs-toggle-l"><i class="fas fa-file-lines"></i> Case Study</span>
+            <i class="fas fa-chevron-down cs-arrow"></i>
+          </button>
+          <div class="cs-panel">
+            <div class="cs-flow">
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">01</span><i class="fas fa-circle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-circle-exclamation"></i> Problem</div>
+                  <p>Recreating Spotify's 3-column dark layout responsively without a framework is tricky — most clones break the player bar on mobile.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">02</span><i class="fas fa-lightbulb"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-lightbulb"></i> Solution</div>
+                  <p>Used a CSS Grid app shell with a fixed-height player docked to the bottom, custom scrollbars, and vanilla-JS play/pause + progress animation.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">03</span><i class="fas fa-layer-group"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-layer-group"></i> Architecture</div>
+                  <ul class="cs-list">
+                    <li>CSS Grid app shell: sidebar, main feed, docked player</li>
+                    <li>Fixed-height player bar pinned to the viewport</li>
+                    <li>Custom scrollbars inside the scrolling panel</li>
+                    <li>Vanilla-JS play/pause + animated progress</li>
+                  </ul>
+                  <div class="cs-tags"><span class="cs-tag">HTML5</span><span class="cs-tag">CSS3</span><span class="cs-tag">JavaScript</span></div>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">04</span><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-triangle-exclamation"></i> Challenges</div>
+                  <p>Docking the player across the viewport while letting the main panel scroll independently, with 60fps progress animation.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step cs-result">
+                <div class="cs-node"><span class="cs-step-num">05</span><i class="fas fa-trophy"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-trophy"></i> Result</div>
+                  <p>Pixel-consistent 3-panel layout; player stays docked on all screens; ~90+ Lighthouse performance.</p>
+                  <div class="cs-stats">
+                    <div class="cs-stat"><strong>3</strong><span>Panels</span></div>
+                    <div class="cs-stat"><strong>100%</strong><span>Responsive</span></div>
+                    <div class="cs-stat"><strong>~90+</strong><span>LH Score</span></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10: Calculator App -->
+      <div class="proj-card fade-up" data-pc="web">
+        <div class="device-show">
+          <div class="lap">
+            <div class="lap-cam"></div>
+            <div class="lap-screen"><img src="assets/images/projects/calculator-laptop.webp" alt="Calculator App" loading="lazy"></div>
+            <div class="lap-base"></div>
+          </div>
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen"><img src="assets/images/projects/calculator-mobile.webp" alt="Calculator mobile" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-cat">Web App</div>
+          <div class="proj-title">Calculator App</div>
+          <div class="proj-desc">A production-style calculator — chained operations, 16+ keyboard shortcuts, error handling and smooth button animations, all in vanilla JS.</div>
+          <div class="proj-links">
+            <a href="projects/calculator.html" class="pl-btn pl-btn-demo" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="https://github.com/ahmedsadiqsheikh" class="pl-btn pl-btn-code" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+          <div class="proj-tags"><span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span><span class="proj-tag">JavaScript</span></div>
+          <button class="cs-toggle" aria-expanded="false">
+            <span class="cs-toggle-l"><i class="fas fa-file-lines"></i> Case Study</span>
+            <i class="fas fa-chevron-down cs-arrow"></i>
+          </button>
+          <div class="cs-panel">
+            <div class="cs-flow">
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">01</span><i class="fas fa-circle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-circle-exclamation"></i> Problem</div>
+                  <p>Most calculator demos break on chained operations (2+3×4) or ignore keyboard input entirely.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">02</span><i class="fas fa-lightbulb"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-lightbulb"></i> Solution</div>
+                  <p>Built a token-based expression parser with correct operator precedence, a keydown map for all keys, and explicit error states instead of silent NaN.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">03</span><i class="fas fa-layer-group"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-layer-group"></i> Architecture</div>
+                  <ul class="cs-list">
+                    <li>Token-based expression parser with operator precedence</li>
+                    <li>Keydown map covering 16+ shortcuts</li>
+                    <li>Explicit error states for divide-by-zero &amp; overflow</li>
+                    <li>Responsive button grid with press animations</li>
+                  </ul>
+                  <div class="cs-tags"><span class="cs-tag">HTML5</span><span class="cs-tag">CSS3</span><span class="cs-tag">JavaScript</span></div>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step">
+                <div class="cs-node"><span class="cs-step-num">04</span><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-triangle-exclamation"></i> Challenges</div>
+                  <p>Getting operator precedence and edge cases (divide-by-zero, repeating decimals) right without any libraries.</p>
+                </div>
+              </div>
+              <div class="cs-flow-arrow" aria-hidden="true"><i class="fas fa-chevron-down"></i></div>
+
+              <div class="cs-step cs-result">
+                <div class="cs-node"><span class="cs-step-num">05</span><i class="fas fa-trophy"></i></div>
+                <div class="cs-card">
+                  <div class="cs-card-label"><i class="fas fa-trophy"></i> Result</div>
+                  <p>100% accurate chained calculations, 16+ keyboard shortcuts, and zero silent-error states.</p>
+                  <div class="cs-stats">
+                    <div class="cs-stat"><strong>100%</strong><span>Accurate</span></div>
+                    <div class="cs-stat"><strong>16+</strong><span>Shortcuts</span></div>
+                    <div class="cs-stat"><strong>0</strong><span>Silent Errors</span></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GITHUB STATS -->
+<section id="github" class="section">
+  <div class="container">
+    <div class="sec-header center fade-up">
+      <span class="sec-tag">// GitHub</span>
+      <h2 class="sec-h">My Code <span>Stats</span></h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="gh-grid">
+      <!-- Left: live stat tiles + contributions card -->
+      <div class="fade-up">
+        <div class="gh-tiles">
+          <div class="gh-tile">
+            <div class="gh-tile-icon"><i class="devicon-github-original colored"></i></div>
+            <div class="gh-tile-num" data-gh="repos">0</div>
+            <div class="gh-tile-label">Repositories</div>
+          </div>
+          <div class="gh-tile">
+            <div class="gh-tile-icon"><i class="fas fa-star"></i></div>
+            <div class="gh-tile-num" data-gh="stars">0</div>
+            <div class="gh-tile-label">Stars Earned</div>
+          </div>
+          <div class="gh-tile">
+            <div class="gh-tile-icon"><i class="fas fa-users"></i></div>
+            <div class="gh-tile-num" data-gh="followers">0</div>
+            <div class="gh-tile-label">Followers</div>
+          </div>
+        </div>
+        <div class="gh-streak-wrap">
+          <img src="https://streak-stats.demolab.com/?user=ahmedsadiqsheikh&theme=dark&hide_border=true&border_radius=10" alt="GitHub contributions — total contributions and streaks" loading="lazy" class="gh-streak">
+        </div>
+        <a href="https://github.com/ahmedsadiqsheikh" class="btn-out gh-cta" target="_blank"><i class="fab fa-github"></i> View GitHub Profile</a>
+      </div>
+
+      <!-- Right: top languages (computed live) -->
+      <div class="gh-langs fade-up">
+        <div class="gh-langs-head">
+          <h3>Top Languages</h3>
+          <span class="gh-langs-live"><span class="gh-dot"></span> Live from GitHub</span>
+        </div>
+        <div id="ghLangs" class="gh-lang-list">
+          <div class="gh-lang-loading">Loading language stats…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="container">
+    <div class="sec-header fade-up">
+      <span class="sec-tag">// My Journey</span>
+      <h2 class="sec-h">Experience & <span>Education</span></h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="exp-grid">
+      <div class="fade-up">
+        <div class="exp-col-title"><i class="fas fa-briefcase"></i> Work Experience</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <span class="tl-date">2023 – Present</span>
+            <div class="tl-title">Full Stack Developer</div>
+            <div class="tl-place">Freelance / Remote</div>
+            <div class="tl-desc">Building custom web applications, WordPress sites, and e-commerce solutions for clients. Focused on clean code, SEO optimization, and responsive design.</div>
+            <div class="tl-tags"><span class="tl-tag">PHP</span><span class="tl-tag">WordPress</span><span class="tl-tag">MySQL</span><span class="tl-tag">SEO</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <span class="tl-date">2022 – 2023</span>
+            <div class="tl-title">Web Developer Intern</div>
+            <div class="tl-place">Local Agency, Pakistan</div>
+            <div class="tl-desc">Worked on frontend development projects using HTML, CSS, JavaScript and Bootstrap. Assisted in WordPress theme customization and client projects.</div>
+            <div class="tl-tags"><span class="tl-tag">HTML</span><span class="tl-tag">CSS</span><span class="tl-tag">Bootstrap</span><span class="tl-tag">jQuery</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <div class="exp-col-title"><i class="fas fa-graduation-cap"></i> Education</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <span class="tl-date">2022 – 2026</span>
+            <div class="tl-title">Intermediate in  Computer Science</div>
+            <div class="tl-place">Jinnah College</div>
+            <div class="tl-desc">Studying computer science with focus on web development, databases, and software engineering principles.</div>
+            <div class="tl-tags"><span class="tl-tag">CS</span><span class="tl-tag">Programming</span><span class="tl-tag">Databases</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <span class="tl-date">2024</span>
+            <div class="tl-title">Web Development Certification</div>
+            <div class="tl-place">Online / Self-Paced</div>
+            <div class="tl-desc">Completed advanced PHP, MySQL and WordPress development certification with hands-on projects.</div>
+            <div class="tl-tags"><span class="tl-tag">PHP</span><span class="tl-tag">MySQL</span><span class="tl-tag">WordPress</span></div>
+          </div>
+        </div>
+
+        <div class="mt-30">
+          <a href="#achievements" class="btn-out"><i class="fas fa-trophy"></i> View All Achievements</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="section">
+  <div class="container">
+    <div class="sec-header center fade-up">
+      <span class="sec-tag">// My Achievements</span>
+      <h2 class="sec-h">Milestones &amp; <span>Recognition</span></h2>
+      <p class="sec-sub">Proof beyond certificates — real projects, live contributions, and recognition from instructors, classmates and clients.</p>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="ach-grid">
+
+      <!-- 1: Top Projects (wide) -->
+      <div class="ach-card ach-wide fade-up">
+        <div class="ach-ico"><i class="fas fa-trophy"></i></div>
+        <span class="ach-badge">🏆 Top Projects</span>
+        <h3 class="ach-title">20+ Projects Delivered End-to-End</h3>
+        <p class="ach-desc">From a production-grade PHP &amp; MySQL e-commerce platform to pixel-perfect UI clones — every build ships with clean code, real backend logic and a working admin experience.</p>
+        <div class="ach-stats">
+          <div class="ach-stat"><span>20+</span>Projects Delivered</div>
+          <div class="ach-stat"><span>15+</span>E-Commerce Modules</div>
+          <div class="ach-stat"><span>22</span>Admin Pages</div>
+        </div>
+        <div class="ach-tags"><span class="ach-tag">PHP</span><span class="ach-tag">MySQL</span><span class="ach-tag">Laravel</span><span class="ach-tag">WordPress</span></div>
+      </div>
+
+      <!-- 2: GitHub Contributions -->
+      <div class="ach-card fade-up">
+        <div class="ach-ico"><i class="fab fa-github"></i></div>
+        <span class="ach-badge">🏆 GitHub Contributions</span>
+        <h3 class="ach-title">Active &amp; Consistent on GitHub</h3>
+        <p class="ach-desc">Public repositories, open-source commits and GitHub Achievement Badges earned through consistent contributions. Live stats are shown in the GitHub section.</p>
+        <a href="https://github.com/ahmedsadiqsheikh" target="_blank" class="ach-link"><i class="fab fa-github"></i> View Profile</a>
+      </div>
+
+      <!-- 3: Hackathons & Showcases -->
+      <div class="ach-card fade-up">
+        <div class="ach-ico"><i class="fas fa-code-branch"></i></div>
+        <span class="ach-badge">🏆 Hackathons &amp; Showcases</span>
+        <h3 class="ach-title">Campus Project Showcases</h3>
+        <p class="ach-desc">Built and presented complete working applications at Aptech — final projects consistently went beyond class requirements, from PHP logic to database design.</p>
+        <div class="ach-tags"><span class="ach-tag">Aptech</span><span class="ach-tag">Team Projects</span></div>
+      </div>
+
+      <!-- 4: College Achievements -->
+      <div class="ach-card fade-up">
+        <div class="ach-ico"><i class="fas fa-graduation-cap"></i></div>
+        <span class="ach-badge">🏆 College Achievements</span>
+        <h3 class="ach-title">Recognized by Instructors</h3>
+        <p class="ach-desc">Praised for consistency, work ethic and problem-solving by Aptech instructors. Intermediate in Computer Science — Jinnah College (2022–2026).</p>
+        <div class="ach-tags"><span class="ach-tag">Jinnah College</span><span class="ach-tag">Computer Science</span></div>
+      </div>
+
+      <!-- 5: Open Source & Certifications -->
+      <div class="ach-card fade-up">
+        <div class="ach-ico"><i class="fas fa-code"></i></div>
+        <span class="ach-badge">🏆 Open Source &amp; Certs</span>
+        <h3 class="ach-title">Certified &amp; Open-Source Ready</h3>
+        <p class="ach-desc">GitHub Achievement Badges, Web Development Certification (PHP, MySQL, WordPress) and SEO Certification — Google Analytics &amp; Search Console.</p>
+        <div class="ach-tags"><span class="ach-tag">SEO</span><span class="ach-tag">WordPress</span><span class="ach-tag">Web Dev</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="sec-header center fade-up">
+      <span class="sec-tag">// Testimonials</span>
+      <h2 class="sec-h">What People <span>Say</span></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">I taught Ahmed during his web development course at Aptech, and his consistency stood out from day one. He never just memorized — he applied every concept to real projects, from PHP logic to database design. One of the most dedicated students I've taught, with strong problem-solving instincts.</div>
+        <div class="testi-person">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Sir Moiz</div>
+            <div class="testi-role">Web Development Instructor, Aptech</div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Ahmed's final projects were always a step ahead of the class requirements. He built complete, working applications — not just exercises — and was always helping classmates debug their code. His work ethic and curiosity will take him far in this field.</div>
+        <div class="testi-person">
+          <div class="testi-avatar">U</div>
+          <div>
+            <div class="testi-name">Sir Usama</div>
+            <div class="testi-role">Instructor &amp; Project Supervisor, Aptech</div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Ahmed and I studied together at Aptech, and he was the one everyone came to when a project wasn't working. He explains complex things simply and never hesitates to share what he knows. Genuinely one of the most helpful people I know.</div>
+        <div class="testi-person">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Abdul Samad</div>
+            <div class="testi-role">Classmate &amp; Friend, Aptech</div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">From our first group project, Ahmed was the one who took responsibility — he'd stay up late fixing CSS issues and making sure everything was pixel-perfect. He's the reason our team projects always looked professional.</div>
+        <div class="testi-person">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Shayan Chippa</div>
+            <div class="testi-role">Friend &amp; Project Teammate</div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Ahmed doesn't just write code, he thinks about the user. Whenever we worked on UI together he'd point out design details none of us noticed. He has a real eye for clean, modern interfaces.</div>
+        <div class="testi-person">
+          <div class="testi-avatar">H</div>
+          <div>
+            <div class="testi-name">Abdul Hadi</div>
+            <div class="testi-role">Friend</div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">I've watched Ahmed grow from learning basic HTML to building full e-commerce platforms. What impresses me most is how he keeps improving — every project of his is better than the last.</div>
+        <div class="testi-person">
+          <div class="testi-avatar">H</div>
+          <div>
+            <div class="testi-name">Hassan Chippa</div>
+            <div class="testi-role">Friend</div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up testi-wide">
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Working with Ahmed on projects is effortless. He communicates clearly, meets deadlines, and his code is always clean and organized. I'd trust him with any project, any time.</div>
+        <div class="testi-person">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Ahmed Raza</div>
+            <div class="testi-role">Friend &amp; Collaborator</div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" class="section">
+  <div class="container">
+    <div class="sec-header center fade-up">
+      <span class="sec-tag">// Blog</span>
+      <h2 class="sec-h">Insights &amp; <span>Articles</span></h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="blog-grid">
+
+      <a href="blog/laravel-tips.html" class="blog-card blog-featured fade-up">
+        <div class="blog-card-top">
+          <div class="blog-ico"><i class="devicon-laravel-plain colored"></i></div>
+          <span class="blog-cat">Featured · Laravel</span>
+        </div>
+        <h3 class="blog-title">5 Laravel Tips Every Beginner Should Know</h3>
+        <p class="blog-excerpt">Eloquent scopes, route model binding, queues, Form Requests and Tinker — the habits that make your Laravel code cleaner and faster.</p>
+        <div class="blog-meta">
+          <span><i class="fas fa-clock"></i> 5 min read</span>
+          <span><i class="fas fa-calendar"></i> Aug 2026</span>
+        </div>
+        <span class="blog-link">Read Article <i class="fas fa-arrow-right"></i></span>
+      </a>
+
+      <a href="blog/php-authentication.html" class="blog-card fade-up">
+        <span class="blog-num" aria-hidden="true">01</span>
+        <div class="blog-card-top">
+          <div class="blog-ico"><i class="devicon-php-plain colored"></i></div>
+          <span class="blog-cat">PHP</span>
+        </div>
+        <h3 class="blog-title">Build Secure PHP Authentication from Scratch</h3>
+        <p class="blog-excerpt">password_hash, PDO prepared statements, session regeneration and CSRF tokens — the security practices that actually matter.</p>
+        <div class="blog-meta">
+          <span><i class="fas fa-clock"></i> 6 min read</span>
+          <span><i class="fas fa-calendar"></i> Aug 2026</span>
+        </div>
+        <span class="blog-link">Read Article <i class="fas fa-arrow-right"></i></span>
+      </a>
+
+      <a href="blog/bootstrap-tricks.html" class="blog-card fade-up">
+        <span class="blog-num" aria-hidden="true">02</span>
+        <div class="blog-card-top">
+          <div class="blog-ico"><i class="devicon-bootstrap-plain colored"></i></div>
+          <span class="blog-cat">Frontend</span>
+        </div>
+        <h3 class="blog-title">10 Bootstrap Tricks to Speed Up Your Workflow</h3>
+        <p class="blog-excerpt">Utility classes, flexbox centering, CSS variables, offcanvas and breakpoints — write less CSS and ship faster.</p>
+        <div class="blog-meta">
+          <span><i class="fas fa-clock"></i> 5 min read</span>
+          <span><i class="fas fa-calendar"></i> Aug 2026</span>
+        </div>
+        <span class="blog-link">Read Article <i class="fas fa-arrow-right"></i></span>
+      </a>
+
+      <a href="blog/mysql-optimization.html" class="blog-card fade-up">
+        <span class="blog-num" aria-hidden="true">03</span>
+        <div class="blog-card-top">
+          <div class="blog-ico"><i class="devicon-mysql-original colored"></i></div>
+          <span class="blog-cat">MySQL</span>
+        </div>
+        <h3 class="blog-title">MySQL Query Optimization for Faster Websites</h3>
+        <p class="blog-excerpt">Indexing, EXPLAIN, avoiding SELECT *, keyset pagination and the slow query log — fix the queries that hurt the most.</p>
+        <div class="blog-meta">
+          <span><i class="fas fa-clock"></i> 6 min read</span>
+          <span><i class="fas fa-calendar"></i> Aug 2026</span>
+        </div>
+        <span class="blog-link">Read Article <i class="fas fa-arrow-right"></i></span>
+      </a>
+
+      <a href="blog/wordpress-speed.html" class="blog-card fade-up">
+        <span class="blog-num" aria-hidden="true">04</span>
+        <div class="blog-card-top">
+          <div class="blog-ico"><i class="devicon-wordpress-plain colored"></i></div>
+          <span class="blog-cat">WordPress</span>
+        </div>
+        <h3 class="blog-title">WordPress Speed Optimization Checklist</h3>
+        <p class="blog-excerpt">Caching, WebP images, minification, CDN, plugin audits and database cleanup — the exact steps I run on every site.</p>
+        <div class="blog-meta">
+          <span><i class="fas fa-clock"></i> 5 min read</span>
+          <span><i class="fas fa-calendar"></i> Aug 2026</span>
+        </div>
+        <span class="blog-link">Read Article <i class="fas fa-arrow-right"></i></span>
+      </a>
+
+      <a href="blog/javascript-es6.html" class="blog-card fade-up">
+        <span class="blog-num" aria-hidden="true">05</span>
+        <div class="blog-card-top">
+          <div class="blog-ico"><i class="devicon-javascript-plain colored"></i></div>
+          <span class="blog-cat">JavaScript</span>
+        </div>
+        <h3 class="blog-title">Modern JavaScript: ES6+ Features That Clean Up Your Code</h3>
+        <p class="blog-excerpt">Arrow functions, destructuring, async/await, optional chaining and array shortcuts with real-world examples.</p>
+        <div class="blog-meta">
+          <span><i class="fas fa-clock"></i> 5 min read</span>
+          <span><i class="fas fa-calendar"></i> Aug 2026</span>
+        </div>
+        <span class="blog-link">Read Article <i class="fas fa-arrow-right"></i></span>
+      </a>
+
+    </div>
+
+    <div class="blog-cta fade-up">
+      <a href="blog/laravel-tips.html" class="btn-out"><i class="fas fa-book-open"></i> View All Articles</a>
+      <span class="blog-cta-note"><i class="fas fa-feather-alt"></i> New posts every month — PHP, Laravel, MySQL &amp; WordPress</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="sec-header fade-up">
+      <span class="sec-tag">// Contact</span>
+      <h2 class="sec-h">Let's Work <span>Together</span></h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="contact-info">
+          <h3>Get In Touch</h3>
+          <p>Have a project in mind? Whether it's a new website, WordPress site, or a full web application — I'd love to hear about it. Let's build something amazing!</p>
+          <div class="ci-items">
+            <div class="ci-item">
+              <div class="ci-ico"><i class="fab fa-whatsapp"></i></div>
+              <div><div class="ci-label">WhatsApp</div><div class="ci-val"><a href="https://wa.me/923418042575" target="_blank">+92 341 8042575</a></div></div>
+            </div>
+            <div class="ci-item">
+              <div class="ci-ico"><i class="fab fa-linkedin"></i></div>
+              <div><div class="ci-label">LinkedIn</div><div class="ci-val"><a href="https://www.linkedin.com/in/ahmedsheikhdev/" target="_blank">linkedin.com/in/ahmedsheikhdev</a></div></div>
+            </div>
+            <div class="ci-item">
+              <div class="ci-ico"><i class="fab fa-github"></i></div>
+              <div><div class="ci-label">GitHub</div><div class="ci-val"><a href="https://github.com/ahmedsadiqsheikh" target="_blank">github.com/ahmedsadiqsheikh</a></div></div>
+            </div>
+            <div class="ci-item">
+              <div class="ci-ico"><i class="fas fa-envelope"></i></div>
+              <div><div class="ci-label">Email</div><div class="ci-val"><a href="mailto:ahmedsadiq2505b@aptechsite.net">ahmedsadiq2505b@aptechsite.net</a></div></div>
+            </div>
+            <div class="ci-item">
+              <div class="ci-ico"><i class="fas fa-map-marker-alt"></i></div>
+              <div><div class="ci-label">Location</div><div class="ci-val">Pakistan · Available Worldwide</div></div>
+            </div>
+          </div>
+          <div class="cta-avail">
+            <i class="fas fa-briefcase"></i>
+            <p><strong>Available</strong> for internships, freelance work, and full-time opportunities.</p>
+          </div>
+          <div class="contact-socials">
+            <a href="https://www.linkedin.com/in/ahmedsheikhdev/" target="_blank" class="cs-link" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+            <a href="https://github.com/ahmedsadiqsheikh" target="_blank" class="cs-link" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="https://wa.me/923418042575" target="_blank" class="cs-link" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+            <a href="mailto:ahmedsadiq2505b@aptechsite.net" class="cs-link" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <div class="contact-form-wrap">
+          <div id="contactAlert" class="hidden" role="status" aria-live="polite"></div>
+          <form id="cForm" novalidate action="contact.php" method="POST">
+            <!-- Honeypot (anti-spam — humans never see this field) -->
+            <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+            <!-- Time-trap (anti-spam — stamped by JS on page load; instant bots get rejected server-side) -->
+            <input type="hidden" name="cf_ts" id="cfTs" value="">
+            <div class="cf-row">
+              <div class="cf-group">
+                <label class="cf-label" for="cf-name">Your Name *</label>
+                <input type="text" class="cf-input" id="cf-name" name="name" placeholder="Name" autocomplete="name" required>
+              </div>
+              <div class="cf-group">
+                <label class="cf-label" for="cf-email">Email *</label>
+                <input type="email" class="cf-input" id="cf-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="cf-group">
+              <label class="cf-label" for="cf-subject">Subject *</label>
+              <input type="text" class="cf-input" id="cf-subject" name="subject" placeholder="Project Inquiry" autocomplete="off" required>
+            </div>
+            <div class="cf-group">
+              <label class="cf-label" for="cf-message">Message *</label>
+              <textarea class="cf-input" id="cf-message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+            </div>
+            <button type="submit" class="btn-prim btn-block" id="cfBtn">
+              <span id="cfBtnText"><i class="fas fa-paper-plane"></i> Send Message</span>
+              <span id="cfBtnLoad" class="hidden"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- RESUME PREVIEW MODAL -->
+<div class="resume-modal" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle" hidden>
+  <div class="rm-backdrop" data-rm-close></div>
+  <div class="rm-card">
+    <div class="rm-head">
+      <span class="rm-title" id="rmTitle"><i class="fas fa-file-pdf"></i> Resume Preview — Ahmed Sheikh</span>
+      <button type="button" class="rm-close" data-rm-close aria-label="Close resume preview"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="rm-body">
+      <iframe data-src="assets/resume.pdf" title="Ahmed Sheikh resume PDF preview"></iframe>
+    </div>
+    <div class="rm-foot">
+      <button type="button" class="btn-out btn-preview" data-rm-close><i class="fas fa-arrow-left"></i> Back</button>
+      <a href="assets/resume.pdf" class="btn-prim" download><i class="fas fa-download"></i> Download PDF</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Brand + Social -->
+      <div class="footer-col footer-brand">
+        <a href="#home" class="nav-logo footer-logo" aria-label="Back to top — Ahmed Sheikh">
+          <span class="logo-a">A</span><span class="logo-s">S</span>
+          <span class="logo-dot"></span>
+        </a>
+        <p class="footer-tagline">Full Stack Laravel Developer building secure, scalable applications with modern UI and clean architecture.</p>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/in/ahmed-sheikh-249216371/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+          <a href="https://github.com/ahmedsadiqsheikh" target="_blank" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+          <a href="https://wa.me/923418042575" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+          <a href="mailto:ahmedsadiqsheikh@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4 class="footer-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Availability + Location -->
+      <div class="footer-col">
+        <h4 class="footer-title">Availability</h4>
+        <ul class="footer-info">
+          <li><i class="fas fa-circle dot-green" aria-hidden="true"></i> Available for freelance &amp; full-time</li>
+          <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Pakistan — Remote-Ready</li>
+          <li><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+923418042575">+92 341 8042575</a></li>
+          <li><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:ahmedsadiqsheikh@gmail.com">ahmedsadiqsheikh@gmail.com</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p>© <span id="fyear"></span> <span>Ahmed Sheikh</span> — Crafted with <i class="fas fa-heart ico-red"></i> &amp; <i class="fas fa-coffee ico-amber"></i> in Pakistan</p>
+      <a href="#home" class="footer-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to Top</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<!-- SCROLL PERCENTAGE PILL -->
+<div class="sp-pill" id="spPill" role="status" aria-live="off"><span id="spPct">0</span>%</div>
+
+<!-- BACK TO TOP (with reading progress ring) -->
+<div class="backtop-wrap" id="backTopWrap">
+  <div class="bt-ring" id="btRing" aria-hidden="true"></div>
+  <button id="backTop" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+</div>
+
+<!-- Three.js for Globe -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+<script src="assets/js/script.min.js"></script>
+</body>
+</html>

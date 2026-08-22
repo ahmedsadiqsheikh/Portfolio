@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="D9YRXNW8zCNwxHyCMC9lk7lIWLMv17l-eLsnYuUcq7g" />
+  <link rel="stylesheet" href="bootstrap-5.0.2-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/colors.css">
+<link rel="stylesheet" href="css/buttons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="(prefers-reduced-motion: no-preference)">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=optional" rel="stylesheet" media="(prefers-reduced-motion: reduce)">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/aos-custom.css">
+  <link rel="stylesheet" href="css/micro-animations.css">
+  <title>PETBOT — Premium PET Packaging E-Commerce Store</title>
+  <meta name="description" content="PETBOT — Premium PET packaging e-commerce store. Responsive storefront with cart, wishlist, admin panel. Built with vanilla HTML, CSS & JS.">
+  <meta name="keywords" content="e-commerce, PET bottles, web development, responsive design, vanilla JavaScript, UI/UX, packaging">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Ahmed Sadiq Sheikh">
+  <link rel="canonical" href="https://ahmedsadiqsheikh.github.io/Petbot/">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PETBOT">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="PETBOT — Premium PET Packaging E-Commerce Store">
+  <meta property="og:description" content="A complete responsive e-commerce storefront — built with vanilla HTML, CSS & JavaScript. Cart, wishlist, admin panel, and more.">
+  <meta property="og:url" content="https://ahmedsadiqsheikh.github.io/Petbot/">
+  <meta property="og:image" content="https://ahmedsadiqsheikh.github.io/Petbot/og-image.png">
+  <meta property="og:image:alt" content="PETBOT E-Commerce Store">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PETBOT — Premium PET Packaging E-Commerce Store">
+  <meta name="twitter:description" content="A complete responsive e-commerce storefront — built with vanilla HTML, CSS & JavaScript.">
+  <meta name="twitter:image" content="https://ahmedsadiqsheikh.github.io/Petbot/og-image.png">
+  <meta name="twitter:image:alt" content="PETBOT E-Commerce Store">
+</head>
+<body>
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <span class="preloader-spinner" aria-hidden="true"></span>
+      <span class="preloader-title">PETBOT</span>
+      <span class="preloader-text" role="status">Loading<span class="preloader-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <nav class="navbar navbar-expand-lg  bg-light">
+    <div class="container-fluid">
+      <i class="bi bi-list" id="toggleBtn"></i>
+      <a class="navbar-brand" href="index.html"><img src="images_src/logo/logo1.webp" width="100" height="100" alt=""></a>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav  mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="gallery.html">Gallery</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link" role="button" data-bs-toggle="dropdown" aria-expanded="false" tabindex="0">
+              Products 
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="bottles.html">Bottles</a></li>
+              <li><a class="dropdown-item" href="jar.html">Jars</a></li>
+              <li><a class="dropdown-item" href="glass.html">Cup</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" aria-disabled="true" href="contact.html">Contact</a>
+        <li><a href="signup.html" class="btn text-light reg-btn btn-success fw-bold ms-3 mt-2">Register</a></li>
+          </li>
+        </ul> 
+      </div>
+      <a href="cart.html" class="cart-nav-link" aria-label="Cart"><i class="bi bi-cart3"></i><span class="cart-count">0</span></a>
+      <a href="wishlist.html" class="wishlist-nav-link" aria-label="Wishlist"><i class="bi bi-heart"></i><span class="wishlist-count">0</span></a>
+      <i class="bi bi-search search-glass bi-rotate-90" onclick="openSearch()"></i>
+    </div>
+    
+<!-- Search Slide Panel -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+        <button class="close-search bg-success" onclick="closeSearch()">
+            <i class="bi bi-x-lg text-light"></i>
+        </button>
+        <label class="visually-hidden" for="searchInput">Search</label>
+        <input type="text" id="searchInput" name="search" placeholder="Search here..." />
+        <button class="search-btn bg-success">Search</button>
+    </div>
+</div>
+  </nav>
+  <!-- Sidebar -->
+  <div id="sidebar" class="alert alert-light">
+    <!-- Close button -->
+    <i class="bi bi-x-lg" id="sidebarClose"></i>
+    <a href="index.html" class="d-block" aria-label="PETBOT — Home"><img loading="lazy" src="images_src/logo/logo1.webp" width="150" height="150" class="d-block mx-auto" alt="PETBOT"></a>
+    <ul>
+      <li><a class="side-link" href="index.html">Home</a></li>
+      <hr>
+      <li><a class="side-link" href="about.html">About Us</a></li>
+      <hr>
+      <li><a class="side-link" href="gallery.html">Gallery</a></li>
+      <hr>
+      <li><a class="side-link" href="wishlist.html">Wishlist</a></li>
+      <hr>
+      <li><a class="side-link" href="cart.html">Cart</a></li>
+      <hr>
+      <li class="nav-item dropdown">
+        <a class=" dropdown-toggle side-link" role="button" data-bs-toggle="collapse"
+          data-bs-target="#sidebarProducts" aria-expanded="false" tabindex="0">
+          Products
+        </a>
+        <hr>
+        <ul class="collapse bg-light" id="sidebarProducts">
+          <li><a class="side-link" href="bottles.html">Bottles</a></li>
+          <li><a class="side-link" href="jar.html">Jars</a></li>
+          <li><a class="side-link" href="glass.html">Cup</a></li>
+        </ul>
+      </li>
+      <li><a class="side-link" href="contact.html">Contact</a></li>
+         <li><a href="signup.html" class="btn text-light bg-dark fw-bold mt-2">Register</a></li>
+      <hr>
+    </ul>
+  </div>
+  <!-- overlay -->
+  <div id="overlay"></div>
+ <!-- hero carousel start -->
+  <div id="heroCarousel" class="carousel slide hero-carousel carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+    <!--
+      VIDEO BACKGROUND SWAP (optional):
+      To switch from animated images to a background video, drop a .mp4 file into images_src/
+      and replace the <img> in any slide with:
+      <video class="d-block" autoplay muted loop playsinline poster="images_src/header.webp">
+        <source src="images_src/your-video.mp4" type="video/mp4">
+      </video>
+    -->
+
+    <!-- prev / next arrows -->
+    <button class="hero-arrow hero-arrow-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Previous slide">
+      <i class="bi bi-chevron-left" aria-hidden="true"></i>
+    </button>
+    <button class="hero-arrow hero-arrow-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Next slide">
+      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    </button>
+
+    <!-- scroll indicator -->
+    <a href="#why-choose" class="hero-scroll-indicator" aria-label="Scroll to content"></a>
+
+    <!-- custom dots -->
+    <div class="custom-controls" role="tablist" aria-label="Hero slides">
+      <div class="control-dot active" data-bs-target="#heroCarousel" data-bs-slide-to="0" role="tab" aria-label="Go to slide 1"></div>
+      <div class="control-dot" data-bs-target="#heroCarousel" data-bs-slide-to="1" role="tab" aria-label="Go to slide 2"></div>
+      <div class="control-dot" data-bs-target="#heroCarousel" data-bs-slide-to="2" role="tab" aria-label="Go to slide 3"></div>
+    </div>
+
+    <!-- slides -->
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="images_src/header.webp" class="d-block" alt="Eco-friendly PET bottles" width="1200" height="578">
+        <div class="hero-overlay"></div>
+        <div class="hero-caption">
+          <span class="hero-eyebrow">Premium PET Packaging</span>
+          <h1>Eco-Friendly PET Packaging, Designed to Last</h1>
+          <p>Food-grade, shatter-resistant and 100% recyclable &mdash; engineered for durability, designed for the planet.</p>
+          <div class="hero-cta">
+            <a href="#product-cards" class="btn btn-hero-primary">Explore Products</a>
+            <a href="contact.html" class="btn btn-hero-outline">Request a Quote</a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="images_src/header4.webp" class="d-block" alt="Recyclable PET jars and cups" width="1199" height="647">
+        <div class="hero-overlay"></div>
+        <div class="hero-caption">
+          <span class="hero-eyebrow">Sustainable by Design</span>
+          <h2>Recyclable Jars &amp; Cups That Keep Freshness In</h2>
+          <p>Lightweight, airtight and shatter-proof &mdash; preserving freshness while shrinking your environmental footprint.</p>
+          <div class="hero-cta">
+            <a href="#product-cards" class="btn btn-hero-primary">Explore Products</a>
+            <a href="contact.html" class="btn btn-hero-outline">Request a Quote</a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="images_src/header3.webp" class="d-block" alt="PET manufacturing facility" width="735" height="490">
+        <div class="hero-overlay"></div>
+        <div class="hero-caption">
+          <span class="hero-eyebrow">Manufacturing Excellence</span>
+          <h2>Precision PET Manufacturing, From Chip to Shelf</h2>
+          <p>From raw PET chips to finished containers &mdash; precision-engineered on fully digitalized production lines.</p>
+          <div class="hero-cta">
+            <a href="#product-cards" class="btn btn-hero-primary">Explore Products</a>
+            <a href="contact.html" class="btn btn-hero-outline">Request a Quote</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>    <!-- stats counters -->
+  <section class="stats-band">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+        <div class="col-6 col-md-3" data-aos="fade-up">
+          <div class="stat-box">
+            <h3>500+</h3>
+            <p>Happy Customers</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="stat-box">
+            <h3>100+</h3>
+            <p>Products</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="stat-box">
+            <h3>25+</h3>
+            <p>Cities</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="stat-box">
+            <h3>10+</h3>
+            <p>Years</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- why choose us -->
+  <div class="container-fluid" id="why-choose">
+    <span class="sec-eyebrow" data-aos="fade-up">Why PETBOT</span>
+    <h2 class="text-center text-capitalize" data-aos="fade-up">why choose petbot?</h2>
+    <div class="row">
+    <div class="col-12 col-md-6 ">
+      <div class="hero-text" data-aos="fade-right">
+      <h3>PETBOT — Leading PET Packaging Solutions</h3>
+      <p class="">PETBOT specializes in premium, eco-friendly, food-grade PET packaging, offering end-to-end solutions from raw
+        material sourcing to high-quality finished bottles, jars and cups. With a strong commitment to sustainability,
+        PETBOT ensures low carbon emissions and high recyclability, making PET a superior alternative to paper, glass,
+        and metal packaging. Equipped with advanced, digitalized production lines, PETBOT manufactures millions of
+        PET bottles, jars and cups.
+      </p>
+      <a class="text-decoration-none" href="about.html"><button class="btn btn-success btn-lg text-capitalize text-white view-more">view more</button></a>
+      </div>
+    </div>
+ <div class="col-12 col-md-6">
+  <div class="hero-img position-relative" data-aos="zoom-in">
+    <img loading="lazy" src="images_src/hero3.webp" class="hero-img-1" alt="" width="1400" height="2100">
+    <img loading="lazy" src="images_src/hero4.webp" class="hero-img-2" alt="" width="1400" height="933">
+  </div>
+</div>
+    </div>
+    <!-- why choose us feature cards -->
+    <div class="why-features">
+      <div class="why-feature" data-aos="fade-up">
+        <i class="bi bi-shield-check"></i>
+        <h3>Food-Grade Quality</h3>
+        <p>BPA-free, food-safe materials certified for every application.</p>
+      </div>
+      <div class="why-feature" data-aos="fade-up" data-aos-delay="100">
+        <i class="bi bi-recycle"></i>
+        <h3>100% Recyclable</h3>
+        <p>Eco-friendly PET that lowers carbon footprint and supports a circular economy.</p>
+      </div>
+      <div class="why-feature" data-aos="fade-up" data-aos-delay="200">
+        <i class="bi bi-buildings"></i>
+        <h3>Bulk Manufacturing</h3>
+        <p>Digitalized production lines delivering millions of units with precision.</p>
+      </div>
+      <div class="why-feature" data-aos="fade-up" data-aos-delay="300">
+        <i class="bi bi-truck"></i>
+        <h3>Fast Delivery</h3>
+        <p>Reliable supply chain that gets your packaging to you on time, every time.</p>
+      </div>
+    </div>
+  </div>
+  <!-- development of product -->
+  <section id="section" class="text-center">
+    <div class="container-fluid">
+      <span class="sec-eyebrow" data-aos="fade-up">From Chip to Shelf</span>
+      <h2 class="text-capitalize" data-aos="fade-up">The path to sustainable development of PET</h2>
+      <div class="path-row">
+        <div class="circle-box" data-aos="fade-up">
+          <img loading="lazy" src="images_src/petchip.avif" alt="PET Chips" width="550" height="550">
+          <p class="title">PET Chips</p>
+        </div>
+        <div class="arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
+        <div class="circle-box" data-aos="fade-up" data-aos-delay="100">
+          <img loading="lazy" src="images_src/petsheet.webp" alt="PET Sheet" width="500" height="500">
+          <p class="title">PET Sheet</p>
+        </div>
+        <div class="arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
+        <div class="circle-box" data-aos="fade-up" data-aos-delay="200">
+          <img loading="lazy" src="images_src/petcontainer.webp" alt="PET Container" width="612" height="408">
+          <p class="title">PET Container</p>
+        </div>
+        <div class="arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
+        <div class="circle-box" data-aos="fade-up" data-aos-delay="300">
+          <img loading="lazy" src="images_src/petfibr.avif" alt="Fiber" width="1200" height="630">
+          <p class="title">Fiber</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- our product -->
+  <div class="section1 text-center">
+    <span class="sec-eyebrow" data-aos="fade-up">Shop Our Range</span>
+    <h2 data-aos="fade-up">our product</h2>
+  </div>
+  <div id="product-cards" class="container contain_card ">
+    <div id="card_display" class="row g-3">
+  </div>
+  </div>    <!-- client feedback -->
+       <div class="container text-center" id="reviews-section">
+        <h2 class="section-title" data-aos="fade-up">Client Feedback</h2>
+        <div class="reviews-box" data-aos="fade-up" data-aos-delay="150">
+            <div class="reviews-wrapper">
+                <div class="review">
+                    <div class="review-author">
+                        <span class="review-avatar" aria-hidden="true">PB</span>
+                        <div>
+                            <h3>Packaging Buyer</h3>
+                        </div>
+                    </div>
+                    <p class="review-content">"Great quality pet cups and jars at reasonable prices, and the material is fully recyclable."</p>
+                    <div class="rating">
+                        <span>⭐⭐⭐⭐⭐</span>
+                    </div>
+                </div>
+
+                <div class="review">
+                    <div class="review-author">
+                        <span class="review-avatar" aria-hidden="true">BM</span>
+                        <div>
+                            <h3>Beverage Brand Manager</h3>
+                        </div>
+                    </div>
+                    <p class="review-content">"Fast bulk turnaround and consistent bottle quality across every batch we order."</p>
+                    <div class="rating">
+                        <span>⭐⭐⭐⭐</span>
+                    </div>
+                </div>
+
+                <div class="review">
+                    <div class="review-author">
+                        <span class="review-avatar" aria-hidden="true">PL</span>
+                        <div>
+                            <h3>B2B Procurement Lead</h3>
+                        </div>
+                    </div>
+                    <p class="review-content">"Custom labeling made the whole private-label process simple and on-schedule."
+                    </p>
+                    <div class="rating">
+                        <span>⭐⭐⭐⭐⭐</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Review submission form -->
+        <div class="submit-review" data-aos="fade-up">
+            <h3>Submit Your Review</h3>
+            <form>
+                <label class="visually-hidden" for="reviewText">Your review</label>
+                <textarea class="review-text" id="reviewText" name="review" placeholder="Write your review here..." rows="4" required></textarea>
+                <div class="rating-submit">
+                    <label for="rating">Rating: </label>
+                    <select id="rating" required>
+                        <option value="5">⭐⭐⭐⭐⭐</option>
+                        <option value="4">⭐⭐⭐⭐</option>
+                        <option value="3">⭐⭐⭐</option>
+                        <option value="2">⭐⭐</option>
+                        <option value="1">⭐</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit bg-success">Submit Review</button>
+            </form>
+        </div>
+    </div>
+    <!-- industries we serve -->
+    <section class="clients-section">
+      <h2 class="section-title" data-aos="fade-up">Industries We Serve</h2>
+      <div class="clients-strip">
+        <span class="client-chip" data-aos="fade-up"><i class="bi bi-droplet-fill"></i> Beverages</span>
+        <span class="client-chip" data-aos="fade-up" data-aos-delay="50"><i class="bi bi-cup-straw"></i> Dairy &amp; Juices</span>
+        <span class="client-chip" data-aos="fade-up" data-aos-delay="100"><i class="bi bi-egg-fill"></i> Food Storage</span>
+        <span class="client-chip" data-aos="fade-up" data-aos-delay="150"><i class="bi bi-flower1"></i> Personal Care</span>
+        <span class="client-chip" data-aos="fade-up" data-aos-delay="200"><i class="bi bi-box-seam-fill"></i> Household Goods</span>
+        <span class="client-chip" data-aos="fade-up" data-aos-delay="250"><i class="bi bi-capsule"></i> Pharma &amp; Health</span>
+        <span class="client-chip" data-aos="fade-up" data-aos-delay="300"><i class="bi bi-basket2"></i> Cosmetics</span>
+      </div>
+    </section>
+    <!-- brands marquee -->
+    <section class="brands-section">
+      <h2 class="section-title" data-aos="fade-up">Brands We Supply</h2>
+      <div class="brands-track" aria-hidden="false" data-aos="fade-up">
+        <div class="brands-group">
+          <span class="brand-logo">AQUAPURE</span>
+          <span class="brand-logo">FRESHSIP</span>
+          <span class="brand-logo">DAIRYLAND</span>
+          <span class="brand-logo">GREENBEV</span>
+          <span class="brand-logo">PANTRYPLUS</span>
+          <span class="brand-logo">CAREALL</span>
+          <span class="brand-logo">MARKETFRESH</span>
+          <span class="brand-logo">SUNHARVEST</span>
+        </div>
+        <div class="brands-group">
+          <span class="brand-logo">AQUAPURE</span>
+          <span class="brand-logo">FRESHSIP</span>
+          <span class="brand-logo">DAIRYLAND</span>
+          <span class="brand-logo">GREENBEV</span>
+          <span class="brand-logo">PANTRYPLUS</span>
+          <span class="brand-logo">CAREALL</span>
+          <span class="brand-logo">MARKETFRESH</span>
+          <span class="brand-logo">SUNHARVEST</span>
+        </div>
+      </div>
+
+    </section>
+    <!-- faq -->
+    <section class="home-faq">
+      <h2 class="section-title" data-aos="fade-up">Frequently Asked Questions</h2>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What makes PET packaging eco-friendly?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">PET is 100% recyclable and lightweight, which means lower transport emissions and less waste. Our bottles, jars and cups are manufactured to be easily recycled into new products — a true circular economy solution.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Are your products safe for food and beverages?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Yes. All our packaging is made from food-grade, BPA-free PET that meets international safety standards, so it is completely safe for water, juices, oils, dairy and more.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What sizes and customizations do you offer?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">We manufacture bottles, jars and cups in a wide range of sizes — from 150ml to 3000ml. Custom colors, labels and branding are available for bulk and B2B orders.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you offer bulk order discounts?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Yes! Special pricing is available on orders of 10+ units, and corporate gifting / B2B pricing is handled by our support team. Contact us for a custom quote.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How fast is delivery?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Standard delivery takes 5–7 working days. Express delivery is available within 2–3 days. Tracking details are shared via SMS or email once your order is confirmed.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How can I contact customer support?</span>
+          <span class="faq-icon">+</span>
+        </div>          <div class="faq-answer">Our team is available Monday to Saturday, 9 AM to 6 PM. Email us at petbot@gmail.com, reach out on WhatsApp, or use the contact page for instant help.</div>
+      </div>
+    </section>
+    <!-- newsletter -->
+    <section class="newsletter-wrap">
+      <div class="newsletter-box" data-aos="fade-up">
+        <h3><i class="bi bi-envelope-open-fill"></i> Stay in the Loop</h3>
+        <p>Subscribe to our newsletter for new product launches, industry insights and exclusive offers — straight to your inbox.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <label class="visually-hidden" for="newsletterEmail">Enter your email address</label>
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
+          <button type="submit"><i class="bi bi-send-fill"></i> Subscribe</button>
+        </form>
+      </div>
+    </section>
+    <!-- Quick View Modal -->
+  <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content qv-modal">
+        <button type="button" class="btn-close qv-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="row g-0">
+          <div class="col-md-6">
+            <img loading="lazy" id="qv-img" src="" alt="Product" class="qv-img">
+          </div>
+          <div class="col-md-6 qv-info">
+            <span id="qv-category" class="qv-category">Premium PET Packaging</span>
+            <h3 id="qv-title"></h3>
+            <div id="qv-rating" class="qv-rating"></div>
+            <div class="qv-prices">
+              <span id="qv-price" class="price"></span>
+              <span id="qv-old-price" class="duplicate-price"></span>
+              <span id="qv-discount" class="discount-badge"></span>
+            </div>
+            <p id="qv-desc"></p>
+            <div class="qv-actions">
+              <button class="btn qv-add-cart" onclick="addToCartFromQuickView()"><i class="bi bi-cart-plus"></i> Add to Cart</button>
+              <a href="checkout.html" class="btn qv-buy-now">Buy Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toastMsg" class="toast-msg"></div>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- About -->
+      <div class="footer-col footer-about">
+        <a href="index.html" class="d-block" aria-label="PETBOT — Home"><img loading="lazy" src="images_src/logo/logo1.webp" width="110" alt="PETBOT Logo" class="footer-brand-img" height="110"></a>
+        <h2 class="footer-logo">PETBOT</h2>
+        <p class="footer-text">
+          Your trusted partner in premium PET packaging solutions. We craft durable,
+          lightweight and food-grade PET bottles, jars and cups designed to protect
+          your product and elevate your brand.
+        </p>          <div class="footer-contact">
+          <p><i class="bi bi-geo-alt-fill"></i> Baldia Town, Karachi, Pakistan</p>
+          <p><i class="bi bi-telephone-fill"></i> 0316 0260319</p>
+          <p><i class="bi bi-envelope-fill"></i> petbot@gmail.com</p>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+        </ul>
+      </div>
+
+      <!-- Products -->
+      <div class="footer-col">
+        <h3>Products</h3>
+        <ul class="footer-links">
+          <li><a href="bottles.html">Bottles</a></li>
+          <li><a href="jar.html">Jars</a></li>
+          <li><a href="glass.html">Cups &amp; Glasses</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul class="footer-links">
+          <li><a href="about.html">Custom Manufacturing</a></li>
+          <li><a href="about.html">Private Labeling</a></li>
+          <li><a href="contact.html">Bulk Orders</a></li>
+          <li><a href="contact.html">Design Support</a></li>
+          <li><a href="about.html">Fast Delivery</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter + Social -->
+      <div class="footer-col footer-news">
+        <h3>Newsletter</h3>
+        <p class="footer-text">Subscribe for product updates, offers and industry news.</p>
+        <form class="footer-newsletter js-newsletter" novalidate>
+          <label class="visually-hidden" for="footerEmail">Email address</label>
+          <input type="email" id="footerEmail" name="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Subscribe"><i class="bi bi-send-fill"></i></button>
+        </form>
+        <span class="news-msg" role="status"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>&copy; 2025 PETBOT Industries. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="about.html">Privacy Policy</a>
+        <span>&bull;</span>
+        <a href="contact.html">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/search.js"></script>
+<script src="js/script.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="js/aos-init.js"></script>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+</body>
+</html>

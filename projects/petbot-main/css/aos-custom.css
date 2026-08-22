@@ -1,0 +1,170 @@
+/* ============================================================
+   PETBOT — AOS custom animations & add-ons
+   Load AFTER aos.css and the page stylesheets so these win.
+   ============================================================ */
+
+/* keep hover box-shadow transitions working on AOS elements */
+[data-aos][data-aos] {
+  transition-property: opacity, transform, box-shadow;
+}
+
+/* ---- calm distances: shorter travel reads premium, not flashy ----
+   AOS fade-up default travels ~100px; content blocks stay at 24-45px. */
+.faq-item[data-aos="fade-up"] {
+  transform: translateY(24px);
+}
+
+.faq-item[data-aos="fade-up"].aos-animate {
+  transform: translateY(0);
+}
+
+/* ---- product cards (bottles / jars / cups pages) ----
+   Scroll-in entrance only — product cards have NO hover motion
+   (focus stays on image, name, price and CTA).            */
+.home-card[data-aos="fade-up"] {
+  transform: translateY(45px);
+  transition-property: opacity, transform;
+}
+
+.home-card[data-aos="fade-up"].aos-animate {
+  transform: translateY(0);
+}
+
+/* why-choose feature cards: keep their subtle hover (neutral border) */
+.why-feature[data-aos="fade-up"].aos-animate:hover {
+  border-color: #cfd8d2;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* section hover effects stay intact after AOS reveals them (order-independent) */
+.story-section[data-aos].aos-animate:hover,
+.mission-section[data-aos].aos-animate:hover {
+  transform: scale(1.005);
+}
+
+.card[data-aos].aos-animate:hover {
+  transform: translateY(-2px);
+}
+
+.faq-item[data-aos].aos-animate:hover {
+  transform: translateY(-1px);
+}
+
+/* cart item rows + order summary keep their subtle hover after AOS reveals
+   them (specificity beats aos.css's .aos-animate reset regardless of
+   stylesheet order) */
+.cart-item[data-aos="fade-up"].aos-animate:hover {
+  border-color: #d7dfda;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.cart-summary[data-aos="fade-left"].aos-animate:hover {
+  border-color: #d7dfda;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* ---- stats counters band ---- */
+.stats-band {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--pb-deep-forest) 0%, var(--pb-forest-mid) 100%);
+  padding: 95px 20px;
+  color: #fff;
+  text-align: center;
+}
+
+/* soft decorative circles — same treatment as the auth brand panel */
+.stats-band::before,
+.stats-band::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.stats-band::before {
+  width: 340px;
+  height: 340px;
+  top: -160px;
+  right: -90px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.stats-band::after {
+  width: 440px;
+  height: 440px;
+  bottom: -240px;
+  left: -150px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stat-box {
+  position: relative;
+}
+/* mint accent bar above each counter */
+.stat-box::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--pb-mint);
+  margin: 0 auto 18px;
+}
+
+.stats-band .stat-box h3 {
+  font-size: 44px; /* top of H2 scale 32–40, boosted for presence */
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-band .stat-box p {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13.5px;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  margin: 0;
+}
+
+/* hairline dividers between the four counters (md and up).
+   Each .stat-box sits inside its own column, so the divider is
+   drawn on the box whose column follows another column. */
+@media (min-width: 768px) {
+  .stats-band .row > * + * .stat-box::after {
+    content: "";
+    position: absolute;
+    left: -13px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 64px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-band {
+    padding: 70px 20px;
+  }
+  .stats-band .stat-box h3 {
+    font-size: 36px;
+  }
+}
+
+/* demo caption on the dark stats band: the global .demo-note color is a
+   muted gray built for light backgrounds, so give it a light tint here */
+.stats-band .demo-note {
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 26px;
+}
+
+/* ---- accessibility: respect reduced-motion preferences ---- */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

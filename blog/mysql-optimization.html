@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MySQL Query Optimization for Faster Websites | Ahmed Sheikh</title>
+  <meta name="description" content="Learn MySQL query optimization: indexes, EXPLAIN, avoiding SELECT *, LIMIT, and schema design tips that make PHP websites dramatically faster.">
+  <link rel="canonical" href="https://ahmedsheikhdev.com/blog/mysql-optimization.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MySQL Query Optimization for Faster Websites | Ahmed Sheikh">
+  <meta property="og:description" content="Learn MySQL query optimization: indexes, EXPLAIN, avoiding SELECT *, LIMIT, and schema design tips that make PHP websites dramatically faster.">
+  <meta property="og:url" content="https://ahmedsheikhdev.com/blog/mysql-optimization.html">
+  <meta property="og:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <meta property="og:site_name" content="Ahmed Sheikh — Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MySQL Query Optimization for Faster Websites | Ahmed Sheikh">
+  <meta name="twitter:description" content="Learn MySQL query optimization: indexes, EXPLAIN, avoiding SELECT *, LIMIT, and schema design tips that make PHP websites dramatically faster.">
+  <meta name="twitter:image" content="https://ahmedsheikhdev.com/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "MySQL Query Optimization for Faster Websites",
+    "description": "Learn MySQL query optimization: indexes, EXPLAIN, avoiding SELECT *, LIMIT, and schema design tips that make PHP websites dramatically faster.",
+    "author": { "@type": "Person", "name": "Ahmed Sheikh", "url": "https://ahmedsheikhdev.com/" },
+    "datePublished": "2026-08-01",
+    "inLanguage": "en",
+    "mainEntityOfPage": "https://ahmedsheikhdev.com/blog/mysql-optimization.html"
+  }
+  </script>
+</head>
+<body>
+
+<nav class="bp-nav">
+  <div class="bp-nav-inner">
+    <a href="../index.html" class="bp-logo">A<span>.</span>S</a>
+    <a href="../index.html#blog" class="bp-back"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+  </div>
+</nav>
+
+<article class="bp-article">
+  <span class="bp-cat">MySQL</span>
+  <h1>MySQL Query Optimization for Faster Websites</h1>
+  <div class="bp-meta">
+    <span><i class="fas fa-user"></i> Ahmed Sheikh</span>
+    <span><i class="fas fa-calendar"></i> Aug 2026</span>
+    <span><i class="fas fa-clock"></i> 6 min read</span>
+  </div>
+
+  <p>A slow database makes a fast frontend useless. The good news: most performance problems come from a handful of mistakes that are easy to fix.</p>
+
+  <h2>1. Index the Columns You Filter On</h2>
+  <p>An index is like a book's table of contents — MySQL can jump straight to matching rows instead of scanning every row:</p>
+<pre><code>-- Slow: scans every row on every query
+SELECT * FROM orders WHERE user_id = 42;
+
+-- Fast: after creating this index
+CREATE INDEX idx_orders_user ON orders(user_id);</code></pre>
+
+  <div class="bp-tip"><strong>Rule of thumb:</strong> index columns used in <code>WHERE</code>, <code>JOIN</code> and <code>ORDER BY</code> — but don't over-index. Every index slows down INSERT/UPDATE slightly.</div>
+
+  <h2>2. Learn to Read EXPLAIN</h2>
+  <p><code>EXPLAIN</code> shows exactly how MySQL will run your query. It's the first thing to check when something is slow:</p>
+<pre><code>EXPLAIN SELECT * FROM orders WHERE user_id = 42;</code></pre>
+  <table>
+    <tr><th>Column</th><th>What to look for</th></tr>
+    <tr><td>type</td><td><code>ALL</code> = full table scan (bad) vs <code>ref</code>/<code>range</code> (good)</td></tr>
+    <tr><td>key</td><td>Which index was used; <code>NULL</code> means no index</td></tr>
+    <tr><td>rows</td><td>How many rows MySQL estimates it must check</td></tr>
+  </table>
+
+  <h2>3. Stop Using SELECT *</h2>
+  <p>Fetching columns you never use wastes memory and bandwidth — especially with large <code>TEXT</code>/<code>BLOB</code> fields:</p>
+<pre><code>-- Instead of:
+SELECT * FROM products;
+
+-- Ask for only what you need:
+SELECT id, name, price FROM products;</code></pre>
+
+  <h2>4. Always LIMIT Long Queries</h2>
+<pre><code>-- Never do this on a big table
+SELECT * FROM posts ORDER BY created_at DESC;
+
+-- Cap the result set
+SELECT id, title FROM posts ORDER BY created_at DESC LIMIT 20;</code></pre>
+
+  <h2>5. Paginate Correctly</h2>
+  <p><code>OFFSET</code> gets slower as pages grow because MySQL still reads the skipped rows:</p>
+<pre><code>-- Slow at page 1000
+SELECT * FROM posts ORDER BY id LIMIT 20 OFFSET 19980;
+
+-- Faster: keyset pagination
+SELECT * FROM posts WHERE id &lt; 19980 ORDER BY id DESC LIMIT 20;</code></pre>
+
+  <h2>6. Normalize — but Not Fanatically</h2>
+  <ul>
+    <li>Split data into logical tables (users, orders, order_items) to avoid duplication.</li>
+    <li>Use <code>JOIN</code>s to recombine — that's what indexes are for.</li>
+    <li>For read-heavy report pages, a <em>denormalized</em> summary table is sometimes faster. Measure first.</li>
+  </ul>
+
+  <h2>7. Add a Composite Index for Multi-Column Filters</h2>
+<pre><code>-- For: WHERE status = 'active' AND category = 'shoes'
+CREATE INDEX idx_products_cat_status ON products(category, status);</code></pre>
+  <p>Column order matters — put the most selective column first.</p>
+
+  <h2>8. Turn On the Slow Query Log</h2>
+<pre><code>SET GLOBAL slow_query_log = ON;
+SET GLOBAL long_query_time = 1;  -- logs queries slower than 1s</code></pre>
+  <p>Your slowest queries find themselves. Fix those first — they cause the most damage.</p>
+
+  <div class="bp-tip"><strong>Pro tip:</strong> in Laravel, enable query logging while debugging — <code>DB::enableQueryLog()</code> then <code>DB::getQueryLog()</code> — and look for N+1 queries (running the same query inside a loop).</div>
+
+  <div class="bp-next">
+    <a href="php-authentication.html"><i class="fas fa-arrow-left"></i> Prev: PHP Authentication</a>
+    <a href="wordpress-speed.html">Next: WordPress Speed <i class="fas fa-arrow-right"></i></a>
+  </div>
+</article>
+
+<footer class="bp-footer">
+  <p>© <span id="y"></span> <a href="../index.html">Ahmed Sheikh</a> — Full Stack Laravel Developer</p>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

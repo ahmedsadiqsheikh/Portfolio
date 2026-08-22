@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — PETBOT Admin</title>
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="(prefers-reduced-motion: no-preference)">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet" media="(prefers-reduced-motion: reduce)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/colors.css">
+<link rel="stylesheet" href="../css/buttons.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="../css/typography.css">
+</head>
+<body data-page="dashboard">
+
+  <aside class="pb-sidebar" id="pbSidebar"></aside>
+  <div class="pb-sidebar-overlay" id="pbSidebarOverlay"></div>
+  <header class="pb-topbar" id="pbTopbar"></header>
+
+  <main class="pb-content">
+    <div class="pb-page-head">
+      <div>
+        <div class="pb-crumb">Dashboard</div>
+        <h1>Welcome back, <span id="dashAdminName">Admin</span></h1>
+      </div>
+      <div class="pb-page-actions">
+        <button class="pb-btn pb-btn-light" onclick="PB.goto('products.html')"><i class="bi bi-box-seam"></i> Manage Products</button>
+        <button class="pb-btn pb-btn-primary" onclick="PB.goto('add-product.html')"><i class="bi bi-plus-lg"></i> Add Product</button>
+      </div>
+    </div>
+
+    <div class="pb-stats" id="statCards"></div>
+
+    <div class="pb-chart-grid">
+      <div class="pb-card">
+        <div class="pb-card-head">
+          <div><h2>Sales Overview</h2><div class="pb-card-sub">Revenue — last 6 months</div></div>
+          <div id="salesSummary" class="pb-muted" style="font-size:12.5px"></div>
+        </div>
+        <div class="pb-card-body pb-chart-box" id="salesChart"></div>
+      </div>
+      <div class="pb-card">
+        <div class="pb-card-head"><h2>Order Status</h2></div>
+        <div class="pb-card-body pb-chart-box" id="statusDonut" style="display:flex;justify-content:center"></div>
+        <div class="pb-chart-legend" id="donutLegend" style="padding:0 20px 18px"></div>
+      </div>
+    </div>
+
+    <div class="pb-card" style="margin-bottom:24px">
+      <div class="pb-card-head">
+        <div><h2>Stock Alerts</h2><div class="pb-card-sub">Products &amp; sizes running low</div></div>
+        <a href="products.html" style="font-size:13px;font-weight:600">View products</a>
+      </div>
+      <div class="pb-card-body" id="stockAlerts"></div>
+    </div>
+
+    <div class="pb-grid-2">
+      <div class="pb-card">
+        <div class="pb-card-head">
+          <div><h2>Recent Orders</h2><div class="pb-card-sub">Latest 5 placed orders</div></div>
+          <a href="orders.html" style="font-size:13px;font-weight:600">View all</a>
+        </div>
+        <div id="recentOrders"></div>
+      </div>
+      <div class="pb-card">
+        <div class="pb-card-head">
+          <div><h2>Top Products</h2><div class="pb-card-sub">By revenue</div></div>
+        </div>
+        <div class="pb-card-body"><div class="pb-top-list" id="topProducts"></div></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="pb-login-gate" id="pbLoginGate"></div>
+  <div class="pb-toasts" id="pbToasts"></div>
+  <div id="pbModals"></div>
+
+  <script src="../config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

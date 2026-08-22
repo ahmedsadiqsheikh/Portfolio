@@ -1,0 +1,83 @@
+# ═══════════════════════════════════════════════════════════
+# Javeria Store — Performance Headers
+# Enables gzip compression + long-lived browser caching for assets
+# ═══════════════════════════════════════════════════════════
+
+# ── Gzip / Deflate compression ──
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json
+    AddOutputFilterByType DEFLATE application/xml image/svg+xml
+</IfModule>
+
+# ── Browser caching (Cache-Control / Expires) ──
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    # Static assets — cache aggressively (fingerprinted by filename changes)
+    ExpiresByType text/css              "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/svg+xml          "access plus 1 month"
+    ExpiresByType image/jpeg             "access plus 6 months"
+    ExpiresByType image/png              "access plus 6 months"
+    ExpiresByType image/webp             "access plus 6 months"
+    ExpiresByType image/gif              "access plus 6 months"
+    ExpiresByType image/x-icon           "access plus 1 year"
+    ExpiresByType font/woff2             "access plus 1 year"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+
+    # HTML — revalidate each request (content changes frequently)
+    ExpiresByType text/html              "access plus 0 seconds"
+</IfModule>
+
+# ── Extra caching headers for assets ──
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|svg|jpe?g|png|webp|gif|ico|woff2)$">
+        Header set Cache-Control "public, max-age=2592000, immutable"
+    </FilesMatch>
+</IfModule>
+
+# ── Dynamic robots.txt + sitemap ──
+# Serve robots.php (host-aware sitemap URL) in place of the static robots.txt,
+# and sitemap.php in place of sitemap.xml (XML files are not executed as PHP).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ── Block direct web access to sensitive data ──
+    # database/   → SQL export (admin hashes + full customer data)
+    # logs/       → application error / email logs (customer addresses)
+    # cache/      → serialized cache data
+    # config/     → DB + SMTP credentials (read server-side only)
+    # includes/   → PHP source (read server-side only)
+    # (?i) makes the match case-insensitive — Windows filesystems are
+    # case-insensitive, so /Database/x.sql must be blocked too.
+    RewriteRule ^(?i)(database|logs|cache|config|includes)(/|$) - [F,L]
+
+    # ── Force HTTPS in production ──
+    # localhost / 127.0.0.1 are excluded so XAMPP development keeps working
+    # over plain http; every other host is redirected to https (R=301).
+    # If you also test on a custom local hostname (e.g. javeria.test) or a LAN
+    # IP without a certificate, add it to the exclusion regex below.
+    # If your hosting panel / CDN already redirects, this rule is harmless.
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    RewriteRule ^robots\.txt$ robots.php [L]
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
+# ── Deny raw sensitive file types anywhere in the webroot ──
+# Belt-and-braces: even if a dump/log/cache file is moved or renamed, these
+# extensions can never be downloaded directly. (?i) blocks case-variants
+# (error.LOG, dump.SQL) as well.
+# Note: `Require all denied` needs AllowOverride AuthConfig (or All) —
+# XAMPP ships with AllowOverride All, most cPanel/Plesk hosts do too.
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)\.(sql|log|cache|env|bak|sh)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# ── Disable directory listing ──
+Options -Indexes

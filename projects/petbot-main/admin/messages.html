@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messages — PETBOT Admin</title>
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="(prefers-reduced-motion: no-preference)">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet" media="(prefers-reduced-motion: reduce)">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../css/colors.css">
+<link rel="stylesheet" href="../css/buttons.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="../css/typography.css">
+</head>
+<body data-page="messages">
+
+  <aside class="pb-sidebar" id="pbSidebar"></aside>
+  <div class="pb-sidebar-overlay" id="pbSidebarOverlay"></div>
+  <header class="pb-topbar" id="pbTopbar"></header>
+
+  <main class="pb-content">
+    <div class="pb-page-head">
+      <div>
+        <div class="pb-crumb"><a href="index.html">Dashboard</a> / Messages</div>
+        <h1>Messages</h1>
+      </div>
+    </div>
+
+    <div class="pb-tabs" id="messageTabs">
+      <button class="pb-tab active" data-mtab="all">All <span class="pb-count">0</span></button>
+      <button class="pb-tab" data-mtab="unread">Unread <span class="pb-count">0</span></button>
+    </div>
+
+    <div class="pb-card">
+      <div class="pb-card-head">
+        <div class="pb-search" style="max-width:320px">
+          <i class="bi bi-search"></i>
+          <input type="text" id="pbListSearch" placeholder="Search sender, subject...">
+        </div>
+      </div>
+      <div class="pb-table-wrap">
+        <table class="pb-table">
+          <thead>
+            <tr>
+              <th>From</th>
+              <th>Subject</th>
+              <th>Status</th>
+              <th>Received</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="messagesTbody"></tbody>
+        </table>
+      </div>
+      <div class="pb-pager" id="messagesPager"></div>
+    </div>
+  </main>
+
+  <div class="pb-login-gate" id="pbLoginGate"></div>
+  <div class="pb-toasts" id="pbToasts"></div>
+  <div id="pbModals"></div>
+
+  <script src="../config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

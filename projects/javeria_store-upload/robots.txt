@@ -1,0 +1,34 @@
+User-agent: *
+Allow: /
+
+# ── Private / admin areas (never index) ──
+Disallow: /admin/
+Disallow: /actions/
+Disallow: /ajax/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /cache/
+Disallow: /logs/
+Disallow: /vendor/
+
+# ── Session / account pages (noindexed too — no search value) ──
+Disallow: /user/login.php
+Disallow: /user/profile.php
+Disallow: /user/logout.php
+Disallow: /user/my-orders.php
+Disallow: /shop/cart.php
+Disallow: /shop/checkout.php
+Disallow: /shop/wishlist.php
+Disallow: /shop/compare.php
+Disallow: /shop/buy-now.php
+Disallow: /shop/payment-redirect.php
+
+# ── Public areas (most-specific match wins) ──
+Allow: /shop/
+Allow: /pages/
+Allow: /assets/
+Allow: /uploads/
+
+# NOTE: The sitemap URL is injected dynamically by robots.php (served in place of
+# this file via .htaccess rewrite when mod_rewrite is enabled).

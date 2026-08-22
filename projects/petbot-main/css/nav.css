@@ -1,0 +1,750 @@
+/* ============ GLOBAL ============ */
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    text-transform: none; /* sentence case — nav links carry their own Title Case */
+    background-color: #ffffff;
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    /* background: linear-gradient(135deg, Lightgreen,cadetblue); */
+}
+
+p {
+    font-family: 'Poppins', 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    text-transform: none; /* normal sentence case */
+}
+h1,h2,h3,h4,h5,h6 {
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    text-transform: capitalize;
+}
+
+/* ============ NAVBAR ============ */
+.navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 74px;
+    background: rgba(248, 249, 250, 0.72);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 4px rgba(var(--pb-forest-deep-rgb), 0.08);
+    z-index: 1000;
+    transition: height 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* after scrolling: navbar gets a stronger glassy shadow (height stays constant to avoid layout jumps) */
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 16px rgba(var(--pb-forest-deep-rgb), 0.1);
+}
+
+/* the pages add Bootstrap's .bg-light (solid + !important), so re-assert a
+   translucent glass so the blur underneath is actually visible */
+.navbar.bg-light {
+    background: rgba(248, 249, 250, 0.72) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+}
+
+.navbar.bg-light.scrolled {
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.nav-link {
+    position: relative;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    margin: 0 18px;
+    color: var(--pb-dark) !important;
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    text-transform: capitalize;
+    transition: color 0.3s ease;
+}
+
+/* smooth animated underline instead of an abrupt border — neutral
+   (green is reserved for actions; the underline just marks position) */
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 60%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--pb-deep-forest);
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--pb-deep-forest) !important;
+}
+
+.dropdown-item {
+    color: black;
+    transition: color 0.3s ease, background 0.3s ease, padding-left 0.3s ease;
+}
+
+.dropdown-item:hover {
+    color: var(--pb-dark);
+    background: #f0f3f1;
+    padding-left: 18px;
+}
+
+.navbar-brand {
+    width: auto;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* the markup ships 100x100 inline attrs — pin the rendered size instead */
+.navbar-brand img {
+    width: auto;
+    height: 62px;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    .navbar-brand img {
+        height: 54px;
+    }
+}
+
+.navbar-nav {
+    margin: 0 auto;
+}
+
+#toggleBtn {
+    display: none;
+    transition: transform 0.35s ease, color 0.35s ease;
+}
+
+/* hamburger rotates while the sidebar is open (neutral colour) */
+body.sidebar-open #toggleBtn {
+    transform: rotate(90deg);
+    color: var(--pb-deep-forest);
+}
+
+.nav-item.dropdown:hover {
+    color: var(--pb-deep-forest);
+    border: none;
+}
+
+/* dropdown slides + fades in smoothly (margin-top animates instead of transform
+   so it doesn't fight Popper's inline positioning) */
+.navbar .dropdown-menu {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    margin-top: 10px;
+    pointer-events: none;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    padding: 10px 0;
+    transition: opacity 0.3s ease, margin-top 0.3s ease, visibility 0.3s ease;
+}
+
+.navbar .dropdown-menu.show,
+.navbar .dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    margin-top: 2px;
+    pointer-events: auto;
+}
+
+/* anchor targets stay clear of the sticky navbar */
+#why-choose,
+#product-cards,
+#reviews-section {
+    scroll-margin-top: 74px;
+}
+
+@media (max-width: 1024px) {
+    .nav-link {
+        margin: 0 12px;
+    }
+    .navbar-nav {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 992px) {
+    #toggleBtn {
+        display: inline;
+    }
+}
+
+@media (max-width: 991px) {
+    .navbar .container-fluid {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+    }
+
+    #toggleBtn {
+        order: 1;
+        /* auto right margin packs the search/cart/wishlist icons to the right
+           edge so they never drift under the centered brand logo on phones */
+        margin: 0 auto 0 0;
+        font-size: 22px;
+        cursor: pointer;
+        color: var(--pb-dark);
+    }
+
+    .navbar-brand {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 0;
+        order: 2;
+    }
+
+    .navbar-collapse {
+        width: 100%;
+    }
+
+    /* .navbar- prefixed selectors: the base .cart-nav-link / .wishlist-nav-link /
+       .search-glass rules sit LATER in this file, so these need higher
+       specificity to win the cascade */
+    .navbar .bi-search {
+        display: block;
+        order: 3;
+        font-size: 20px;
+        cursor: pointer;
+        color: black;
+        /* reset the base .search-glass margin so the icon packs tight with
+           the cart/wishlist icons instead of drifting under the logo */
+        margin: 0;
+    }
+
+    .navbar .cart-nav-link {
+        order: 4;
+        font-size: 19px;
+        /* small left margin keeps a tap-friendly gap to the search icon */
+        margin: 0 12px 0 6px;
+    }
+
+    .navbar .wishlist-nav-link {
+        order: 5;
+        font-size: 20px;
+        margin: 0 18px 0 0;
+    }
+}
+
+@media (min-width: 992px) {
+    #toggleBtn {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        height: 64px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        height: 64px;
+    }
+
+    /* tight phone screens: trim the icon side margins so the search/cart/
+       wishlist group clears the centered brand logo (320px = no overlap) */
+    .navbar .cart-nav-link {
+        margin: 0 8px 0 6px;
+    }
+
+    .navbar .wishlist-nav-link {
+        margin: 0 8px 0 0;
+    }
+}
+
+/* ============ SIDEBAR (mobile menu) ============ */
+#sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    width: 250px;
+    height: 100%;
+    background: #fff;
+    border: none;
+    border-radius: 0;
+    transition: left 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    padding-top: 40px;
+    z-index: 1000;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+}
+
+#sidebar.active {
+    left: 0;
+}
+
+#sidebar ul li {
+    list-style: none;
+    margin: 10px;
+    text-transform: capitalize;
+}
+
+/* staggered entrance for sidebar items when the menu opens */
+#sidebar > ul > * {
+    opacity: 0;
+    transform: translateX(-25px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+#sidebar.active > ul > * {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+#sidebar.active > ul > *:nth-child(1) { transition-delay: 0.06s; }
+#sidebar.active > ul > *:nth-child(2) { transition-delay: 0.12s; }
+#sidebar.active > ul > *:nth-child(3) { transition-delay: 0.18s; }
+#sidebar.active > ul > *:nth-child(4) { transition-delay: 0.24s; }
+#sidebar.active > ul > *:nth-child(5) { transition-delay: 0.30s; }
+#sidebar.active > ul > *:nth-child(6) { transition-delay: 0.36s; }
+#sidebar.active > ul > *:nth-child(7) { transition-delay: 0.42s; }
+#sidebar.active > ul > *:nth-child(8) { transition-delay: 0.48s; }
+#sidebar.active > ul > *:nth-child(9) { transition-delay: 0.54s; }
+#sidebar.active > ul > *:nth-child(10) { transition-delay: 0.60s; }
+#sidebar.active > ul > *:nth-child(11) { transition-delay: 0.66s; }
+#sidebar.active > ul > *:nth-child(12) { transition-delay: 0.72s; }
+
+.side-link {
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--pb-dark);
+    display: inline-block;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.side-link:hover,
+.side-link.active {
+    color: var(--pb-deep-forest);
+    padding-left: 8px;
+}
+
+/* toggle links (Products dropdown / sidebar collapse) behave like buttons */
+.nav-link[role="button"],
+.side-link[role="button"] {
+    cursor: pointer;
+}
+
+#sidebarClose {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+    color: black;
+    transition: transform 0.35s ease, color 0.35s ease;
+}
+
+#sidebarClose:hover {
+    transform: rotate(90deg);
+    color: var(--pb-deep-forest);
+}
+
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    display: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 900;
+    backdrop-filter: blur(4px);
+}
+
+#overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+#sidebar .collapse.show {
+    display: block;
+}
+
+.collapse {
+    border-radius: 5px;
+}
+
+/* ============ CART NAV LINK ============ */
+/* neutral icon — the green count badge carries the attention */
+.cart-nav-link {
+    position: relative;
+    font-size: 19px;
+    color: var(--pb-dark);
+    margin: 0 18px 0 8px;
+    transition: color 0.25s ease;
+}
+
+.cart-nav-link:hover {
+    color: var(--pb-deep-forest);
+}
+
+.cart-count {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: var(--pb-green);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+/* ============ WISHLIST NAV LINK ============ */
+/* neutral icon — the pink count badge carries the attention */
+.wishlist-nav-link {
+    position: relative;
+    font-size: 19px;
+    color: var(--pb-dark);
+    margin: 0 16px 0 0;
+    transition: color 0.25s ease;
+}
+
+.wishlist-nav-link:hover {
+    color: #e0245e;
+}
+
+.wishlist-count {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: #e0245e;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+/* ============ SEARCH ============ */
+.search-glass {
+    font-size: 19px;
+    color: var(--pb-dark);
+    margin: 0 6px 0 0;
+    transition: color 0.25s ease;
+}
+
+.search-glass:hover {
+    color: var(--pb-deep-forest);
+}
+
+/* register CTA: compact button */
+.navbar .reg-btn {
+    margin: 0 0 0 18px !important;
+    padding: 9px 22px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    box-shadow: 0 1px 3px rgba(var(--pb-green-rgb), 0.2);
+}
+
+.search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    /* Parked off-screen LEFT with a transform. The navbar's backdrop-filter
+       makes fixed descendants position against the navbar (not the viewport),
+       so the old right: -100% parked it at vw..2vw and doubled the page width.
+       Left-side overflow never inflates the document width. */
+    transform: translateX(-100%);
+    /* visibility flips to hidden only AFTER the slide-out finishes, so the
+       hidden overlay's search input can't be tabbed into while closed */
+    visibility: hidden;
+    transition: transform 0.4s ease, visibility 0s linear 0.4s;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-overlay.active {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.4s ease, visibility 0s linear 0s;
+}
+
+.search-box {
+    background: #fff;
+    padding: 50px 30px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 10px;
+    position: relative;
+    display: flex;
+    gap: 10px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: var(--pb-green);
+    box-shadow: 0 0 0 3px rgba(var(--pb-green-rgb), 0.15);
+}
+
+.search-btn {
+    padding: 10px 15px;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.search-btn:hover {
+    background: var(--pb-green);
+}
+
+.close-search {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.close-search:hover {
+    background: var(--pb-green);
+}
+
+/* --- live search results panel (js/search.js) --- */
+.search-box {
+    max-width: 560px;
+    flex-wrap: wrap;
+}
+
+.search-results {
+    width: 100%;
+    margin-top: 6px;
+    border-top: 1px solid #eef1ef;
+    padding-top: 8px;
+    max-height: 320px;
+    overflow-y: auto;
+    display: none;
+}
+
+.search-results.has-results,
+.search-results.no-results {
+    display: block;
+}
+
+.sr-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.2s ease;
+}
+
+.sr-item:hover {
+    background: #f0f3f1;
+}
+
+.sr-item img {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.sr-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.sr-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--pb-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sr-name mark {
+    background: transparent;
+    color: var(--pb-green);
+    font-weight: 800;
+}
+
+.sr-cat {
+    font-size: 11.5px;
+    color: #8a9990;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.sr-price {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--pb-dark);
+}
+
+.sr-badge {
+    background: var(--pb-deep-forest);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.sr-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed #e3e9e5;
+}
+
+.sr-cart-btn {
+    border: none;
+    background: var(--pb-green);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sr-cart-btn:hover {
+    transform: translateY(-1px);
+    background-color: var(--pb-deep-forest);
+    box-shadow: 0 2px 6px rgba(var(--pb-green-rgb), 0.2);
+}
+
+.sr-count {
+    font-size: 12px;
+    color: #8a9990;
+}
+
+.sr-empty {
+    text-align: center;
+    padding: 18px 8px;
+    color: #6b7c72;
+}
+
+.sr-empty i {
+    font-size: 30px;
+    color: #9aa8a0;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.sr-empty span {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.sr-empty small {
+    font-size: 12.5px;
+    color: #9aa8a0;
+}
+
+.sr-empty small a {
+    color: var(--pb-deep-forest);
+    font-weight: 600;
+}
+
+@media (max-width: 500px) {
+    .search-box {
+        flex-direction: column;
+    }
+    .search-btn {
+        width: 100%;
+    }
+}
+
+.nav-item.dropdown .nav-link:hover {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .navbar,
+    .nav-link,
+    .nav-link::after,
+    .navbar .dropdown-menu,
+    .dropdown-item,
+    #sidebar,
+    #sidebar > ul > *,
+    .side-link,
+    #sidebarClose,
+    #toggleBtn,
+    .search-glass,
+    .search-btn,
+    .close-search,
+    .search-overlay,
+    .cart-nav-link,
+    .wishlist-nav-link {
+        transition: none !important;
+    }
+
+    #sidebar > ul > * {
+        opacity: 1;
+        transform: none;
+    }
+}

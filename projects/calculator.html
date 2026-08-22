@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .calculator {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .display {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 25px 20px;
+            font-size: 2.5rem;
+            text-align: right;
+            margin-bottom: 20px;
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .btn-calc {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 12px;
+            margin: 5px 0;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-calc:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-calc:active {
+            transform: translateY(0);
+        }
+
+        .btn-number {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #2c3e50;
+        }
+
+        .btn-operator {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-equals {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-clear {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .calculator-title {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h2 class="calculator-title">Calculator</h2>
+        <input type="text" class="form-control display" id="display" value="0" readonly>
+        
+        <div class="row g-2">
+            <div class="col-3">
+                <button class="btn btn-calc btn-clear" data-action="clear">C</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-operator" data-action="delete">←</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-operator" data-value="%">%</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-operator" data-value="/">÷</button>
+            </div>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-3">
+                <button class="btn btn-calc btn-number" data-value="7">7</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-number" data-value="8">8</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-number" data-value="9">9</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-operator" data-value="*">×</button>
+            </div>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-3">
+                <button class="btn btn-calc btn-number" data-value="4">4</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-number" data-value="5">5</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-number" data-value="6">6</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-operator" data-value="-">−</button>
+            </div>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-3">
+                <button class="btn btn-calc btn-number" data-value="1">1</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-number" data-value="2">2</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-number" data-value="3">3</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-operator" data-value="+">+</button>
+            </div>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-6">
+                <button class="btn btn-calc btn-number" data-value="0">0</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-number" data-value=".">.</button>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-calc btn-equals" data-action="equals">=</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            let currentValue = '0';
+            let previousValue = '';
+            let operator = '';
+            let shouldResetDisplay = false;
+
+            function updateDisplay(value) {
+                $('#display').val(value);
+            }
+
+            function clear() {
+                currentValue = '0';
+                previousValue = '';
+                operator = '';
+                shouldResetDisplay = false;
+                updateDisplay(currentValue);
+            }
+
+            function deleteLastChar() {
+                if (currentValue.length > 1) {
+                    currentValue = currentValue.slice(0, -1);
+                } else {
+                    currentValue = '0';
+                }
+                updateDisplay(currentValue);
+            }
+
+            function appendNumber(number) {
+                if (shouldResetDisplay) {
+                    currentValue = number;
+                    shouldResetDisplay = false;
+                } else {
+                    if (currentValue === '0' && number !== '.') {
+                        currentValue = number;
+                    } else if (number === '.' && currentValue.includes('.')) {
+                        return;
+                    } else {
+                        currentValue += number;
+                    }
+                }
+                updateDisplay(currentValue);
+            }
+
+            function setOperator(op) {
+                if (operator !== '' && !shouldResetDisplay) {
+                    calculate();
+                }
+                previousValue = currentValue;
+                operator = op;
+                shouldResetDisplay = true;
+            }
+
+            function calculate() {
+                let result;
+                const prev = parseFloat(previousValue);
+                const current = parseFloat(currentValue);
+
+                if (isNaN(prev) || isNaN(current)) return;
+
+                switch (operator) {
+                    case '+':
+                        result = prev + current;
+                        break;
+                    case '-':
+                        result = prev - current;
+                        break;
+                    case '*':
+                        result = prev * current;
+                        break;
+                    case '/':
+                        result = current !== 0 ? prev / current : 'Error';
+                        break;
+                    case '%':
+                        result = prev % current;
+                        break;
+                    default:
+                        return;
+                }
+
+                currentValue = result.toString();
+                operator = '';
+                previousValue = '';
+                shouldResetDisplay = true;
+                updateDisplay(currentValue);
+            }
+
+            // Event listeners
+            $('.btn-calc').on('click', function() {
+                const action = $(this).data('action');
+                const value = $(this).data('value');
+
+                if (action === 'clear') {
+                    clear();
+                } else if (action === 'delete') {
+                    deleteLastChar();
+                } else if (action === 'equals') {
+                    if (operator !== '') {
+                        calculate();
+                    }
+                } else if (value !== undefined) {
+                    if (['+', '-', '*', '/', '%'].includes(value)) {
+                        setOperator(value);
+                    } else {
+                        appendNumber(value);
+                    }
+                }
+            });
+
+            // Keyboard support
+            $(document).on('keydown', function(e) {
+                if (e.key >= '0' && e.key <= '9' || e.key === '.') {
+                    appendNumber(e.key);
+                } else if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') {
+                    setOperator(e.key);
+                } else if (e.key === 'Enter' || e.key === '=') {
+                    e.preventDefault();
+                    if (operator !== '') {
+                        calculate();
+                    }
+                } else if (e.key === 'Escape' || e.key === 'c' || e.key === 'C') {
+                    clear();
+                } else if (e.key === 'Backspace') {
+                    e.preventDefault();
+                    deleteLastChar();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

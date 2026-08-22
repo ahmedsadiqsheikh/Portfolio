@@ -1,0 +1,347 @@
+/* ============================================================
+   PETBOT — Form upgrade
+   Floating labels · validation · error shake · success states
+   Shared by signup.html, checkout.html and contact.html
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. FLOATING LABEL FIELD
+   Wrapper .float-field contains <input>/<textarea> + <label>
+   (+ optional .field-msg). Placeholder must be non-empty so
+   :not(:placeholder-shown) can detect typed content.
+   ------------------------------------------------------------ */
+.float-field {
+  position: relative;
+  margin-bottom: 1.35rem;
+}
+
+.float-field input,
+.float-field textarea {
+  width: 100%;
+  padding: 1.15rem 0.95rem 0.4rem; /* headroom for the floating label */
+  margin-bottom: 0;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--pb-dark);
+  border: 1.5px solid #dfeae4;
+  border-radius: 10px;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.float-field textarea {
+  padding-top: 1.65rem;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.float-field label {
+  position: absolute;
+  top: 50%;
+  left: 0.95rem;
+  transform: translateY(-50%);
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #7d8f86;
+  background: #fff;
+  padding: 0 6px;
+  border-radius: 6px;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: top 0.28s ease, transform 0.28s ease,
+              font-size 0.28s ease, color 0.28s ease, font-weight 0.28s ease;
+}
+
+/* textarea label sits at the top, not the middle */
+.float-field textarea + label {
+  top: 1.05rem;
+  transform: none;
+}
+
+/* focused OR has content → label floats to the top border */
+.float-field input:focus ~ label,
+.float-field input:not(:placeholder-shown) ~ label,
+.float-field textarea:focus ~ label,
+.float-field textarea:not(:placeholder-shown) ~ label {
+  top: 0;
+  transform: translateY(-50%) scale(0.78);
+  transform-origin: left center;
+  color: var(--pb-green);
+  font-weight: 600;
+}
+
+.float-field textarea:focus ~ label,
+.float-field textarea:not(:placeholder-shown) ~ label {
+  top: 0.55rem;
+  transform: translateY(-50%) scale(0.78);
+}
+
+.float-field input:focus,
+.float-field textarea:focus {
+  border-color: var(--pb-green);
+  box-shadow: 0 0 0 4px rgba(var(--pb-green-rgb), 0.12);
+}
+
+/* ------------------------------------------------------------
+   2. VALIDATION — invalid + error message + shake
+   ------------------------------------------------------------ */
+.float-field.invalid input,
+.float-field.invalid textarea {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.12);
+}
+
+.float-field.invalid label {
+  color: #dc3545;
+}
+
+.field-msg {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #dc3545;
+  line-height: 1.4;
+  animation: pbMsgIn 0.3s ease;
+}
+
+/* shake the field on a failed submit */
+.float-field.shake {
+  animation: pbShake 0.45s ease;
+}
+
+@keyframes pbShake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-9px); }
+  30% { transform: translateX(8px); }
+  45% { transform: translateX(-6px); }
+  60% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+@keyframes pbMsgIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Bootstrap-style .is-invalid input (contact page) also shakes */
+.float-field.invalid input.is-invalid,
+.contact-form-card .form-control.is-invalid {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.12);
+}
+.float-field.invalid input.is-invalid ~ label {
+  color: #dc3545;
+}
+
+/* ------------------------------------------------------------
+   3. SUCCESS STATE
+   ------------------------------------------------------------ */
+.form-success {
+  text-align: center;
+  padding: 30px 15px;
+  animation: pbSuccessIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: #fff;
+  background: var(--pb-green);
+  animation: pbSuccessPop 0.45s ease;
+}
+
+.form-success h3 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--pb-deep-forest);
+  margin-bottom: 8px;
+}
+
+.form-success p {
+  color: #667;
+  max-width: 380px;
+  margin: 0 auto 6px;
+  text-transform: none;
+}
+
+@keyframes pbSuccessIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pbSuccessPop {
+  0%   { transform: scale(0) rotate(-40deg); opacity: 0; }
+  70%  { transform: scale(1.15) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* ------------------------------------------------------------
+   4. FORM KIT — valid state, field icons, password tools, confetti
+   (used by js/formkit.js on signup, checkout and contact)
+   ------------------------------------------------------------ */
+
+/* green border when a field passes its rule */
+.float-field.valid input,
+.float-field.valid textarea {
+  border-color: var(--pb-green);
+  box-shadow: 0 0 0 4px rgba(var(--pb-green-rgb), 0.10);
+}
+
+/* success / error icons sit on the right inside the field */
+.float-field .field-icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  z-index: 2;
+  pointer-events: none;
+}
+.float-field textarea ~ .field-icon {
+  top: 32px;
+  transform: none;
+}
+.field-icon.field-ok { color: var(--pb-green); }
+.field-icon.field-err { color: #dc3545; }
+
+/* keep typed text clear of the icon */
+.float-field.valid input,
+.float-field.valid textarea,
+.float-field.invalid input,
+.float-field.invalid textarea {
+  padding-right: 44px;
+}
+
+/* password fields: extra room for the eye toggle button */
+.float-field.has-toggle input { padding-right: 78px; }
+.float-field.has-toggle .field-icon { right: 52px; }
+
+.pw-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #7d8f86;
+  font-size: 17px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+.pw-toggle:hover { color: var(--pb-deep-forest); background: #f0f3f1; }
+.pw-toggle:focus-visible {
+  outline: 3px solid rgba(var(--pb-green-l-rgb), 0.55);
+  outline-offset: 2px;
+}
+
+/* password strength meter */
+.pw-meter {
+  height: 5px;
+  border-radius: 5px;
+  background: #e8ede9;
+  margin: 9px 2px 0;
+  overflow: hidden;
+}
+.pw-bar {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 5px;
+  transition: width 0.35s ease, background 0.35s ease;
+}
+.pw-meter.pw-weak   .pw-bar { background: #dc3545; }
+.pw-meter.pw-fair   .pw-bar { background: #ff9f1c; }
+.pw-meter.pw-good   .pw-bar { background: #9acd32; }
+.pw-meter.pw-strong .pw-bar { background: var(--pb-green-l); }
+
+.pw-hint {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 4px 2px 0;
+  text-transform: none;
+}
+.pw-meter.pw-weak   + .pw-hint { color: #dc3545; }
+.pw-meter.pw-fair   + .pw-hint { color: #ff9f1c; }
+.pw-meter.pw-good   + .pw-hint { color: #9acd32; }
+.pw-meter.pw-strong + .pw-hint { color: var(--pb-green); }
+
+/* confetti success burst (spawned by FormKit.confetti) */
+.confetti-burst {
+  position: fixed;
+  width: 0;
+  height: 0;
+  z-index: 99999;
+  pointer-events: none;
+}
+.confetti-piece {
+  position: absolute;
+  width: 9px;
+  height: 12px;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  animation: confettiPop 1.35s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+}
+@keyframes confettiPop {
+  0%   { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(0.7); }
+}
+
+/* ------------------------------------------------------------
+   5. RESET / CONTEXT FIXES
+   ------------------------------------------------------------ */
+/* checkout.html does NOT load bootstrap.css, so Bootstrap's `.d-none`
+   utility is missing there. Define it defensively so the success panel
+   stays hidden until the order is placed (harmless on the other pages). */
+.d-none { display: none !important; }
+/* undo checkout page's generic label rules inside float-fields */
+.float-field label,
+.float-field label:hover {
+  display: block;
+  margin-bottom: 0;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+/* micro-animations hover transition on .btn should not fight submit feedback */
+.form-success .btn,
+.float-field + .btn {
+  margin-top: 10px;
+}
+
+/* accessibility: no shake / animations for reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+  .float-field.shake,
+  .field-msg,
+  .form-success,
+  .success-icon,
+  .confetti-piece {
+    animation: none !important;
+  }
+  .confetti-piece { display: none; }
+  .float-field label,
+  .float-field input,
+  .float-field textarea,
+  .pw-toggle,
+  .pw-bar,
+  .pw-hint {
+    transition: none !important;
+  }
+}
